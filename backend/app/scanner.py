@@ -43,6 +43,7 @@ class Box:
     number: int  # position on the whole roster, starting at 1
     ink: float
     status: str  # "signed", "empty" or "uncertain"
+    crop: bytes | None = None  # JPEG of an uncertain box, to help the lecturer decide
 
 
 @dataclass
@@ -148,6 +149,10 @@ def read_sheet(gray: np.ndarray, week: int, students: int) -> Sheet:
     straight = cv2.warpPerspective(gray, transform, (WIDTH, HEIGHT), flags=cv2.INTER_AREA, borderValue=255)
     ink = _ink_mask(straight)
     boxes = [_read_box(ink, first, position) for position in range(min(PER_PAGE, students - first))]
+    for position, box in enumerate(boxes):
+        if box.status == "uncertain":
+            left, top, right, bottom = _box(position)
+            box.crop = cv2.imencode(".jpg", straight[top:bottom, left:right])[1].tobytes()
     return Sheet(week, page, boxes)
 
 

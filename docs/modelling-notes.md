@@ -19,14 +19,28 @@ Numbers come from `reports/model_metrics.json`, produced by `python -m app.cli t
 - Gradient boosting is only slightly better than logistic regression.
 - Week 3 is weak: about half of the students who later fail or withdraw are missed.
 - CCC exists only in 2014, so the model never saw it in training. Its week 3 false alarm rate is far above the others.
-- In week 5, predictions between 0.7 and 0.8 are too high (0.75 predicted, 0.55 observed). Most of these
-  students are in CCC and in BBB 2014J. CCC was not in training, and the BBB assessment plan changed
+- Predictions between 0.7 and 0.8 are too high in week 5 (0.75 predicted, 0.55 observed) and week 8 (0.75
+  predicted, 0.57 observed). In week 5, most of these students are in CCC and in BBB 2014J. CCC was not in training, and the BBB assessment plan changed
   between years. We did not adjust for this, because that would mean tuning on the test year.
 - The "no activity in the last 2 weeks" rule is precise but finds few students early. Its precision falls around week 12.
 - `Withdrawn` includes people who left for reasons unrelated to study behaviour.
 - OULAD is UK distance learning. Nothing here is validated for Sakarya or for face-to-face courses.
 - The marking delay is an assumption. In the simulated class it applies to assignments, but not to quizzes.
 
+## Levels, attendance rule and explanations
+- Model level: medium from 0.5, high from 0.7. Medium starts at the evaluated threshold, so the reported
+  precision and recall describe "medium or high".
+- Attendance level (rule, NOT validated on real data): medium from 2 absences in a row or 20% absent, high from 3
+  in a row or 30%. The rate needs 5 recorded weeks. Excused weeks are ignored. An administrator can change the limits.
+- Combined level: the model level, raised by one step if the attendance level is higher. It is never lowered.
+- Reasons: for each feature group we measure how much the score would fall if the student had the class median.
+  The three largest falls are shown, if a true sentence can be written about them. These are associations, not causes.
+
+## Scanner
+`reports/scanner_synthetic.json` is measured on generated sheets, not on real photos. All decided boxes were right
+under rotation, perspective, shadow, noise and blur. Stray pen marks in empty boxes are the weak point: about a
+fifth of all boxes go to manual review and a few are wrongly read as signed. Any ink counts as a signature.
+
 ## Simulated class
-60 fictional students, 14 weeks, five patterns, fixed seed. It has no final results, so it cannot enter any metric.
+60 fictional students, 14 weeks, five patterns, fixed seed. Week 14 has no attendance until the scanner fills it. It has no final results, so it cannot enter any metric.
 Model scores on it only demonstrate the interface; they say nothing about accuracy.

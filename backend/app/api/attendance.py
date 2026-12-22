@@ -1,5 +1,6 @@
 """Printable roster, scan of the signed sheet, and saving the confirmed result."""
 
+import base64
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request, Response, UploadFile
@@ -52,11 +53,16 @@ def scan(course_id: int, week: AnyWeek, file: UploadFile, db: Db, user: Lecturer
         "week": week,
         "page": sheet.page + 1,
         "boxes": [
-            {"enrollment_id": students[b.number - 1][0], "pseudonym": students[b.number - 1][1],
-             "number": b.number, "ink": b.ink, "status": b.status}
+            {
+                "enrollment_id": students[b.number - 1][0],
+                "pseudonym": students[b.number - 1][1],
+                "number": b.number,
+                "status": b.status,
+                "crop": b.crop and "data:image/jpeg;base64," + base64.b64encode(b.crop).decode(),
+            }
             for b in sheet.boxes
         ],
-    }  # fmt: skip
+    }
 
 
 class Entry(BaseModel):

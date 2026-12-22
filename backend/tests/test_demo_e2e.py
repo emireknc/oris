@@ -30,6 +30,7 @@ def test_demo_story(app, login, tmp_path):
     boxes = answer.json()["boxes"]
     assert len(boxes) == 60
     assert any(box["status"] == "uncertain" for box in boxes)
+    assert all((box["crop"] is not None) == (box["status"] == "uncertain") for box in boxes)
     assert not client.get(f"{course}/overview?week=14").json()["attendance_recorded"]  # nothing saved yet
 
     # The lecturer decides the uncertain boxes, then saves.

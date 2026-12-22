@@ -30,13 +30,17 @@ BSM 401 project, Sakarya University. Report due 2026-12-28; demo must work by th
 ## Commands (run from `backend/`)
 - Install: `pip install -r requirements.txt`
 - Import: `python -m app.cli import-oulad`
-- Demo class: `python -m app.cli import-simulated`
 - Train and evaluate (about 1 minute): `python -m app.cli train`
+- Reset the demo (needs trained models): `python -m app.cli seed-demo`
+- Scanner test: `python -m app.cli evaluate-scanner`
+- Run: `python -m uvicorn --factory app.main:create_app`; build the UI first with `npm run build` in `frontend/`
 - Tests: `python -m pytest`; lint: `python -m ruff check .`
 
 ## Layout
 - `backend/app/sources/`: `StudentDataSource` interface and one module per source
 - `backend/app/features.py`: `snapshot_at` is the only place where the cutoff is applied
 - `backend/app/model.py`, `evaluate.py`, `train.py`: risk models and `reports/model_metrics.json`
+- `backend/app/rules.py`, `explain.py`, `scoring.py`: attendance rule, combined level, reasons, stored weekly scores
+- `backend/app/scanner.py`: attendance sheet; `backend/app/api/`: routes; `frontend/src/`: React UI
 - `backend/app/models.py`: schema; `loader.py`: validated bundle to database
 - `data/`: raw files and local database, never committed; `reports/`: generated results, committed

@@ -4,17 +4,30 @@ Shows lecturers which students may need support early, why, and what they could 
 The score supports a human decision. It must never affect grades or trigger penalties.
 
 ## Setup
+Needs Python 3.12 and Node.js. From the project folder:
 ```
 python -m venv .venv
 .venv\Scripts\activate
-cd backend
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
+cd frontend
+npm install
+npm run build
+cd ../backend
 python -m app.cli import-oulad
-python -m app.cli import-simulated
 python -m app.cli train
-python -m pytest
+python -m app.cli seed-demo
 ```
-The database is SQLite (`data/app.db`) by default. Set `DATABASE_URL` to use PostgreSQL.
+
+## Run the demo
+From `backend/`: `python -m uvicorn --factory app.main:create_app`, then open http://localhost:8000.
+
+- Users: `ogretim` (lecturer), `danisman` (advisor), `yonetici` (administrator).
+  `seed-demo` creates random local passwords in `data/demo_users.json`.
+- `data/demo/yoklama-hafta-14.jpg` is a generated photo for the attendance scanner. Select week 14.
+- Run `seed-demo` again before a presentation to remove earlier test entries.
+
+Tests: `python -m pytest` in `backend/`.
+The database is SQLite (`data/app.db`) by default. `DATABASE_URL` selects PostgreSQL, which has not been tested yet.
 
 ## Real data
 Download OULAD from https://archive.ics.uci.edu/dataset/349 and extract the CSV files into `data/raw/oulad/`:
