@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
-from sqlalchemy import Engine, text
+from sqlalchemy import Connection, text
 
 from app.weeks import cutoff_day
 
@@ -49,7 +49,7 @@ class Snapshot(Tables):
     week: int
 
 
-def read_tables(engine: Engine, source: str) -> Tables:
+def read_tables(con: Connection, source: str) -> Tables:
     of_course = "JOIN courses c ON c.id = {}.course_id WHERE c.source = :source"
     of_enrollment = "JOIN enrollments e ON e.id = x.enrollment_id " + of_course.format("e")
     queries = {
@@ -60,8 +60,7 @@ def read_tables(engine: Engine, source: str) -> Tables:
         + of_course.format("a"),
         "submissions": "SELECT x.* FROM submissions x " + of_enrollment,
     }
-    with engine.connect() as con:
-        return Tables(**{k: pd.read_sql(text(q), con, params={"source": source}) for k, q in queries.items()})
+    return Tables(**{k: pd.read_sql(text(q), con, params={"source": source}) for k, q in queries.items()})
 
 
 def snapshot_at(tables: Tables, week: int) -> Snapshot:

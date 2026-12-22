@@ -17,7 +17,8 @@ LAST_WEEK = 14  # the simulated term has 14 weeks, and each week gets its own mo
 
 
 def train_all(engine: Engine, model_path: Path, report_path: Path) -> dict:
-    tables = read_tables(engine, "oulad")
+    with engine.connect() as con:
+        tables = read_tables(con, "oulad")
     # Read separately, after the features: demographics are only for the fairness check.
     people = pd.read_sql("SELECT * FROM student_demographics", engine, index_col="student_id")
     models, weeks = {}, {}

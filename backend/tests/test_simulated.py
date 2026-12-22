@@ -4,7 +4,7 @@ import pytest
 from app.db import make_engine
 from app.features import build_features, read_tables
 from app.loader import load_bundle
-from app.sources.simulated import PATTERNS, WEEKS, SimulatedSource
+from app.sources.simulated import ATTENDANCE_WEEKS, PATTERNS, SimulatedSource
 
 
 @pytest.fixture(scope="module")
@@ -17,7 +17,7 @@ def test_class_size_and_labels(bundle):
     assert bundle.enrollments["final_result"].isna().all()  # so it can never enter a metric
     assert "simüle" in bundle.courses.loc[0, "title"]
     assert set(bundle.attendance["recorded_by"]) == {"simulated"}
-    assert len(bundle.attendance) == 60 * WEEKS
+    assert len(bundle.attendance) == 60 * ATTENDANCE_WEEKS
 
 
 def test_same_seed_gives_the_same_class(bundle):
@@ -49,9 +49,10 @@ def test_patterns_are_visible_in_the_data(bundle):
 def test_loads_next_to_oulad_and_builds_features(bundle, tmp_path):
     engine = make_engine(f"sqlite:///{(tmp_path / 'sim.db').as_posix()}")
     counts = load_bundle(engine, "simulated", bundle)
-    assert counts["attendance"] == 60 * WEEKS
-    tables = read_tables(engine, "simulated")
-    assert read_tables(engine, "oulad").enrollments.empty
+    assert counts["attendance"] == 60 * ATTENDANCE_WEEKS
+    with engine.connect() as con:
+        tables = read_tables(con, "simulated")
+        assert read_tables(con, "oulad").enrollments.empty
     for week in (3, 14):
         assert len(build_features(tables, week)) == 60
     engine.dispose()

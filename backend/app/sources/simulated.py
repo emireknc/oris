@@ -13,6 +13,7 @@ from app.sources.base import COURSE_KEY, SourceBundle, StudentDataSource
 from app.weeks import week_of
 
 WEEKS = 14
+ATTENDANCE_WEEKS = 13  # week 14 is left open, so that the scanner can fill it in the demo
 COURSE = {"code": "DEMO101", "term": "2026-Güz"}
 TITLE = "Örnek Ders (simüle veri)"
 PATTERNS = {"steady": 26, "gradual": 10, "sudden": 8, "recovering": 7, "attends_low_grades": 9}
@@ -127,7 +128,7 @@ class SimulatedSource(StudentDataSource):
     @staticmethod
     def _attendance(student, pattern, level, rng) -> list[dict]:
         rows = []
-        for week, value in enumerate(level, start=1):
+        for week, value in enumerate(level[:ATTENDANCE_WEEKS], start=1):
             present = 0.96 if pattern == "attends_low_grades" else min(0.97, 0.1 + value)
             status = "present" if rng.random() < present else "excused" if rng.random() < 0.1 else "absent"
             rows.append({"pseudonym": student, "week": week, "status": status, "recorded_by": "simulated"})

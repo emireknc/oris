@@ -127,6 +127,7 @@ class RiskScore(Base):
     week: Mapped[int] = mapped_column(primary_key=True, autoincrement=False)
     probability: Mapped[float]
     attendance_level: Mapped[str | None] = mapped_column(String(10))
+    attendance_reason: Mapped[str | None] = mapped_column(String(200))
     combined_level: Mapped[str] = mapped_column(String(10))
     reasons: Mapped[list] = mapped_column(JSON)
     model_version: Mapped[str] = mapped_column(String(40))
@@ -139,6 +140,13 @@ class User(Base):
     username: Mapped[str] = mapped_column(String(50), unique=True)
     password_hash: Mapped[str] = mapped_column(String(255))
     role: Mapped[str] = mapped_column(String(10))
+
+
+class LoginSession(Base):
+    __tablename__ = "login_sessions"
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[int] = fk("users.id")
+    expires_at: Mapped[int]  # Unix time
 
 
 class CourseAccess(Base):
