@@ -1,0 +1,22 @@
+{
+  "source": "OULAD (real data)",
+  "rows_loaded": {
+    "courses": 22,
+    "students": 28785,
+    "student_demographics": 28785,
+    "enrollments": 32593,
+    "assessments": 206,
+    "weekly_activity": 603247,
+    "submissions": 173912
+  },
+  "quality_notes": {
+    "raw_click_rows": 10655280,
+    "repeated_click_rows_kept": 787170,
+    "exams_without_date_set_to_course_end": 11,
+    "submissions_without_score": 173,
+    "banked_submissions": 1909,
+    "missing_registration_day": 45,
+    "withdrawn_without_unregistration_day": 93,
+    "unregistered_before_start": 2678
+  }
+}
