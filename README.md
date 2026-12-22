@@ -10,6 +10,8 @@ python -m venv .venv
 cd backend
 pip install -r requirements.txt
 python -m app.cli import-oulad
+python -m app.cli import-simulated
+python -m app.cli train
 python -m pytest
 ```
 The database is SQLite (`data/app.db`) by default. Set `DATABASE_URL` to use PostgreSQL.
