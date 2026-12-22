@@ -1,0 +1,227 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { api, useApi, type Course, type Overview as OverviewData, type User } from './api'
+import { Admin } from './pages/Admin'
+import { Model } from './pages/Model'
+import { Overview } from './pages/Overview'
+import { Scan } from './pages/Scan'
+import { Sources } from './pages/Sources'
+import { Student } from './pages/Student'
+import { Students } from './pages/Students'
+import { Empty, Loaded, longDate } from './ui'
+
+type Role = User['role']
+const PAGES: { path: string; title: string; roles: Role[] }[] = [
+  { path: 'genel', title: 'Genel Bakış', roles: ['lecturer', 'advisor'] },
+  { path: 'riskli', title: 'Riskli Öğrenciler', roles: ['lecturer', 'advisor'] },
+  { path: 'yoklama', title: 'Yoklama Okut', roles: ['lecturer'] },
+  { path: 'model', title: 'Model Performansı', roles: ['lecturer', 'advisor', 'admin'] },
+  { path: 'kaynaklar', title: 'Veri Kaynakları', roles: ['lecturer', 'advisor', 'admin'] },
+  { path: 'yonetim', title: 'Yönetim', roles: ['admin'] },
+]
+const ROLES: Record<Role, string> = { lecturer: 'Öğretim elemanı', advisor: 'Akademik danışman', admin: 'Yönetici' }
+
+function useRoute() {
+  const read = () => location.hash.replace(/^#\/?/, '').split('/')
+  const [route, setRoute] = useState(read)
+  useEffect(() => {
+    const update = () => {
+      setRoute(read())
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', update)
+    return () => window.removeEventListener('hashchange', update)
+  }, [])
+  return route
+}
+
+export function App() {
+  const [user, setUser] = useState<User | null>()
+  useEffect(() => {
+    const signedOut = () => setUser(null)
+    window.addEventListener('signed-out', signedOut)
+    api<User>('/me').then(setUser, () => setUser(null))
+    return () => window.removeEventListener('signed-out', signedOut)
+  }, [])
+  if (user === undefined) return <p className="message">Yükleniyor…</p>
+  return user ? <Shell user={user} /> : <Login onLogin={setUser} />
+}
+
+function Login({ onLogin }: { onLogin: (user: User) => void }) {
+  const [form, setForm] = useState({ username: '', password: '' })
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  async function submit(event: FormEvent) {
+    event.preventDefault()
+    setBusy(true)
+    try {
+      onLogin(await api<User>('/login', { method: 'POST', json: form }))
+    } catch (e) {
+      setError((e as Error).message)
+      setBusy(false)
+    }
+  }
+  return (
+    <main className="login">
+      <form className="card" onSubmit={submit}>
+        <h1>Öğrenci Destek Erken Uyarı Sistemi</h1>
+        <p className="note">Kimin desteğe ihtiyacı olabileceğini erkenden görün.</p>
+        <label>
+          Kullanıcı adı
+          <input required autoFocus autoComplete="username" value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value })} />
+        </label>
+        <label>
+          Parola
+          <input
+            type="password"
+            required
+            autoComplete="current-password"
+            value={form.password}
+            onChange={(e) => setForm({ ...form, password: e.target.value })}
+          />
+        </label>
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
+        <button className="primary" disabled={busy}>
+          {busy ? 'Giriş yapılıyor…' : 'Giriş yap'}
+        </button>
+      </form>
+    </main>
+  )
+}
+
+function Shell({ user }: { user: User }) {
+  const [path, id] = useRoute()
+  const pages = PAGES.filter((p) => p.roles.includes(user.role))
+  const active = path === 'ogrenci' ? 'riskli' : path
+  const page = pages.find((p) => p.path === active) ?? pages[0]
+  async function logout() {
+    await api('/logout', { method: 'POST' }).catch(() => null)
+    location.hash = ''
+    window.dispatchEvent(new Event('signed-out'))
+  }
+  const needsCourse = ['genel', 'riskli', 'yoklama'].includes(page.path)
+  return (
+    <div className="shell">
+      <nav aria-label="Sayfalar">
+        <strong className="brand">Erken Uyarı</strong>
+        {pages.map((p) => (
+          <a key={p.path} href={`#/${p.path}`} aria-current={p === page ? 'page' : undefined}>
+            {p.title}
+          </a>
+        ))}
+        <div className="account">
+          <span>
+            {user.username}
+            <small>{ROLES[user.role]}</small>
+          </span>
+          <button onClick={logout}>Çıkış</button>
+        </div>
+      </nav>
+      <main>
+        <h1>{path === 'ogrenci' ? 'Öğrenci Detayı' : page.title}</h1>
+        {needsCourse ? (
+          <CoursePages page={path === 'ogrenci' && id ? 'ogrenci' : page.path} id={id} />
+        ) : page.path === 'model' ? (
+          <Model />
+        ) : page.path === 'kaynaklar' ? (
+          <Sources />
+        ) : (
+          <Admin />
+        )}
+      </main>
+    </div>
+  )
+}
+
+function CoursePages({ page, id }: { page: string; id?: string }) {
+  const state = useApi<Course[]>('/courses')
+  const [courseId, setCourseId] = useState<number>()
+  return (
+    <Loaded state={state}>
+      {(courses) => {
+        const course = courses.find((c) => c.id === courseId) ?? courses[0]
+        if (!course) return <Empty>Size atanmış ders yok.</Empty>
+        return <CourseView key={course.id} courses={courses} course={course} onCourse={setCourseId} page={page} id={id} />
+      }}
+    </Loaded>
+  )
+}
+
+function CourseView(props: { courses: Course[]; course: Course; onCourse: (id: number) => void; page: string; id?: string }) {
+  const { courses, course, page, id } = props
+  const [week, setWeek] = useState(() => {
+    const saved = Number(sessionStorage.getItem('week'))
+    return saved >= course.first_week && saved <= course.last_week ? saved : course.last_week
+  })
+  const [playing, setPlaying] = useState(false)
+  const overview = useApi<OverviewData>(`/courses/${course.id}/overview?week=${week}`)
+  useEffect(() => sessionStorage.setItem('week', String(week)), [week])
+  useEffect(() => {
+    if (!playing) return
+    if (week >= course.last_week) return setPlaying(false)
+    const timer = setTimeout(() => setWeek(week + 1), 1800)
+    return () => clearTimeout(timer)
+  }, [playing, week, course.last_week])
+
+  function play() {
+    if (!playing && week >= course.last_week) setWeek(course.first_week)
+    setPlaying(!playing)
+  }
+  const move = (next: number) => {
+    setPlaying(false)
+    setWeek(next)
+  }
+  return (
+    <>
+      <div className="toolbar">
+        {courses.length > 1 ? (
+          <select aria-label="Ders" value={course.id} onChange={(e) => props.onCourse(Number(e.target.value))}>
+            {courses.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.code} · {c.title}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <b>
+            {course.code} · {course.title}
+          </b>
+        )}
+        <div className="weeks">
+          <button aria-label="Önceki hafta" disabled={week <= course.first_week} onClick={() => move(week - 1)}>
+            ◀
+          </button>
+          <input
+            type="range"
+            aria-label="Hafta"
+            aria-valuetext={`${week}. hafta`}
+            min={course.first_week}
+            max={course.last_week}
+            value={week}
+            onChange={(e) => move(Number(e.target.value))}
+          />
+          <button aria-label="Sonraki hafta" disabled={week >= course.last_week} onClick={() => move(week + 1)}>
+            ▶
+          </button>
+          <output>
+            <b>{week}. hafta</b>
+            <small>{overview.data?.week === week && overview.data.week_end ? `${longDate(overview.data.week_end)} sonu` : ' '}</small>
+          </output>
+          {page !== 'yoklama' && <button onClick={play}>{playing ? 'Durdur' : 'Dönemi oynat'}</button>}
+        </div>
+      </div>
+      {course.source === 'simulated' && (
+        <p className="banner">
+          <b>Simüle veri.</b> Bu sınıftaki öğrenciler ve kayıtlar kurgusaldır.
+        </p>
+      )}
+      {page === 'genel' && <Overview course={course} week={week} />}
+      {page === 'riskli' && <Students course={course} week={week} />}
+      {page === 'ogrenci' && <Student key={id} id={id!} week={week} />}
+      {page === 'yoklama' && <Scan key={week} course={course} week={week} />}
+    </>
+  )
+}
