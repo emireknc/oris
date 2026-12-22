@@ -2,45 +2,81 @@
 
 import argparse
 import json
+from datetime import date
 from pathlib import Path
 
 from app.db import ROOT, make_engine
+from app.demo import demo_passwords, seed, write_demo_photo
 from app.loader import load_bundle
+from app.retention import purge
+from app.scanner_eval import evaluate
+from app.scoring import score_source
+from app.sources.csv_source import CsvSource
 from app.sources.oulad import OuladSource
-from app.sources.simulated import SimulatedSource
 from app.train import summary, train_all
 
+DATA, REPORTS = ROOT / "data", ROOT / "reports"
+MODELS = DATA / "models.joblib"
 
-def import_oulad(folder: Path) -> None:
-    bundle = OuladSource(folder).load()
+
+def write_report(name: str, content: dict) -> str:
+    text = json.dumps(content, indent=2)
+    (REPORTS / name).write_text(text + "\n", encoding="utf-8", newline="\n")
+    return text
+
+
+def import_oulad(args) -> None:
+    bundle = OuladSource(args.folder).load()
     rows = load_bundle(make_engine(), OuladSource.name, bundle)
     report = {"source": "OULAD (real data)", "rows_loaded": rows, "quality_notes": bundle.quality}
-    text = json.dumps(report, indent=2)
-    (ROOT / "reports" / "oulad_import.json").write_text(text + "\n", encoding="utf-8", newline="\n")
-    print(text)
+    print(write_report("oulad_import.json", report))
 
 
-def import_simulated() -> None:
-    rows = load_bundle(make_engine(), SimulatedSource.name, SimulatedSource().load())
-    print("Simulated demo class loaded:", rows)
+def import_csv(args) -> None:
+    engine = make_engine()
+    print("Loaded:", load_bundle(engine, CsvSource.name, CsvSource(args.folder).load()))
+    with engine.begin() as con:
+        print("Risk scores:", score_source(con, CsvSource.name, MODELS))
+
+
+def train(_args) -> None:
+    print(summary(train_all(make_engine(), MODELS, REPORTS / "model_metrics.json")))
+
+
+def seed_demo(_args) -> None:
+    engine, users, photo = make_engine(), DATA / "demo_users.json", DATA / "demo" / "yoklama-hafta-14.jpg"
+    seed(engine, MODELS, demo_passwords(users))
+    write_demo_photo(engine, photo)
+    print(f"Simulated demo class ready.\nUsers and passwords: {users}\nGenerated sheet photo: {photo}")
+
+
+def evaluate_scanner(_args) -> None:
+    print(write_report("scanner_synthetic.json", evaluate()))
+
+
+def purge_old(_args) -> None:
+    with make_engine().begin() as con:
+        print("Removed:", purge(con, date.today()))
+
+
+COMMANDS = {
+    "import-oulad": (import_oulad, "import the OULAD CSV files"),
+    "train": (train, "train and evaluate the risk models on OULAD"),
+    "seed-demo": (seed_demo, "reset the simulated class, demo users and generated sheet photo"),
+    "import-csv": (import_csv, "import a course from CSV files and score it"),
+    "evaluate-scanner": (evaluate_scanner, "test the scanner on generated sheets"),
+    "purge": (purge_old, "delete records older than the retention setting"),
+}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="app.cli")
     commands = parser.add_subparsers(dest="command", required=True)
-    oulad = commands.add_parser("import-oulad", help="import the OULAD CSV files")
-    oulad.add_argument("--folder", type=Path, default=ROOT / "data" / "raw" / "oulad")
-    commands.add_parser("import-simulated", help="create the simulated demo class")
-    commands.add_parser("train", help="train and evaluate the risk models on OULAD")
+    parsers = {name: commands.add_parser(name, help=text) for name, (_, text) in COMMANDS.items()}
+    parsers["import-oulad"].add_argument("--folder", type=Path, default=DATA / "raw" / "oulad")
+    parsers["import-csv"].add_argument("folder", type=Path)
     args = parser.parse_args()
-    if args.command == "import-oulad":
-        import_oulad(args.folder)
-    elif args.command == "import-simulated":
-        import_simulated()
-    elif args.command == "train":
-        report_path = ROOT / "reports" / "model_metrics.json"
-        report = train_all(make_engine(), ROOT / "data" / "models.joblib", report_path)
-        print(summary(report))
+    COMMANDS[args.command][0](args)
 
 
 if __name__ == "__main__":
