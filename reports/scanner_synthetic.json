@@ -1,0 +1,105 @@
+{
+  "data": "SYNTHETIC: generated sheets, not real photos",
+  "seed": 2026,
+  "conditions": {
+    "flat": {
+      "sheets": 20,
+      "unreadable_sheets": 0,
+      "boxes": 1200,
+      "correct": 1200,
+      "wrong_signed": 0,
+      "wrong_empty": 0,
+      "uncertain": 0,
+      "accuracy_of_decided": 1.0,
+      "uncertain_share": 0.0
+    },
+    "rotation": {
+      "sheets": 20,
+      "unreadable_sheets": 0,
+      "boxes": 1200,
+      "correct": 1200,
+      "wrong_signed": 0,
+      "wrong_empty": 0,
+      "uncertain": 0,
+      "accuracy_of_decided": 1.0,
+      "uncertain_share": 0.0
+    },
+    "perspective": {
+      "sheets": 20,
+      "unreadable_sheets": 0,
+      "boxes": 1200,
+      "correct": 1200,
+      "wrong_signed": 0,
+      "wrong_empty": 0,
+      "uncertain": 0,
+      "accuracy_of_decided": 1.0,
+      "uncertain_share": 0.0
+    },
+    "shadow": {
+      "sheets": 20,
+      "unreadable_sheets": 0,
+      "boxes": 1200,
+      "correct": 1200,
+      "wrong_signed": 0,
+      "wrong_empty": 0,
+      "uncertain": 0,
+      "accuracy_of_decided": 1.0,
+      "uncertain_share": 0.0
+    },
+    "noise": {
+      "sheets": 20,
+      "unreadable_sheets": 0,
+      "boxes": 1200,
+      "correct": 1200,
+      "wrong_signed": 0,
+      "wrong_empty": 0,
+      "uncertain": 0,
+      "accuracy_of_decided": 1.0,
+      "uncertain_share": 0.0
+    },
+    "blur": {
+      "sheets": 20,
+      "unreadable_sheets": 0,
+      "boxes": 1200,
+      "correct": 1200,
+      "wrong_signed": 0,
+      "wrong_empty": 0,
+      "uncertain": 0,
+      "accuracy_of_decided": 1.0,
+      "uncertain_share": 0.0
+    },
+    "combined": {
+      "sheets": 20,
+      "unreadable_sheets": 0,
+      "boxes": 1200,
+      "correct": 1200,
+      "wrong_signed": 0,
+      "wrong_empty": 0,
+      "uncertain": 0,
+      "accuracy_of_decided": 1.0,
+      "uncertain_share": 0.0
+    },
+    "small_signatures": {
+      "sheets": 20,
+      "unreadable_sheets": 0,
+      "boxes": 1200,
+      "correct": 1197,
+      "wrong_signed": 0,
+      "wrong_empty": 0,
+      "uncertain": 3,
+      "accuracy_of_decided": 1.0,
+      "uncertain_share": 0.0025
+    },
+    "stray_marks": {
+      "sheets": 20,
+      "unreadable_sheets": 0,
+      "boxes": 1200,
+      "correct": 949,
+      "wrong_signed": 6,
+      "wrong_empty": 0,
+      "uncertain": 245,
+      "accuracy_of_decided": 0.9937,
+      "uncertain_share": 0.2042
+    }
+  }
+}
