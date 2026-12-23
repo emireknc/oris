@@ -17,14 +17,14 @@ INJECTION = "1; DROP TABLE students; --"
 
 
 def test_injection_in_addresses_is_refused(app, login):
-    client = login("ogretim")
+    client = login("danisman")
     course = f"/api/courses/{app.state.course_id}"
     assert client.get(f"/api/students/{INJECTION}?week=5").status_code == 422
     assert client.get(f"{course}/students", params={"week": INJECTION}).status_code == 422
 
 
 def test_injection_in_a_note_is_stored_as_plain_text(app, login):
-    client = login("ogretim")
+    client = login("danisman")
     student = client.get(f"/api/courses/{app.state.course_id}/students?week=8").json()[0]["id"]
     note = "'); DROP TABLE students; -- <script>alert(1)</script>"
     body = {"contacted_on": date.today().isoformat(), "channel": "email", "note": note}

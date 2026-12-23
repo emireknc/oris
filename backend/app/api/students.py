@@ -11,6 +11,7 @@ from pydantic import BaseModel, StringConstraints
 from sqlalchemy import case, func, select
 
 from app.api.deps import (
+    Advisor,
     Db,
     Teaching,
     Week,
@@ -21,6 +22,7 @@ from app.api.deps import (
     last_week,
     read_midterm_week,
 )
+from app.api.referrals import as_dict as referral_dict
 from app.features import FIRST_WEEK, SITTING, read_tables, snapshot_at
 from app.models import (
     Assessment,
@@ -29,6 +31,7 @@ from app.models import (
     CourseAccess,
     Enrollment,
     Intervention,
+    Referral,
     RiskScore,
     Student,
     User,
@@ -127,7 +130,7 @@ def _score(row: RiskScore | None):
 
 
 @router.get("/courses/{course_id}/students")
-def ranked_students(course_id: int, week: Week, db: Db, user: Teaching):
+def ranked_students(course_id: int, week: Week, db: Db, user: Advisor):
     """Highest combined level first, then highest model score."""
     course = check_access(db, user, course_id)
     check_week(course, week)
@@ -146,6 +149,12 @@ def ranked_students(course_id: int, week: Week, db: Db, user: Teaching):
             .group_by(Intervention.enrollment_id)
         ).all()
     )
+    referrals = {
+        r.enrollment_id: "closed" if r.closed_at else "open"
+        for r in db.scalars(
+            select(Referral).join(Enrollment).where(Enrollment.course_id == course_id).order_by(Referral.id)
+        )
+    }
     result = []
     for score, pseudonym in rows:
         if score.week != week:
@@ -159,6 +168,7 @@ def ranked_students(course_id: int, week: Week, db: Db, user: Teaching):
                 "change": round(score.probability - previous.probability, 3) if previous else None,
                 "previous_level": previous.combined_level if previous else None,
                 "last_contact": contacts.get(score.enrollment_id),
+                "referral": referrals.get(score.enrollment_id),
             }
         )
     result.sort(key=lambda s: (-LEVELS.index(s["level"]), -s["probability"], s["pseudonym"]))
@@ -172,7 +182,7 @@ def contacted_students(course_id: int, week: Week, db: Db, user: Teaching):
     """Everyone with a contact note, latest contact first. The level is the one of the selected week."""
     course = check_access(db, user, course_id)
     check_week(course, week)
-    rows = db.execute(
+    query = (
         select(Intervention, User.username, Student.pseudonym, RiskScore.combined_level)
         .join(User, User.id == Intervention.user_id)
         .join(Enrollment, Enrollment.id == Intervention.enrollment_id)
@@ -181,8 +191,10 @@ def contacted_students(course_id: int, week: Week, db: Db, user: Teaching):
         .where(Enrollment.course_id == course_id)
         .order_by(Intervention.contacted_on.desc(), Intervention.id.desc())
     )
+    if user.role == "lecturer":
+        query = query.where(Enrollment.id.in_(select(Referral.enrollment_id)))
     students: dict[int, dict] = {}
-    for contact, by, pseudonym, level in rows:
+    for contact, by, pseudonym, level in db.execute(query):
         student = students.setdefault(
             contact.enrollment_id,
             {"id": contact.enrollment_id, "pseudonym": pseudonym, "level": level, "contacts": []},
@@ -271,6 +283,15 @@ def student_detail(enrollment_id: int, week: Week, db: Db, user: Teaching):
         ],
         "submissions": submissions,
         "interventions": _interventions(db, enrollment_id),
+        "referrals": [
+            referral_dict(referral, by)
+            for referral, by in db.execute(
+                select(Referral, User.username)
+                .join(User, User.id == Referral.user_id)
+                .where(Referral.enrollment_id == enrollment_id)
+                .order_by(Referral.id.desc())
+            )
+        ],
     }
 
 

@@ -58,7 +58,7 @@ def evaluate_scanner(_args) -> None:
 
 
 def load_test(_args) -> None:
-    password = demo_passwords(DATA / "demo_users.json")["ogretim"]
+    password = demo_passwords(DATA / "demo_users.json")["danisman"]
     print(write_report("load_test.json", run_load_test(DATA / "app.db", password)))
 
 

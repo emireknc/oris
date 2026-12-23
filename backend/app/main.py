@@ -6,7 +6,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from sqlalchemy import Engine
 
-from app.api import attendance, students, system, users
+from app.api import attendance, referrals, students, system, users
 from app.db import ROOT, make_engine
 from app.models import Base
 from app.security import LoginThrottle
@@ -42,7 +42,7 @@ def create_app(
             response.headers["Cache-Control"] = "no-cache"  # always ask for the newest page after an update
         return response
 
-    for module in (students, attendance, system, users):
+    for module in (students, referrals, attendance, system, users):
         app.include_router(module.router, prefix="/api")
 
     if frontend.is_dir():

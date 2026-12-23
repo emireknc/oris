@@ -5,6 +5,7 @@ import { Contacts } from './pages/Contacts'
 import { Model } from './pages/Model'
 import { MyAccount } from './pages/MyAccount'
 import { Overview } from './pages/Overview'
+import { Referrals } from './pages/Referrals'
 import { Scan } from './pages/Scan'
 import { Sources } from './pages/Sources'
 import { Student } from './pages/Student'
@@ -14,7 +15,8 @@ import { Empty, Loaded, longDate } from './ui'
 type Role = User['role']
 const PAGES: { path: string; title: string; roles: Role[] }[] = [
   { path: 'genel', title: 'Genel Bakış', roles: ['lecturer', 'advisor'] },
-  { path: 'riskli', title: 'Riskli Öğrenciler', roles: ['lecturer', 'advisor'] },
+  { path: 'riskli', title: 'Riskli Öğrenciler', roles: ['advisor'] },
+  { path: 'yonlendirilen', title: 'Yönlendirilen Öğrenciler', roles: ['lecturer', 'advisor'] },
   { path: 'gorusmeler', title: 'Görüşülen Öğrenciler', roles: ['lecturer', 'advisor'] },
   { path: 'yoklama', title: 'Yoklama Okut', roles: ['lecturer'] },
   { path: 'yonetim', title: 'Yönetim', roles: ['admin'] },
@@ -109,14 +111,14 @@ function LayersIcon() {
 function Shell({ user }: { user: User }) {
   const [path, id] = useRoute()
   const pages = PAGES.filter((p) => p.roles.includes(user.role))
-  const active = path === 'ogrenci' ? 'riskli' : path
+  const active = path === 'ogrenci' ? (user.role === 'lecturer' ? 'yonlendirilen' : 'riskli') : path
   const page = pages.find((p) => p.path === active) ?? pages[0]
   async function logout() {
     await api('/logout', { method: 'POST' }).catch(() => null)
     location.hash = ''
     window.dispatchEvent(new Event('signed-out'))
   }
-  const needsCourse = ['genel', 'riskli', 'gorusmeler', 'yoklama'].includes(page.path)
+  const needsCourse = ['genel', 'riskli', 'yonlendirilen', 'gorusmeler', 'yoklama'].includes(page.path)
   return (
     <div className="shell">
       <header className="topbar">
@@ -140,7 +142,7 @@ function Shell({ user }: { user: User }) {
       <main>
         <h1>{path === 'ogrenci' ? 'Öğrenci Detayı' : page.title}</h1>
         {needsCourse ? (
-          <CoursePages me={user.username} page={path === 'ogrenci' && id ? 'ogrenci' : page.path} id={id} />
+          <CoursePages user={user} page={path === 'ogrenci' && id ? 'ogrenci' : page.path} id={id} />
         ) : page.path === 'model' ? (
           <Model />
         ) : page.path === 'kaynaklar' ? (
@@ -155,7 +157,7 @@ function Shell({ user }: { user: User }) {
   )
 }
 
-function CoursePages({ me, page, id }: { me: string; page: string; id?: string }) {
+function CoursePages({ user, page, id }: { user: User; page: string; id?: string }) {
   const state = useApi<Course[]>('/courses')
   const [courseId, setCourseId] = useState<number>()
   return (
@@ -163,13 +165,13 @@ function CoursePages({ me, page, id }: { me: string; page: string; id?: string }
       {(courses) => {
         const course = courses.find((c) => c.id === courseId) ?? courses[0]
         if (!course) return <Empty>Size atanmış ders yok.</Empty>
-        return <CourseView key={course.id} courses={courses} course={course} onCourse={setCourseId} me={me} page={page} id={id} />
+        return <CourseView key={course.id} courses={courses} course={course} onCourse={setCourseId} user={user} page={page} id={id} />
       }}
     </Loaded>
   )
 }
 
-function CourseView(props: { courses: Course[]; course: Course; onCourse: (id: number) => void; me: string; page: string; id?: string }) {
+function CourseView(props: { courses: Course[]; course: Course; onCourse: (id: number) => void; user: User; page: string; id?: string }) {
   const { courses, course, page, id } = props
   const [week, setWeek] = useState(() => {
     const saved = Number(sessionStorage.getItem('week'))
@@ -238,10 +240,11 @@ function CourseView(props: { courses: Course[]; course: Course; onCourse: (id: n
           <b>Simüle veri.</b> Bu sınıftaki öğrenciler ve kayıtlar kurgusaldır.
         </p>
       )}
-      {page === 'genel' && <Overview course={course} week={week} />}
+      {page === 'genel' && <Overview course={course} week={week} studentsPage={props.user.role === 'lecturer' ? 'yonlendirilen' : 'riskli'} />}
       {page === 'riskli' && <Students course={course} week={week} />}
-      {page === 'gorusmeler' && <Contacts course={course} week={week} me={props.me} />}
-      {page === 'ogrenci' && <Student key={id} id={id!} week={week} />}
+      {page === 'gorusmeler' && <Contacts course={course} week={week} me={props.user.username} />}
+      {page === 'yonlendirilen' && <Referrals course={course} week={week} role={props.user.role} />}
+      {page === 'ogrenci' && <Student key={id} id={id!} week={week} role={props.user.role} />}
       {page === 'yoklama' && <Scan key={week} course={course} week={week} />}
     </>
   )

@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.features import FIRST_WEEK
-from app.models import AuditLog, Course, CourseAccess, Enrollment, Setting, User
+from app.models import AuditLog, Course, CourseAccess, Enrollment, Referral, Setting, User
 from app.security import session_user
 from app.weeks import week_of
 
@@ -43,6 +43,7 @@ def require(*roles: str):
 
 # Administrators manage settings and the audit log; they do not see students (data minimisation).
 Teaching = Annotated[User, require("lecturer", "advisor")]
+Advisor = Annotated[User, require("advisor")]
 Lecturer = Annotated[User, require("lecturer")]
 Admin = Annotated[User, require("admin")]
 
@@ -60,10 +61,15 @@ def check_access(db: Session, user: User, course_id: int) -> Course:
 
 
 def get_enrollment(db: Session, user: User, enrollment_id: int) -> tuple[Enrollment, Course]:
+    """Advisors open every student of their courses, lecturers only the referred ones."""
     enrollment = db.get(Enrollment, enrollment_id)
     if enrollment is None:
         raise HTTPException(404, "Öğrenci bulunamadı.")
-    return enrollment, check_access(db, user, enrollment.course_id)
+    course = check_access(db, user, enrollment.course_id)
+    referred = select(Referral.id).where(Referral.enrollment_id == enrollment_id)
+    if user.role == "lecturer" and db.scalar(referred.limit(1)) is None:
+        raise HTTPException(404, "Öğrenci bulunamadı.")
+    return enrollment, course
 
 
 def last_week(course: Course) -> int:

@@ -32,7 +32,7 @@ def test_new_lecturer_signs_in_and_sees_only_the_assigned_course(app, login):
     body = {"role": "lecturer", "course_ids": []}
     assert admin.put(f"/api/users/{account(admin, 'ayse.yilmaz')['id']}", json=body).status_code == 204
     assert client.get("/api/courses").json() == []
-    assert client.get(f"/api/courses/{app.state.course_id}/students?week=8").status_code == 404
+    assert client.get(f"/api/courses/{app.state.course_id}/overview?week=8").status_code == 404
 
 
 @pytest.mark.parametrize("name", ["ogretim", "danisman", None])

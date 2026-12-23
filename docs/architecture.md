@@ -58,9 +58,9 @@ flowchart TD
     P --> CB[Combined level]
     AT --> CB
     P --> RE[Up to 3 reasons]
-    CB --> LI[Ranked list for the lecturer]
+    CB --> LI[Ranked list for the advisor]
     RE --> LI
-    LI --> H[The lecturer decides whom to contact]
+    LI --> H[The advisor decides whom to contact or refer to the lecturer]
 ```
 
 ## Use cases
@@ -71,7 +71,9 @@ flowchart LR
     Y([Administrator])
     U1(View class overview)
     U2(View ranked list and reasons)
-    U3(View student detail)
+    U3(View student detail: lecturers only for referred students)
+    U12(Refer a student to the lecturer)
+    U13(View referred students and close a referral)
     U4(Record a contact and search the contacted students)
     U5(Print roster)
     U6(Scan the attendance sheet)
@@ -81,22 +83,28 @@ flowchart LR
     U10(View audit log)
     U11(Manage accounts)
     L --- U1
-    L --- U2
     L --- U3
     L --- U4
     L --- U5
     L --- U6
+    L --- U13
     U6 -. include .-> U7
     A --- U1
     A --- U2
     A --- U3
     A --- U4
+    A --- U12
+    A --- U13
     Y --- U8
     Y --- U9
     Y --- U10
     Y --- U11
 ```
 Administrators cannot open student pages (data minimisation).
+
+Lecturers have little time, so the advisor follows the risk list and passes a student on with a short note. The server
+returns the ranked list to advisors only, and opens a student for a lecturer only after a referral (`get_enrollment` in
+`backend/app/api/deps.py`). A lecturer still sees class totals and the attendance sheet of the own course.
 
 There is no self-registration. The administrator opens accounts, assigns the role and the courses, gives temporary
 passwords and closes accounts (`backend/app/api/users.py`). Accounts are closed and not deleted, because contact notes
@@ -233,6 +241,8 @@ erDiagram
     enrollments ||--o{ risk_scores : has
     enrollments ||--o{ interventions : has
     users ||--o{ interventions : writes
+    enrollments ||--o{ referrals : has
+    users ||--o{ referrals : writes
     users ||--o{ login_sessions : opens
     users ||--o{ course_access : has
     courses ||--o{ course_access : grants
@@ -328,6 +338,14 @@ erDiagram
         string channel
         string note
         datetime created_at
+    }
+    referrals {
+        int id PK
+        int enrollment_id FK
+        int user_id FK
+        string note
+        datetime created_at
+        datetime closed_at
     }
     audit_log {
         int id PK

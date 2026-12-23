@@ -39,6 +39,7 @@ def test_every_endpoint_needs_a_login(app, login):
         ("danisman", "GET", "{course}/students?week=5", 200),
         ("danisman", "GET", "{course}/roster.pdf?week=5", 403),
         ("danisman", "PUT", "{course}/attendance?week=5", 403),
+        ("ogretim", "GET", "{course}/students?week=5", 403),
         ("ogretim", "GET", "/api/settings", 403),
         ("ogretim", "GET", "/api/audit-log", 403),
         ("yonetici", "GET", "/api/audit-log", 200),
@@ -115,7 +116,7 @@ def test_administrator_moves_the_midterm_week(login):
 
 
 def test_list_is_ranked_and_explained(login, course):
-    rows = login("ogretim").get(f"{course}/students?week=12").json()
+    rows = login("danisman").get(f"{course}/students?week=12").json()
     order = [("high", "medium", "low").index(r["level"]) for r in rows]
     assert len(rows) == 60 and order == sorted(order)
     assert all(len(r["reasons"]) <= 3 for r in rows)
@@ -127,7 +128,7 @@ def test_list_is_ranked_and_explained(login, course):
 
 
 def test_detail_never_shows_later_weeks(login, course):
-    client = login("ogretim")
+    client = login("danisman")
     student = first_student(client, course)["id"]
     early = client.get(f"/api/students/{student}?week=5").json()
     late = client.get(f"/api/students/{student}?week=14").json()
@@ -138,7 +139,7 @@ def test_detail_never_shows_later_weeks(login, course):
 
 @pytest.mark.parametrize("week", ["2", "15", "abc", "5;DROP TABLE users"])
 def test_invalid_weeks_are_refused(login, course, week):
-    assert login("ogretim").get(f"{course}/students", params={"week": week}).status_code == 422
+    assert login("danisman").get(f"{course}/students", params={"week": week}).status_code == 422
 
 
 def test_intervention_log(app, login, course):
@@ -160,12 +161,12 @@ def test_intervention_log(app, login, course):
 
 
 def test_settings_change_levels_and_are_logged(login, course):
-    admin, lecturer = login("yonetici"), login("ogretim")
-    before = lecturer.get(f"{course}/students?week=10").json()
+    admin, advisor = login("yonetici"), login("danisman")
+    before = advisor.get(f"{course}/students?week=10").json()
     settings = admin.get("/api/settings").json()
     settings["attendance_rule"] |= {"row_medium": 1, "row_high": 1}
     assert admin.put("/api/settings", json=settings).status_code == 200
-    after = lecturer.get(f"{course}/students?week=10").json()
+    after = advisor.get(f"{course}/students?week=10").json()
     high = [sum(r["attendance_level"] == "high" for r in rows) for rows in (before, after)]
     assert high[1] > high[0]
     assert "change_settings" in {row["action"] for row in admin.get("/api/audit-log").json()}
@@ -196,7 +197,8 @@ def test_retention(app):
             )
         db.commit()
     with app.state.engine.begin() as con:
-        assert purge(con, date(2026, 12, 24)) == {"courses": 0, "interventions": 1, "audit_entries": 0}
+        expected = {"courses": 0, "interventions": 1, "referrals": 0, "audit_entries": 0}
+        assert purge(con, date(2026, 12, 24)) == expected
     with app.state.engine.begin() as con:
         removed = purge(con, date(2028, 12, 24))
         assert (removed["courses"], removed["students"]) == (1, 60)
@@ -206,7 +208,9 @@ def test_retention(app):
 def test_contact_list_groups_by_student_with_the_latest_first(app, login):
     lecturer, advisor = login("ogretim"), login("danisman")
     course = f"/api/courses/{app.state.course_id}"
-    first, second = (s["id"] for s in lecturer.get(f"{course}/students?week=8").json()[:2])
+    first, second = (s["id"] for s in advisor.get(f"{course}/students?week=8").json()[:2])
+    for student in (first, second):
+        assert advisor.post(f"/api/students/{student}/referrals", json={"note": "x"}).status_code == 201
     assert lecturer.get(f"{course}/contacts?week=8").json() == []
     for client, student, day, note in (
         (lecturer, first, "2026-10-05", "ilk"),

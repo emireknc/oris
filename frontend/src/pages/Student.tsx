@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
-import { api, CHANNELS, useApi, type Contact, type Detail, type Status } from '../api'
+import { api, CHANNELS, useApi, type Contact, type Detail, type Referral, type Status, type User } from '../api'
 import { LineChart } from '../charts'
-import { Card, Empty, LevelBadge, Loaded, decimal, levelLabel, longDate, percent } from '../ui'
+import { Card, Empty, LevelBadge, Loaded, decimal, dayOf, levelLabel, longDate, percent } from '../ui'
 import { Reasons } from './Students'
 
 const ATTENDANCE: Record<Status, [string, string]> = {
@@ -22,12 +22,12 @@ function timing(days: number | null) {
   return days === 0 ? 'Son gün' : days > 0 ? `${days} gün erken` : `${-days} gün geç`
 }
 
-export function Student({ id, week }: { id: string; week: number }) {
+export function Student({ id, week, role }: { id: string; week: number; role: User['role'] }) {
   const state = useApi<Detail>(`/students/${id}?week=${week}`)
   return (
     <>
       <p>
-        <a href="#/riskli">← Listeye dön</a>
+        <a href={role === 'lecturer' ? '#/yonlendirilen' : '#/riskli'}>← Listeye dön</a>
       </p>
       <Loaded state={state}>
         {(data) => {
@@ -72,6 +72,7 @@ export function Student({ id, week }: { id: string; week: number }) {
                   <Empty>Bu hafta için puan yok.</Empty>
                 )}
               </Card>
+              <Referred id={id} referrals={data.referrals} canRefer={role === 'advisor'} onSaved={state.reload} />
               <Card title="Model puanının seyri" note="Görüşme yapılan haftalar çizgiyle işaretlenir. Sonraki değişim, görüşmenin sonucu olarak yorumlanamaz.">
                 <LineChart
                   label="Haftalara göre model puanı"
@@ -213,6 +214,62 @@ function Contacts(props: { id: string; start: string | null; week: number; conta
             <li key={c.id}>
               <b>{longDate(c.date)}</b> · {CHANNELS[c.channel]} · {c.by}
               <p>{c.note}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
+  )
+}
+
+/** The advisor passes the student on to the lecturer; the lecturer reads the note here. */
+function Referred(props: { id: string; referrals: Referral[]; canRefer: boolean; onSaved: () => void }) {
+  const [note, setNote] = useState('')
+  const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
+  const waiting = props.referrals.some((r) => !r.closed_at)
+
+  async function submit(event: FormEvent) {
+    event.preventDefault()
+    setSaving(true)
+    setError('')
+    try {
+      await api(`/students/${props.id}/referrals`, { method: 'POST', json: { note } })
+      setNote('')
+      props.onSaved()
+    } catch (e) {
+      setError((e as Error).message)
+    }
+    setSaving(false)
+  }
+
+  return (
+    <Card
+      title={props.canRefer ? 'Hocaya yönlendir' : 'Danışmanın yönlendirmesi'}
+      note={props.canRefer ? 'Dersin hocası bu öğrenciyi ancak yönlendirirseniz görür. Sağlık gibi özel bilgileri yazmayın.' : undefined}
+    >
+      {props.canRefer && !waiting && (
+        <form className="filters" onSubmit={submit}>
+          <label className="grow">
+            Hocaya not
+            <textarea required maxLength={500} rows={2} value={note} onChange={(e) => setNote(e.target.value)} />
+          </label>
+          <button className="primary" disabled={saving || !note.trim()}>
+            {saving ? 'Gönderiliyor…' : 'Hocaya yönlendir'}
+          </button>
+        </form>
+      )}
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
+      {props.referrals.length > 0 && (
+        <ul className="contacts">
+          {props.referrals.map((r) => (
+            <li key={r.id}>
+              <b>{dayOf(r.at)}</b> · {r.by} · {r.closed_at ? `✓ Hoca tamamladı, ${dayOf(r.closed_at)}` : 'Hocada bekliyor'}
+              <p>{r.note}</p>
             </li>
           ))}
         </ul>

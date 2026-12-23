@@ -18,6 +18,9 @@ export const whole = (value: number) => value.toLocaleString('tr-TR')
 export const longDate = (iso: string) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
 
+export const dayOf = (time: string) =>
+  new Date(time).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
+
 /** Shape and text carry the level, so it never depends on colour alone. */
 export function LevelIcon({ level }: { level: Level }) {
   const color = `var(--${level})`

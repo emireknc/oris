@@ -166,6 +166,18 @@ class Intervention(Base):
     created_at: Mapped[datetime] = mapped_column(default=now)
 
 
+class Referral(Base):
+    """An advisor passes a student on to the lecturers of the course. Open until a lecturer closes it."""
+
+    __tablename__ = "referrals"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    enrollment_id: Mapped[int] = fk("enrollments.id", index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    note: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(default=now)
+    closed_at: Mapped[datetime | None]
+
+
 class AuditLog(Base):
     __tablename__ = "audit_log"
     id: Mapped[int] = mapped_column(primary_key=True)

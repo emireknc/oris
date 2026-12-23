@@ -1,4 +1,4 @@
-"""The demo from start to finish: find a student, print, sign, scan, review, save, contact, look again."""
+"""The demo from start to finish: find and refer a student, print, sign, scan, save, contact, look again."""
 
 import cv2
 import numpy as np
@@ -8,7 +8,7 @@ from app.demo import write_demo_photo
 
 def test_demo_story(app, login, tmp_path):
     course = f"/api/courses/{app.state.course_id}"
-    client = login("ogretim")
+    client, advisor = login("ogretim"), login("danisman")
 
     # Replay the term: more students need attention in week 12 than in week 4.
     def flagged(week):
@@ -16,8 +16,11 @@ def test_demo_story(app, login, tmp_path):
         return levels["medium"] + levels["high"]
 
     assert flagged(12) > flagged(4)
-    student = client.get(f"{course}/students?week=14").json()[0]
+    student = advisor.get(f"{course}/students?week=14").json()[0]
     assert student["reasons"]
+    # The advisor passes the student on; only then can the lecturer open the student.
+    referral = {"note": "Eksik çalışmaları birlikte planlamak iyi olur."}
+    assert advisor.post(f"/api/students/{student['id']}/referrals", json=referral).status_code == 201
 
     # Week 14 has no attendance yet. Print the roster, then upload the generated photo.
     assert not client.get(f"{course}/overview?week=14").json()["attendance_recorded"]

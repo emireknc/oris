@@ -82,7 +82,7 @@ def run(database: Path, password: str) -> dict:
         try:
             _wait_until_ready(url, server)
             with httpx.Client(base_url=url, timeout=60) as client:
-                login = client.post("/api/login", json={"username": "ogretim", "password": password})
+                login = client.post("/api/login", json={"username": "danisman", "password": password})
                 login.raise_for_status()
                 course = client.get("/api/courses").json()[0]["id"]
                 listed = client.get(f"/api/courses/{course}/students", params={"week": WEEK}).json()

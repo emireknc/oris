@@ -2,7 +2,7 @@ import { useApi, type Course, type Overview as Data } from '../api'
 import { LevelBars, LineChart } from '../charts'
 import { Card, LEVELS, LevelIcon, Loaded, decimal, percent } from '../ui'
 
-export function Overview({ course, week }: { course: Course; week: number }) {
+export function Overview({ course, week, studentsPage }: { course: Course; week: number; studentsPage: string }) {
   const state = useApi<Data>(`/courses/${course.id}/overview?week=${week}`)
   return (
     <Loaded state={state}>
@@ -16,7 +16,7 @@ export function Overview({ course, week }: { course: Course; week: number }) {
           <>
             <div className="tiles">
               {LEVELS.map((l) => (
-                <a key={l.id} className="tile" href="#/riskli">
+                <a key={l.id} className="tile" href={`#/${studentsPage}`}>
                   <span className="tile-label">
                     <LevelIcon level={l.id} /> {l.label}
                   </span>

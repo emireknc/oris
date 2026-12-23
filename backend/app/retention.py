@@ -4,7 +4,7 @@ from datetime import date, datetime, timedelta
 
 from sqlalchemy import Connection, delete, select
 
-from app.models import AuditLog, Course, Enrollment, Intervention, Setting, Student
+from app.models import AuditLog, Course, Enrollment, Intervention, Referral, Setting, Student
 
 DEFAULT_DAYS = 365
 
@@ -23,12 +23,12 @@ def purge(con: Connection, today: date) -> dict[str, int]:
         for course in con.execute(dated)
         if course.start_date + timedelta(days=course.length_days) < limit
     ]
+    midnight = datetime.combine(limit, datetime.min.time())
     removed = {
         "courses": con.execute(delete(Course).where(Course.id.in_(ended))).rowcount,
         "interventions": con.execute(delete(Intervention).where(Intervention.contacted_on < limit)).rowcount,
-        "audit_entries": con.execute(
-            delete(AuditLog).where(AuditLog.at < datetime.combine(limit, datetime.min.time()))
-        ).rowcount,
+        "referrals": con.execute(delete(Referral).where(Referral.created_at < midnight)).rowcount,
+        "audit_entries": con.execute(delete(AuditLog).where(AuditLog.at < midnight)).rowcount,
     }
     if ended:
         enrolled = select(Enrollment.student_id)

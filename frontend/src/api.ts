@@ -45,7 +45,9 @@ export type Ranked = Score & {
   change: number | null
   previous_level: Level | null
   last_contact: string | null
+  referral: 'open' | 'closed' | null
 }
+export type Referral = { id: number; at: string; by: string; note: string; closed_at: string | null }
 export type Contact = { id: number; date: string; channel: string; note: string; by: string }
 export const CHANNELS: Record<string, string> = {
   meeting: 'Yüz yüze görüşme',
@@ -82,6 +84,7 @@ export type Detail = {
     class_average: number | null
   }[]
   interventions: Contact[]
+  referrals: Referral[]
 }
 export type Box = {
   enrollment_id: number

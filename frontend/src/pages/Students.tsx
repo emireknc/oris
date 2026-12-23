@@ -90,7 +90,10 @@ export function Students({ course, week }: { course: Course; week: number }) {
                   {shown.map((s) => (
                     <tr key={s.id}>
                       <td data-label="Öğrenci">
-                        <a href={`#/ogrenci/${s.id}`}>{s.pseudonym}</a>
+                        <span>
+                          <a href={`#/ogrenci/${s.id}`}>{s.pseudonym}</a>
+                          {s.referral && <small>{s.referral === 'open' ? 'Hocaya yönlendirildi' : 'Hoca ilgilendi'}</small>}
+                        </span>
                       </td>
                       <td data-label="Düzey">
                         <LevelBadge level={s.level} />

@@ -2,7 +2,8 @@
 
 ÖRİS stands for *Öğrenci Risk İzleme Sistemi*.
 
-Shows lecturers which students may need support early, why, and what they could do about it.
+Shows academic advisors which students may need support early, why, and what they could do about it.
+Advisors refer students to the lecturer when the course itself is the problem.
 The score supports a human decision. It must never affect grades or trigger penalties.
 
 ## Setup
