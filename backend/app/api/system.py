@@ -70,7 +70,7 @@ def _report(request: Request, name: str) -> dict | None:
 
 @router.get("/model-performance")
 def model_performance(request: Request, _: CurrentUser):
-    """Real OULAD results and, kept apart from them, the synthetic scanner test and the simulated conversations."""
+    """Real OULAD results and, kept apart, the synthetic scanner test and the simulated conversations."""
     return {
         "model": _report(request, "model_metrics.json"),
         "scanner": _report(request, "scanner_synthetic.json"),
