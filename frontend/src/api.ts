@@ -11,6 +11,7 @@ export type Course = {
   source: string
   first_week: number
   last_week: number
+  week_notes: Record<number, string>
 }
 export type Overview = {
   week: number

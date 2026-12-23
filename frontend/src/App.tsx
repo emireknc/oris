@@ -209,6 +209,7 @@ function CourseView(props: { courses: Course[]; course: Course; onCourse: (id: n
           <output>
             <b>{week}. hafta</b>
             <small>{overview.data?.week === week && overview.data.week_end ? `${longDate(overview.data.week_end)} sonu` : ' '}</small>
+            <small>{course.week_notes[week] ?? ' '}</small>
           </output>
           {page !== 'yoklama' && <button onClick={play}>{playing ? 'Durdur' : 'Dönemi oynat'}</button>}
         </div>

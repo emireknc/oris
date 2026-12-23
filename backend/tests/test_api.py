@@ -89,7 +89,15 @@ def test_overview_counts_every_student_once(login, course):
     assert sum(data["levels"].values()) == data["students"] == 60
     assert [w["week"] for w in data["weeks"]] == list(range(1, 11))
     assert data["weeks"][1]["levels"] is None
-    assert data["week_end"] == "2026-11-22"
+    assert data["week_end"] == "2026-11-29"
+
+
+def test_demo_term_follows_the_university_calendar(login, course):
+    """Week 8 is the general midterm week, 9 to 15 November. Teaching ends on 27 December."""
+    client = login("ogretim")
+    ends = [client.get(f"{course}/overview?week={week}").json()["week_end"] for week in (8, 14)]
+    assert ends == ["2026-11-15", "2026-12-27"]
+    assert set(client.get("/api/courses").json()[0]["week_notes"]) == {"7", "8", "14"}
 
 
 def test_list_is_ranked_and_explained(login, course):

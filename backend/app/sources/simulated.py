@@ -14,6 +14,14 @@ from app.weeks import week_of
 
 WEEKS = 14
 ATTENDANCE_WEEKS = 13  # week 14 is left open, so that the scanner can fill it in the demo
+START = date(2026, 9, 21)
+# Dates follow Sakarya University's public 2026-2027 calendar. General midterms are in week 8 (9-15 November);
+# computer engineering starts one week earlier. Labels only: the simulated behaviour ignores exam weeks.
+WEEK_NOTES = {
+    7: "Vize dönemi (bölüm)",
+    8: "Vize dönemi",
+    14: "Son ders haftası, finaller 28 Aralık'ta başlıyor",
+}
 COURSE = {"code": "DEMO101", "term": "2026-Güz"}
 TITLE = "Örnek Ders (simüle veri)"
 PATTERNS = {"steady": 26, "gradual": 10, "sudden": 8, "recovering": 7, "attends_low_grades": 9}
@@ -71,9 +79,7 @@ class SimulatedSource(StudentDataSource):
 
         students = pd.DataFrame({"pseudonym": list(self.patterns())})
         return SourceBundle(
-            courses=pd.DataFrame(
-                [{**COURSE, "title": TITLE, "length_days": 7 * WEEKS, "start_date": date(2026, 9, 14)}]
-            ),
+            courses=pd.DataFrame([{**COURSE, "title": TITLE, "length_days": 7 * WEEKS, "start_date": START}]),
             students=students.assign(gender=None, age_band=None, disability=None),
             enrollments=students.assign(
                 **COURSE, registered_day=-7, unregistered_day=None, final_result=None

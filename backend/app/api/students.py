@@ -25,6 +25,7 @@ from app.models import (
     WeeklyActivity,
 )
 from app.rules import LEVELS
+from app.sources.simulated import WEEK_NOTES, SimulatedSource
 from app.weeks import cutoff_day
 
 router = APIRouter()
@@ -43,6 +44,7 @@ def courses(db: Db, user: Teaching):
             "start_date": c.start_date,
             "first_week": FIRST_WEEK,
             "last_week": last_week(c),
+            "week_notes": WEEK_NOTES if c.source == SimulatedSource.name else {},
         }
         for c in rows
     ]
