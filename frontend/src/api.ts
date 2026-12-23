@@ -3,6 +3,11 @@ import { useCallback, useEffect, useState } from 'react'
 export type Level = 'low' | 'medium' | 'high'
 export type Status = 'present' | 'absent' | 'excused'
 export type User = { username: string; role: 'lecturer' | 'advisor' | 'admin' }
+export const ROLES: Record<User['role'], string> = {
+  lecturer: 'Öğretim elemanı',
+  advisor: 'Akademik danışman',
+  admin: 'Yönetici',
+}
 export type Course = {
   id: number
   code: string

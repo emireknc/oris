@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { api, useApi, type Course, type Overview as OverviewData, type User } from './api'
+import { api, ROLES, useApi, type Course, type Overview as OverviewData, type User } from './api'
 import { Admin } from './pages/Admin'
 import { Model } from './pages/Model'
+import { MyAccount } from './pages/MyAccount'
 import { Overview } from './pages/Overview'
 import { Scan } from './pages/Scan'
 import { Sources } from './pages/Sources'
@@ -17,8 +18,8 @@ const PAGES: { path: string; title: string; roles: Role[] }[] = [
   { path: 'model', title: 'Model Performansı', roles: ['lecturer', 'advisor', 'admin'] },
   { path: 'kaynaklar', title: 'Veri Kaynakları', roles: ['lecturer', 'advisor', 'admin'] },
   { path: 'yonetim', title: 'Yönetim', roles: ['admin'] },
+  { path: 'hesabim', title: 'Hesabım', roles: ['lecturer', 'advisor', 'admin'] },
 ]
-const ROLES: Record<Role, string> = { lecturer: 'Öğretim elemanı', advisor: 'Akademik danışman', admin: 'Yönetici' }
 
 function useRoute() {
   const read = () => location.hash.replace(/^#\/?/, '').split('/')
@@ -142,8 +143,10 @@ function Shell({ user }: { user: User }) {
           <Model />
         ) : page.path === 'kaynaklar' ? (
           <Sources />
+        ) : page.path === 'hesabim' ? (
+          <MyAccount user={user} />
         ) : (
-          <Admin />
+          <Admin me={user.username} />
         )}
       </main>
     </div>

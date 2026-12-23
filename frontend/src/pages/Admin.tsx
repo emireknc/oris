@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, useApi } from '../api'
 import { Card, Empty, Loaded } from '../ui'
+import { Users } from './Users'
 
 type Rule = { row_medium: number; row_high: number; rate_medium: number; rate_high: number; rate_min_weeks: number }
 type Settings = { attendance_rule: Rule; retention_days: number; midterm_week: number }
@@ -15,6 +16,11 @@ const ACTIONS: Record<string, string> = {
   print_roster: 'Yoklama listesi indirdi',
   save_attendance: 'Yoklama kaydetti',
   change_settings: 'Ayarları değiştirdi',
+  create_user: 'Hesap açtı',
+  update_user: 'Hesabı düzenledi',
+  reset_password: 'Yeni parola verdi',
+  close_user: 'Hesabı kapattı',
+  change_password: 'Kendi parolasını değiştirdi',
 }
 const FIELDS: { key: keyof Rule; label: string; scale?: number }[] = [
   { key: 'row_medium', label: '“İzlenmeli” için üst üste devamsızlık' },
@@ -24,11 +30,12 @@ const FIELDS: { key: keyof Rule; label: string; scale?: number }[] = [
   { key: 'rate_min_weeks', label: 'Oranın hesaplanması için en az yoklama sayısı' },
 ]
 
-export function Admin() {
+export function Admin({ me }: { me: string }) {
   const settings = useApi<Settings>('/settings')
   const log = useApi<Entry[]>('/audit-log')
   return (
     <>
+      <Users me={me} onChange={log.reload} />
       <Loaded state={settings}>{(data) => <Form initial={data} onSaved={log.reload} />}</Loaded>
       <Loaded state={log}>
         {(entries) => (

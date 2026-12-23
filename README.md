@@ -25,6 +25,7 @@ From `backend/`: `python -m uvicorn --factory app.main:create_app`, then open ht
 
 - Users: `ogretim` (lecturer), `danisman` (advisor), `yonetici` (administrator).
   `seed-demo` creates random local passwords in `data/demo_users.json`.
+  The administrator opens more accounts on the Yönetim page. `seed-demo` resets the three demo accounts only.
 - `data/demo/yoklama-hafta-14.jpg` is a generated photo for the attendance scanner. Select week 14.
 - Run `seed-demo` again before a presentation to remove earlier test entries.
 

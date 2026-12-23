@@ -98,6 +98,10 @@ flowchart LR
 ```
 Administrators cannot open student pages (data minimisation).
 
+There is no self-registration. The administrator opens accounts, assigns the role and the courses, gives temporary
+passwords and closes accounts (`backend/app/api/users.py`). Accounts are closed and not deleted, because contact notes
+and the audit log refer to them; a closed account has an empty password hash. Everyone can change their own password.
+
 ## Class diagram
 Most of the logic is written as plain functions. The diagram shows the classes, and the main modules as «module».
 ```mermaid

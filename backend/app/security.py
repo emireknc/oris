@@ -50,8 +50,9 @@ def _digest(token: str) -> str:
 
 def authenticate(db: Session, username: str, password: str) -> User | None:
     user = db.scalar(select(User).where(User.username == username))
-    valid = check_password(password, user.password_hash if user else _UNKNOWN_USER)
-    return user if user and valid else None
+    stored = user.password_hash if user else ""  # empty: the account is closed
+    valid = check_password(password, stored or _UNKNOWN_USER)
+    return user if stored and valid else None
 
 
 def open_session(db: Session, user: User) -> str:
@@ -70,6 +71,11 @@ def session_user(db: Session, token: str | None) -> User | None:
     return db.scalar(
         query.where(LoginSession.token_hash == _digest(token), LoginSession.expires_at > int(time.time()))
     )
+
+
+def close_all_sessions(db: Session, user: User, keep: str | None = None) -> None:
+    query = delete(LoginSession).where(LoginSession.user_id == user.id)
+    db.execute(query.where(LoginSession.token_hash != _digest(keep)) if keep else query)
 
 
 def close_session(db: Session, token: str | None) -> None:
