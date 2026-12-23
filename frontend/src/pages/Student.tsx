@@ -1,19 +1,9 @@
 import { useState, type FormEvent } from 'react'
-import { api, useApi, type Contact, type Detail, type Status } from '../api'
+import { api, CHANNELS, useApi, type Contact, type Detail, type Status } from '../api'
 import { LineChart } from '../charts'
 import { Card, Empty, LevelBadge, Loaded, decimal, levelLabel, longDate, percent } from '../ui'
 import { Reasons } from './Students'
 
-const CHANNELS: Record<string, string> = {
-  meeting: 'Yüz yüze görüşme',
-  email: 'E-posta',
-  phone: 'Telefon',
-  extra_lesson: 'Ek ders verildi',
-  online_lesson: 'Canlı ders yapıldı',
-  extra_work: 'Ek ödev verildi (puan dışı)',
-  referral: 'Danışmana yönlendirildi',
-  other: 'Diğer',
-}
 const ATTENDANCE: Record<Status, [string, string]> = {
   present: ['✓', 'Katıldı'],
   absent: ['✕', 'Katılmadı'],

@@ -72,13 +72,14 @@ flowchart LR
     U1(View class overview)
     U2(View ranked list and reasons)
     U3(View student detail)
-    U4(Record a contact)
+    U4(Record a contact and search the contacted students)
     U5(Print roster)
     U6(Scan the attendance sheet)
     U7(Confirm uncertain boxes and save)
     U8(View model performance and data sources)
     U9(Change attendance rule, midterm week and retention)
     U10(View audit log)
+    U11(Manage accounts)
     L --- U1
     L --- U2
     L --- U3
@@ -86,15 +87,14 @@ flowchart LR
     L --- U5
     L --- U6
     U6 -. include .-> U7
-    L --- U8
     A --- U1
     A --- U2
     A --- U3
     A --- U4
-    A --- U8
     Y --- U8
     Y --- U9
     Y --- U10
+    Y --- U11
 ```
 Administrators cannot open student pages (data minimisation).
 

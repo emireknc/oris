@@ -12,6 +12,7 @@ const ACTIONS: Record<string, string> = {
   login_failed: 'Hatalı giriş denemesi',
   view_student_list: 'Öğrenci listesini görüntüledi',
   view_student: 'Öğrenci ayrıntısını görüntüledi',
+  view_contacts: 'Görüşme listesini görüntüledi',
   add_intervention: 'Görüşme kaydı ekledi',
   print_roster: 'Yoklama listesi indirdi',
   save_attendance: 'Yoklama kaydetti',

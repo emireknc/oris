@@ -108,6 +108,7 @@ td small { display: block; }
 .contacts { list-style: none; padding: 0; margin: 1rem 0 0; }
 .contacts li { border-top: 1px solid var(--line); padding: 0.6rem 0; }
 .contacts p { margin: 0.2rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.contact-note { white-space: pre-wrap; overflow-wrap: anywhere; }
 .provides { list-style: none; padding: 0; }
 .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
 .tabs [aria-pressed='true'] { background: var(--accent); color: #fff; border-color: var(--accent); }

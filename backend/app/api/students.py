@@ -167,6 +167,32 @@ def ranked_students(course_id: int, week: Week, db: Db, user: Teaching):
     return result
 
 
+@router.get("/courses/{course_id}/contacts")
+def contacted_students(course_id: int, week: Week, db: Db, user: Teaching):
+    """Everyone with a contact note, latest contact first. The level is the one of the selected week."""
+    course = check_access(db, user, course_id)
+    check_week(course, week)
+    rows = db.execute(
+        select(Intervention, User.username, Student.pseudonym, RiskScore.combined_level)
+        .join(User, User.id == Intervention.user_id)
+        .join(Enrollment, Enrollment.id == Intervention.enrollment_id)
+        .join(Student, Student.id == Enrollment.student_id)
+        .outerjoin(RiskScore, (RiskScore.enrollment_id == Enrollment.id) & (RiskScore.week == week))
+        .where(Enrollment.course_id == course_id)
+        .order_by(Intervention.contacted_on.desc(), Intervention.id.desc())
+    )
+    students: dict[int, dict] = {}
+    for contact, by, pseudonym, level in rows:
+        student = students.setdefault(
+            contact.enrollment_id,
+            {"id": contact.enrollment_id, "pseudonym": pseudonym, "level": level, "contacts": []},
+        )
+        student["contacts"].append(_contact(contact, by))
+    audit(db, user, "view_contacts", f"course={course_id}")
+    db.commit()
+    return list(students.values())
+
+
 @router.get("/students/{enrollment_id}")
 def student_detail(enrollment_id: int, week: Week, db: Db, user: Teaching):
     enrollment, course = get_enrollment(db, user, enrollment_id)
@@ -248,6 +274,10 @@ def student_detail(enrollment_id: int, week: Week, db: Db, user: Teaching):
     }
 
 
+def _contact(row: Intervention, by: str) -> dict:
+    return {"id": row.id, "date": row.contacted_on, "channel": row.channel, "note": row.note, "by": by}
+
+
 def _interventions(db, enrollment_id: int) -> list[dict]:
     rows = db.execute(
         select(Intervention, User.username)
@@ -255,10 +285,7 @@ def _interventions(db, enrollment_id: int) -> list[dict]:
         .where(Intervention.enrollment_id == enrollment_id)
         .order_by(Intervention.contacted_on.desc(), Intervention.id.desc())
     )
-    return [
-        {"id": i.id, "date": i.contacted_on, "channel": i.channel, "note": i.note, "by": name}
-        for i, name in rows
-    ]
+    return [_contact(contact, by) for contact, by in rows]
 
 
 class InterventionIn(BaseModel):

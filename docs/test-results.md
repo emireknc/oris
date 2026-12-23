@@ -34,6 +34,21 @@ features (see the modelling notes). The table shows the current model.
 
 The system uses gradient boosting. It was chosen by cross-validation inside 2013, not from this table.
 
+### Why are the 70-90% scores too high?
+In week 8 the students with a score of 80-90% had an average score of 85%, but only 61% were really at risk. At 70-80% it was
+75% against 66%. The page "Model Performansı" shows this. One course causes most of it: BBB 2014J (1737 of the test students).
+Its first assignment counted 5% of the mark in 2013 but 0% in 2014J. Many students got a token score there: the lowest tenth
+got 1 point or less, against 55 in the other terms. The model read this as failing. In the 80-90% range, 471 of the 1149 students
+are from this course, and only 31% of them were at risk.
+
+| Week 8, gradient boosting | Calibration error | 70-80%: score / real | 80-90%: score / real |
+|---|---|---|---|
+| All courses | 0.042 | 75% / 66% | 85% / 61% |
+| Without BBB 2014J | 0.016 | 75% / 71% | 85% / 82% |
+
+The second row only explains the error; the reported results keep all courses. A possible fix is to ignore scores of assignments
+with no weight. It was found by looking at the test year, so it is not applied: it would need new test data to be judged fairly.
+
 ### Did the last change help?
 Gradient boosting on 2014, previous version → current version:
 

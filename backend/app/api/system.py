@@ -69,7 +69,7 @@ def _report(request: Request, name: str) -> dict | None:
 
 
 @router.get("/model-performance")
-def model_performance(request: Request, _: CurrentUser):
+def model_performance(request: Request, _: Admin):
     """Real OULAD results and, kept apart, the synthetic scanner test and the simulated conversations."""
     return {
         "model": _report(request, "model_metrics.json"),
@@ -79,7 +79,7 @@ def model_performance(request: Request, _: CurrentUser):
 
 
 @router.get("/data-sources")
-def data_sources(db: Db, _: CurrentUser):
+def data_sources(db: Db, _: Admin):
     """Row counts per source. The descriptions belong to the interface."""
     rows = db.execute(
         select(Course.source, func.count(func.distinct(Course.id)), func.count(Enrollment.id))

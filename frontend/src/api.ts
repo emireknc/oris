@@ -47,6 +47,16 @@ export type Ranked = Score & {
   last_contact: string | null
 }
 export type Contact = { id: number; date: string; channel: string; note: string; by: string }
+export const CHANNELS: Record<string, string> = {
+  meeting: 'Yüz yüze görüşme',
+  email: 'E-posta',
+  phone: 'Telefon',
+  extra_lesson: 'Ek ders verildi',
+  online_lesson: 'Canlı ders yapıldı',
+  extra_work: 'Ek ödev verildi (puan dışı)',
+  referral: 'Danışmana yönlendirildi',
+  other: 'Diğer',
+}
 export type Detail = {
   id: number
   pseudonym: string

@@ -42,6 +42,11 @@ def test_every_endpoint_needs_a_login(app, login):
         ("ogretim", "GET", "/api/settings", 403),
         ("ogretim", "GET", "/api/audit-log", 403),
         ("yonetici", "GET", "/api/audit-log", 200),
+        ("yonetici", "GET", "{course}/contacts?week=5", 403),
+        ("yonetici", "GET", "/api/model-performance", 200),
+        ("yonetici", "GET", "/api/data-sources", 200),
+        ("ogretim", "GET", "/api/model-performance", 403),
+        ("danisman", "GET", "/api/data-sources", 403),
     ],
 )
 def test_roles(login, course, user, method, path, status):
@@ -196,3 +201,22 @@ def test_retention(app):
         removed = purge(con, date(2028, 12, 24))
         assert (removed["courses"], removed["students"]) == (1, 60)
         assert not con.execute(select(AuditLog)).all()
+
+
+def test_contact_list_groups_by_student_with_the_latest_first(app, login):
+    lecturer, advisor = login("ogretim"), login("danisman")
+    course = f"/api/courses/{app.state.course_id}"
+    first, second = (s["id"] for s in lecturer.get(f"{course}/students?week=8").json()[:2])
+    assert lecturer.get(f"{course}/contacts?week=8").json() == []
+    for client, student, day, note in (
+        (lecturer, first, "2026-10-05", "ilk"),
+        (lecturer, second, "2026-10-12", "ikinci"),
+        (advisor, first, "2026-10-20", "son"),
+    ):
+        body = {"contacted_on": day, "channel": "phone", "note": note}
+        assert client.post(f"/api/students/{student}/interventions", json=body).status_code == 201
+    listed = lecturer.get(f"{course}/contacts?week=8").json()
+    assert [s["id"] for s in listed] == [first, second]
+    assert [(c["note"], c["by"]) for c in listed[0]["contacts"]] == [("son", "danisman"), ("ilk", "ogretim")]
+    assert listed[0]["level"] in ("low", "medium", "high")
+    assert lecturer.get("/api/courses/999/contacts?week=8").status_code == 404
