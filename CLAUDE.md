@@ -33,6 +33,7 @@ BSM 401 project, Sakarya University. Report due 2026-12-28; demo must work by th
 - Train and evaluate (about 1 minute): `python -m app.cli train`
 - Reset the demo (needs trained models): `python -m app.cli seed-demo`
 - Scanner test: `python -m app.cli evaluate-scanner`
+- Load test (about 1 minute, uses a temporary copy): `python -m app.cli load-test`
 - Run: `python -m uvicorn --factory app.main:create_app`; build the UI first with `npm run build` in `frontend/`
 - Tests: `python -m pytest`; lint: `python -m ruff check .`
 

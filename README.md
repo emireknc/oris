@@ -26,8 +26,13 @@ From `backend/`: `python -m uvicorn --factory app.main:create_app`, then open ht
 - `data/demo/yoklama-hafta-14.jpg` is a generated photo for the attendance scanner. Select week 14.
 - Run `seed-demo` again before a presentation to remove earlier test entries.
 
-Tests: `python -m pytest` in `backend/`.
+Tests: `python -m pytest` in `backend/`. Load test: `python -m app.cli load-test`.
 The database is SQLite (`data/app.db`) by default. `DATABASE_URL` selects PostgreSQL, which has not been tested yet.
+
+## Documents
+[Requirements](docs/requirements.md) · [Architecture and diagrams](docs/architecture.md) ·
+[Modelling notes](docs/modelling-notes.md) · [Test results](docs/test-results.md) ·
+[Project notes](docs/project-notes.md) · [Change log](docs/changelog.md)
 
 ## Real data
 Download OULAD from https://archive.ics.uci.edu/dataset/349 and extract the CSV files into `data/raw/oulad/`:
