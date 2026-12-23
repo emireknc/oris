@@ -3,12 +3,12 @@
 Measured on 23 December 2026. The numbers come from the files in `reports/` and from test runs of this version.
 
 ## Automated tests
-116 tests passed, 0 failed (`python -m pytest`). `ruff` and the TypeScript check report no errors.
+120 tests passed, 0 failed (`python -m pytest`). `ruff` and the TypeScript check report no errors.
 
 | Area | Files | Tests |
 |---|---|---|
 | API, end-to-end demo, security | `test_api`, `test_demo_e2e`, `test_security` | 33 |
-| Scanner, simulated class, model | `test_scanner`, `test_simulated`, `test_model` | 23 |
+| Scanner, simulated class and conversations, model | `test_scanner`, `test_simulated`, `test_contact_sim`, `test_model` | 27 |
 | Import, features and leakage, rules and explanations, CSV | `test_oulad_import`, `test_features`, `test_rules`, `test_csv_source` | 60 |
 
 ## Risk model (real OULAD data)
@@ -65,6 +65,42 @@ False alarm rate / missed rate. These attributes are not model inputs.
 
 Error rates are not equal between groups. The age group 55+ has only 105 to 117 students and is left out here; it is in
 the JSON report. A real use would need this check on local data. More limitations: [modelling notes](modelling-notes.md).
+
+## Whom does the lecturer reach?
+### Real data (OULAD 2014)
+Of 100 students a lecturer talks to, how many really failed or withdrew later?
+
+| Week | Chosen at random | Top 10% of the model |
+|---|---|---|
+| 3 | 44 | 80 |
+| 5 | 43 | 86 |
+| 8 | 41 | 92 |
+| 12 | 39 | 95 |
+
+### Conversations during a term (SIMULATED)
+`python -m app.cli simulate-contacts`. 30 fictional classes of 60 students. The risk model is the real one; the students, their reactions and
+the results are simulated. **This is not evidence that conversations work.** Assumptions, fixed before the first run:
+- At most 20 conversations per class with every method: 2 per week in weeks 3 to 12, or all of them in week 10 after the midterm results.
+- 20%, 40% or 60% of the students listen. They move half of the way to high engagement from the next week on.
+- Grade: 20% coursework, 30% midterm, 50% final exam. Pass at 50, without grading on a curve.
+
+Without any conversation 44.3 of 100 students fail. If 40% listen (per 100 students):
+
+| Method | Talked to | Would have failed | Of these listened | Of these passed | Fewer failures (95% margin) | Median week |
+|---|---|---|---|---|---|---|
+| Random choice | 33.3 | 15.3 | 6.2 | 2.7 | 2.7 ± 0.8 | 8 |
+| No activity in 2 weeks | 23.0 | 17.2 | 7.6 | 2.9 | 2.9 ± 0.7 | 9 |
+| Wait for the midterm, lowest marks | 33.3 | 27.9 | 11.7 | 0.7 | 0.7 ± 0.4 | 10 |
+| ÖRİS list | 33.1 | 25.9 | 10.2 | 1.9 | 1.9 ± 0.7 | 8 |
+
+- With the same number of conversations, ÖRİS reaches clearly more students who would fail than a random choice.
+- Waiting for the midterm finds slightly more of them, but so late that few still pass.
+- **ÖRİS does not lead to more passes than a random choice or the simple rule here.** It also lists students who attend but have low
+  grades. Under our assumptions a conversation raises engagement and hardly helps them; they would need academic support.
+- We did not change the assumptions after seeing this result.
+
+A real answer needs a pilot: agree on the method in advance, contact students in some groups and not in comparable others,
+and compare the pass rates. Ethics approval and the KVKK assessment come first.
 
 ## Attendance scanner (synthetic)
 **Generated sheets, not real photos.** 20 sheets and 1,200 boxes per condition.

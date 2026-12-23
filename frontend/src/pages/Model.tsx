@@ -34,8 +34,20 @@ type Report = {
   scanner: {
     conditions: Record<string, { boxes: number; uncertain_share: number; accuracy_of_decided: number; wrong_signed: number; wrong_empty: number }>
   } | null
+  contacts: {
+    failures_without_contact: number
+    assumptions: { classes: number; students_per_class: number; most_conversations_per_class: number; pass_grade: number }
+    methods: Record<string, Record<string, Contacts>>
+  } | null
 }
+type Contacts = { talked_to: number; talked_to_who_would_fail: number; of_these_listened: number; of_these_passed: number }
 
+const METHODS: Record<string, string> = {
+  random: 'Rastgele seçim',
+  inactive_rule: 'Basit kural: 2 haftadır etkinlik yok',
+  after_midterm: 'Vize sonucunu bekleyip en düşük notlular',
+  oris: 'ÖRİS listesi',
+}
 const MODELS: Record<string, string> = {
   logistic_regression: 'Lojistik regresyon',
   gradient_boosting: 'Gradient boosting',
@@ -93,9 +105,10 @@ export function Model() {
   const [week, setWeek] = useState(8)
   return (
     <Loaded state={state}>
-      {({ model, scanner }) => (
+      {({ model, scanner, contacts }) => (
         <>
           {model ? <ModelReport model={model} week={week} setWeek={setWeek} /> : <Empty>Model raporu bulunamadı.</Empty>}
+          {contacts && <ContactReport report={contacts} />}
           {scanner && (
             <Card
               title="Yoklama tarayıcısı"
@@ -134,6 +147,59 @@ export function Model() {
         </>
       )}
     </Loaded>
+  )
+}
+
+function ContactReport({ report }: { report: NonNullable<Report['contacts']> }) {
+  const rates = Object.keys(Object.values(report.methods)[0])
+  const [rate, setRate] = useState(rates[Math.floor(rates.length / 2)])
+  const { classes, students_per_class, most_conversations_per_class, pass_grade } = report.assumptions
+  return (
+    <Card
+      title="Hoca öğrencilerle görüşseydi?"
+      note={
+        <>
+          <span className="tag">Simüle senaryo</span> {classes} hayali sınıf, {students_per_class} kişilik. Her yöntemde sınıf başına en çok{' '}
+          {most_conversations_per_class} görüşme. Öğrencinin dinleyip dinlemediği ve bunun etkisi varsayımdır; görüşmenin işe yaradığını kanıtlamaz.
+        </>
+      }
+    >
+      <div className="tabs" role="group" aria-label="Hocayı dinleyen öğrenci oranı">
+        {rates.map((r) => (
+          <button key={r} aria-pressed={r === rate} onClick={() => setRate(r)}>
+            {percent(Number(r))} dinlerse
+          </button>
+        ))}
+      </div>
+      <div className="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Yöntem (100 öğrencide)</th>
+              <th>Görüşülen</th>
+              <th>Görüşülmese kalacak olan</th>
+              <th>Bunlardan dinleyen</th>
+              <th>Bunlardan dersi geçen</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries(report.methods).map(([name, byRate]) => (
+              <tr key={name}>
+                <td>{METHODS[name] ?? name}</td>
+                <td>{decimal(byRate[rate].talked_to, 1)}</td>
+                <td>{decimal(byRate[rate].talked_to_who_would_fail, 1)}</td>
+                <td>{decimal(byRate[rate].of_these_listened, 1)}</td>
+                <td>{decimal(byRate[rate].of_these_passed, 1)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Hiç görüşme olmasa 100 öğrenciden {decimal(report.failures_without_contact, 1)} kişi kalırdı. Geçme notu sabit {pass_grade} kabul edildi, çan
+        eğrisi uygulanmadı. Riskli öğrenciyi bulmak tek başına yetmez: konu eksiği olan öğrenciye görüşmeden farklı bir destek gerekir.
+      </p>
+    </Card>
   )
 }
 
@@ -274,7 +340,7 @@ function ModelReport(props: { model: NonNullable<Report['model']>; week: number;
         <Card title="Adalet kontrolü" note="Bu bilgiler modele verilmez; yalnızca hata oranlarını karşılaştırmak için kullanılır.">
           <GroupTable head="Grup" groups={Object.entries(result.fairness[model.chosen_model]).map(([k, g]) => [GROUPS[k], g])} />
         </Card>
-        <Card title="Derslere göre hata" note="CCC dersi eğitim yılında yoktu; model onu ilk kez testte gördü.">
+        <Card title="Derslere göre hata" note="AAA–GGG veri kümesindeki derslerin kodlarıdır, harf notu değildir. CCC eğitim yılında yoktu; model onu ilk kez testte gördü.">
           <GroupTable head="Ders" groups={[['', result.by_module[model.chosen_model]]]} />
         </Card>
       </div>

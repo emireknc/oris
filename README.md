@@ -29,6 +29,7 @@ From `backend/`: `python -m uvicorn --factory app.main:create_app`, then open ht
 - Run `seed-demo` again before a presentation to remove earlier test entries.
 
 Tests: `python -m pytest` in `backend/`. Load test: `python -m app.cli load-test`.
+Simulated conversations: `python -m app.cli simulate-contacts`.
 The database is SQLite (`data/app.db`) by default. `DATABASE_URL` selects PostgreSQL, which has not been tested yet.
 
 ## Documents

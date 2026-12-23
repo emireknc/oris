@@ -1,0 +1,153 @@
+{
+  "data": "SIMULATED students and SIMULATED reactions. Not evidence that conversations work.",
+  "unit": "students per 100, averaged over the classes",
+  "assumptions": {
+    "classes": 30,
+    "students_per_class": 60,
+    "most_conversations_per_class": 20,
+    "contact_weeks": [
+      3,
+      12
+    ],
+    "after_midterm_week": 10,
+    "effect": "engagement moves 50% of the way to 0.85 from the next week",
+    "pass_grade": 50,
+    "weights": {
+      "coursework": 0.2,
+      "midterm": 0.3,
+      "final": 0.5
+    },
+    "seed": 2026
+  },
+  "failures_without_contact": 44.3,
+  "methods": {
+    "random": {
+      "0.2": {
+        "talked_to": 33.3,
+        "talked_to_who_would_fail": 15.3,
+        "of_these_listened": 3.2,
+        "of_these_passed": 1.7,
+        "failed_in_the_end": 42.7,
+        "fewer_failures": 1.7,
+        "margin_95": 0.5,
+        "median_week": 8.0
+      },
+      "0.4": {
+        "talked_to": 33.3,
+        "talked_to_who_would_fail": 15.3,
+        "of_these_listened": 6.2,
+        "of_these_passed": 2.7,
+        "failed_in_the_end": 41.6,
+        "fewer_failures": 2.7,
+        "margin_95": 0.8,
+        "median_week": 8.0
+      },
+      "0.6": {
+        "talked_to": 33.3,
+        "talked_to_who_would_fail": 15.3,
+        "of_these_listened": 9.5,
+        "of_these_passed": 3.2,
+        "failed_in_the_end": 41.1,
+        "fewer_failures": 3.2,
+        "margin_95": 0.8,
+        "median_week": 8.0
+      }
+    },
+    "inactive_rule": {
+      "0.2": {
+        "talked_to": 23.0,
+        "talked_to_who_would_fail": 17.2,
+        "of_these_listened": 4.2,
+        "of_these_passed": 1.7,
+        "failed_in_the_end": 42.6,
+        "fewer_failures": 1.7,
+        "margin_95": 0.6,
+        "median_week": 9.0
+      },
+      "0.4": {
+        "talked_to": 23.0,
+        "talked_to_who_would_fail": 17.2,
+        "of_these_listened": 7.6,
+        "of_these_passed": 2.9,
+        "failed_in_the_end": 41.4,
+        "fewer_failures": 2.9,
+        "margin_95": 0.7,
+        "median_week": 9.0
+      },
+      "0.6": {
+        "talked_to": 23.0,
+        "talked_to_who_would_fail": 17.2,
+        "of_these_listened": 10.7,
+        "of_these_passed": 3.9,
+        "failed_in_the_end": 40.4,
+        "fewer_failures": 3.9,
+        "margin_95": 0.7,
+        "median_week": 9.0
+      }
+    },
+    "after_midterm": {
+      "0.2": {
+        "talked_to": 33.3,
+        "talked_to_who_would_fail": 27.9,
+        "of_these_listened": 5.7,
+        "of_these_passed": 0.4,
+        "failed_in_the_end": 43.9,
+        "fewer_failures": 0.4,
+        "margin_95": 0.3,
+        "median_week": 10.0
+      },
+      "0.4": {
+        "talked_to": 33.3,
+        "talked_to_who_would_fail": 27.9,
+        "of_these_listened": 11.7,
+        "of_these_passed": 0.7,
+        "failed_in_the_end": 43.7,
+        "fewer_failures": 0.7,
+        "margin_95": 0.4,
+        "median_week": 10.0
+      },
+      "0.6": {
+        "talked_to": 33.3,
+        "talked_to_who_would_fail": 27.9,
+        "of_these_listened": 17.3,
+        "of_these_passed": 0.9,
+        "failed_in_the_end": 43.4,
+        "fewer_failures": 0.9,
+        "margin_95": 0.4,
+        "median_week": 10.0
+      }
+    },
+    "oris": {
+      "0.2": {
+        "talked_to": 33.1,
+        "talked_to_who_would_fail": 25.9,
+        "of_these_listened": 5.2,
+        "of_these_passed": 1.0,
+        "failed_in_the_end": 43.3,
+        "fewer_failures": 1.0,
+        "margin_95": 0.5,
+        "median_week": 8.0
+      },
+      "0.4": {
+        "talked_to": 33.1,
+        "talked_to_who_would_fail": 25.9,
+        "of_these_listened": 10.2,
+        "of_these_passed": 1.9,
+        "failed_in_the_end": 42.4,
+        "fewer_failures": 1.9,
+        "margin_95": 0.7,
+        "median_week": 8.0
+      },
+      "0.6": {
+        "talked_to": 33.1,
+        "talked_to_who_would_fail": 26.0,
+        "of_these_listened": 15.6,
+        "of_these_passed": 2.8,
+        "failed_in_the_end": 41.6,
+        "fewer_failures": 2.8,
+        "margin_95": 0.8,
+        "median_week": 8.0
+      }
+    }
+  }
+}
