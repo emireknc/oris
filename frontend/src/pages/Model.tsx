@@ -54,6 +54,8 @@ const MODELS: Record<string, string> = {
 }
 const GROUPS: Record<string, string> = { gender: 'Cinsiyet', age_band: 'Yaş', disability: 'Engellilik' }
 const VALUES: Record<string, string> = { F: 'Kadın', M: 'Erkek', yes: 'Var', no: 'Yok', '55<=': '55 ve üzeri' }
+// The dataset calls its courses AAA to GGG, which looks like letter grades.
+const COURSES: Record<string, string> = Object.fromEntries([...'ABCDEFG'].map((c, i) => [c.repeat(3), `Ders ${i + 1}`]))
 const CONDITIONS: Record<string, string> = {
   flat: 'Düz tarama',
   rotation: 'Dönük',
@@ -85,7 +87,7 @@ function GroupTable({ head, groups }: { head: string; groups: [string, Group][] 
               <tr key={title + name}>
                 <td>
                   {title && `${title}: `}
-                  {VALUES[name] ?? name}
+                  {VALUES[name] ?? COURSES[name] ?? name}
                 </td>
                 <td>{whole(g.students)}</td>
                 <td>{percent(g.at_risk_share)}</td>
@@ -340,7 +342,7 @@ function ModelReport(props: { model: NonNullable<Report['model']>; week: number;
         <Card title="Adalet kontrolü" note="Bu bilgiler modele verilmez; yalnızca hata oranlarını karşılaştırmak için kullanılır.">
           <GroupTable head="Grup" groups={Object.entries(result.fairness[model.chosen_model]).map(([k, g]) => [GROUPS[k], g])} />
         </Card>
-        <Card title="Derslere göre hata" note="AAA–GGG veri kümesindeki derslerin kodlarıdır, harf notu değildir. CCC eğitim yılında yoktu; model onu ilk kez testte gördü.">
+        <Card title="Derslere göre hata" note="Veri kümesindeki 7 ders. Ders 3 eğitim yılında yoktu; model onu ilk kez testte gördü.">
           <GroupTable head="Ders" groups={[['', result.by_module[model.chosen_model]]]} />
         </Card>
       </div>

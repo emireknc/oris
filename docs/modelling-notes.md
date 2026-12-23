@@ -19,6 +19,7 @@ Numbers come from `reports/model_metrics.json`, produced by `python -m app.cli t
 ## Limitations
 - Gradient boosting is only slightly better than logistic regression.
 - Week 3 is weak: about half of the students who later fail or withdraw are missed.
+- The interface shows the courses AAA to GGG as "Ders 1" to "Ders 7", because the codes look like letter grades.
 - CCC exists only in 2014, so the model never saw it in training. Its week 3 false alarm rate is far above the others.
 - Predictions between 0.6 and 0.8 are often too high. The largest gap is in week 5: 0.75 predicted, 0.56 observed. We did
   not adjust for this, because that would mean tuning on the test year.
