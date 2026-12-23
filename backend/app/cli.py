@@ -7,6 +7,7 @@ from pathlib import Path
 
 from app.db import ROOT, make_engine
 from app.demo import demo_passwords, seed, write_demo_photo
+from app.load_test import run as run_load_test
 from app.loader import load_bundle
 from app.retention import purge
 from app.scanner_eval import evaluate
@@ -54,6 +55,11 @@ def evaluate_scanner(_args) -> None:
     print(write_report("scanner_synthetic.json", evaluate()))
 
 
+def load_test(_args) -> None:
+    password = demo_passwords(DATA / "demo_users.json")["ogretim"]
+    print(write_report("load_test.json", run_load_test(DATA / "app.db", password)))
+
+
 def purge_old(_args) -> None:
     with make_engine().begin() as con:
         print("Removed:", purge(con, date.today()))
@@ -65,6 +71,7 @@ COMMANDS = {
     "seed-demo": (seed_demo, "reset the simulated class, demo users and generated sheet photo"),
     "import-csv": (import_csv, "import a course from CSV files and score it"),
     "evaluate-scanner": (evaluate_scanner, "test the scanner on generated sheets"),
+    "load-test": (load_test, "measure response times on a temporary copy of the demo database"),
     "purge": (purge_old, "delete records older than the retention setting"),
 }
 

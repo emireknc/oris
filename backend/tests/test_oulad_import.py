@@ -37,8 +37,7 @@ CSV = {
         "AAA,2013J,10,101,7,9\n"  # week 2
     ),
     "vle": (
-        "id_site,code_module,code_presentation,activity_type\n"
-        "100,AAA,2013J,resource\n101,AAA,2013J,quiz\n"
+        "id_site,code_module,code_presentation,activity_type\n100,AAA,2013J,resource\n101,AAA,2013J,quiz\n"
     ),
 }
 

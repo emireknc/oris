@@ -1,0 +1,73 @@
+{
+  "note": "One local server process with SQLite. Client and server share one computer. Users send requests without pauses.",
+  "machine": {
+    "system": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 12
+  },
+  "seconds_per_level": 8,
+  "concurrent_users": {
+    "1": {
+      "requests": 465,
+      "failed": 0,
+      "requests_per_second": 57.8,
+      "median_ms": 11,
+      "p95_ms": 33,
+      "pages": {
+        "overview": {
+          "median_ms": 7,
+          "p95_ms": 12
+        },
+        "student_list": {
+          "median_ms": 11,
+          "p95_ms": 18
+        },
+        "student_detail": {
+          "median_ms": 29,
+          "p95_ms": 38
+        }
+      }
+    },
+    "10": {
+      "requests": 402,
+      "failed": 0,
+      "requests_per_second": 47.7,
+      "median_ms": 151,
+      "p95_ms": 499,
+      "pages": {
+        "overview": {
+          "median_ms": 85,
+          "p95_ms": 225
+        },
+        "student_list": {
+          "median_ms": 133,
+          "p95_ms": 271
+        },
+        "student_detail": {
+          "median_ms": 328,
+          "p95_ms": 617
+        }
+      }
+    },
+    "30": {
+      "requests": 357,
+      "failed": 0,
+      "requests_per_second": 38.1,
+      "median_ms": 498,
+      "p95_ms": 1245,
+      "pages": {
+        "overview": {
+          "median_ms": 387,
+          "p95_ms": 1046
+        },
+        "student_list": {
+          "median_ms": 399,
+          "p95_ms": 915
+        },
+        "student_detail": {
+          "median_ms": 857,
+          "p95_ms": 1393
+        }
+      }
+    }
+  }
+}
