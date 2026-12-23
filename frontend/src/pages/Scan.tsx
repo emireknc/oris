@@ -5,6 +5,26 @@ import { Card, Loaded } from '../ui'
 const READ: Record<Box['status'], string> = { signed: 'İmza var', empty: 'Boş', uncertain: 'Emin değil' }
 const FROM_BOX: Record<Box['status'], Status | ''> = { signed: 'present', empty: 'absent', uncertain: '' }
 
+// On a phone, `capture` opens the back camera directly. Computers ignore it, so the camera button is hidden there.
+function PhotoButton(props: { label: string; camera?: boolean; disabled: boolean; onFile: (file: File) => void }) {
+  return (
+    <label className={props.camera ? 'button primary camera' : 'button'} aria-disabled={props.disabled}>
+      {props.label}
+      <input
+        type="file"
+        accept="image/jpeg,image/png"
+        capture={props.camera ? 'environment' : undefined}
+        disabled={props.disabled}
+        onChange={(e) => {
+          const file = e.target.files?.[0]
+          e.target.value = ''
+          if (file) props.onFile(file)
+        }}
+      />
+    </label>
+  )
+}
+
 export function Scan({ course, week }: { course: Course; week: number }) {
   const overview = useApi<Overview>(`/courses/${course.id}/overview?week=${week}`)
   const [preview, setPreview] = useState('')
@@ -65,17 +85,10 @@ export function Scan({ course, week }: { course: Course; week: number }) {
             {(data) => (
               <>
                 {data.attendance_recorded && <p className="warning">Bu haftanın yoklaması kayıtlı. Kaydederseniz üzerine yazılır.</p>}
-                <input
-                  type="file"
-                  aria-label="Yoklama fotoğrafı"
-                  accept="image/jpeg,image/png"
-                  disabled={busy}
-                  onChange={(e) => {
-                    const file = e.target.files?.[0]
-                    e.target.value = ''
-                    if (file) upload(file)
-                  }}
-                />
+                <div className="uploads">
+                  <PhotoButton label="Fotoğraf çek" camera disabled={busy} onFile={upload} />
+                  <PhotoButton label="Galeriden veya dosyadan seç" disabled={busy} onFile={upload} />
+                </div>
               </>
             )}
           </Loaded>
