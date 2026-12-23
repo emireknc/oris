@@ -1,0 +1,292 @@
+{
+  "data": "OULAD (real, distance learning)",
+  "model": "gradient_boosting",
+  "exams": {
+    "2013B -> 2013J": {
+      "3": {
+        "students": 7714,
+        "at_risk_share": 0.4204,
+        "top_10_percent_precision": 0.8155,
+        "roc_auc": 0.6953
+      },
+      "5": {
+        "students": 7621,
+        "at_risk_share": 0.4129,
+        "top_10_percent_precision": 0.8508,
+        "roc_auc": 0.7309
+      },
+      "8": {
+        "students": 7463,
+        "at_risk_share": 0.4005,
+        "top_10_percent_precision": 0.9226,
+        "roc_auc": 0.786
+      },
+      "12": {
+        "students": 7311,
+        "at_risk_share": 0.388,
+        "top_10_percent_precision": 0.9659,
+        "roc_auc": 0.831
+      }
+    },
+    "2013 -> 2014B": {
+      "3": {
+        "students": 6578,
+        "at_risk_share": 0.49,
+        "top_10_percent_precision": 0.8725,
+        "roc_auc": 0.74
+      },
+      "5": {
+        "students": 6421,
+        "at_risk_share": 0.4772,
+        "top_10_percent_precision": 0.9257,
+        "roc_auc": 0.7637
+      },
+      "8": {
+        "students": 6211,
+        "at_risk_share": 0.4595,
+        "top_10_percent_precision": 0.9535,
+        "roc_auc": 0.8114
+      },
+      "12": {
+        "students": 6020,
+        "at_risk_share": 0.4422,
+        "top_10_percent_precision": 0.9884,
+        "roc_auc": 0.8558
+      }
+    },
+    "2013 -> 2014J": {
+      "3": {
+        "students": 9205,
+        "at_risk_share": 0.4074,
+        "top_10_percent_precision": 0.7649,
+        "roc_auc": 0.6884
+      },
+      "5": {
+        "students": 9010,
+        "at_risk_share": 0.3945,
+        "top_10_percent_precision": 0.8133,
+        "roc_auc": 0.7225
+      },
+      "8": {
+        "students": 8792,
+        "at_risk_share": 0.3793,
+        "top_10_percent_precision": 0.8969,
+        "roc_auc": 0.768
+      },
+      "12": {
+        "students": 8484,
+        "at_risk_share": 0.3568,
+        "top_10_percent_precision": 0.9401,
+        "roc_auc": 0.8133
+      }
+    },
+    "2013 and 2014B -> 2014J": {
+      "3": {
+        "students": 9205,
+        "at_risk_share": 0.4074,
+        "top_10_percent_precision": 0.7638,
+        "roc_auc": 0.6878
+      },
+      "5": {
+        "students": 9010,
+        "at_risk_share": 0.3945,
+        "top_10_percent_precision": 0.8276,
+        "roc_auc": 0.7199
+      },
+      "8": {
+        "students": 8792,
+        "at_risk_share": 0.3793,
+        "top_10_percent_precision": 0.8958,
+        "roc_auc": 0.7654
+      },
+      "12": {
+        "students": 8484,
+        "at_risk_share": 0.3568,
+        "top_10_percent_precision": 0.9389,
+        "roc_auc": 0.8144
+      }
+    },
+    "2013 without AAA -> AAA 2014": {
+      "3": {
+        "students": 349,
+        "at_risk_share": 0.2751,
+        "top_10_percent_precision": 0.5143,
+        "roc_auc": 0.6678
+      },
+      "5": {
+        "students": 345,
+        "at_risk_share": 0.2667,
+        "top_10_percent_precision": 0.8,
+        "roc_auc": 0.7214
+      },
+      "8": {
+        "students": 342,
+        "at_risk_share": 0.2602,
+        "top_10_percent_precision": 0.6857,
+        "roc_auc": 0.7643
+      },
+      "12": {
+        "students": 335,
+        "at_risk_share": 0.2448,
+        "top_10_percent_precision": 0.7941,
+        "roc_auc": 0.7898
+      }
+    },
+    "2013 without BBB -> BBB 2014": {
+      "3": {
+        "students": 3068,
+        "at_risk_share": 0.3885,
+        "top_10_percent_precision": 0.798,
+        "roc_auc": 0.6789
+      },
+      "5": {
+        "students": 3040,
+        "at_risk_share": 0.3822,
+        "top_10_percent_precision": 0.777,
+        "roc_auc": 0.6601
+      },
+      "8": {
+        "students": 2983,
+        "at_risk_share": 0.3701,
+        "top_10_percent_precision": 0.8863,
+        "roc_auc": 0.7221
+      },
+      "12": {
+        "students": 2927,
+        "at_risk_share": 0.358,
+        "top_10_percent_precision": 0.8976,
+        "roc_auc": 0.766
+      }
+    },
+    "2013 without CCC -> CCC 2014": {
+      "3": {
+        "students": 3571,
+        "at_risk_share": 0.5304,
+        "top_10_percent_precision": 0.8715,
+        "roc_auc": 0.7092
+      },
+      "5": {
+        "students": 3371,
+        "at_risk_share": 0.5022,
+        "top_10_percent_precision": 0.926,
+        "roc_auc": 0.7903
+      },
+      "8": {
+        "students": 3214,
+        "at_risk_share": 0.4779,
+        "top_10_percent_precision": 0.9567,
+        "roc_auc": 0.8171
+      },
+      "12": {
+        "students": 3054,
+        "at_risk_share": 0.4506,
+        "top_10_percent_precision": 0.9739,
+        "roc_auc": 0.8559
+      }
+    },
+    "2013 without DDD -> DDD 2014": {
+      "3": {
+        "students": 2494,
+        "at_risk_share": 0.4908,
+        "top_10_percent_precision": 0.876,
+        "roc_auc": 0.7227
+      },
+      "5": {
+        "students": 2455,
+        "at_risk_share": 0.4827,
+        "top_10_percent_precision": 0.9109,
+        "roc_auc": 0.7745
+      },
+      "8": {
+        "students": 2373,
+        "at_risk_share": 0.4648,
+        "top_10_percent_precision": 0.9749,
+        "roc_auc": 0.8284
+      },
+      "12": {
+        "students": 2281,
+        "at_risk_share": 0.4428,
+        "top_10_percent_precision": 0.9738,
+        "roc_auc": 0.8553
+      }
+    },
+    "2013 without EEE -> EEE 2014": {
+      "3": {
+        "students": 1629,
+        "at_risk_share": 0.361,
+        "top_10_percent_precision": 0.8598,
+        "roc_auc": 0.7375
+      },
+      "5": {
+        "students": 1603,
+        "at_risk_share": 0.3506,
+        "top_10_percent_precision": 0.9136,
+        "roc_auc": 0.7802
+      },
+      "8": {
+        "students": 1579,
+        "at_risk_share": 0.3407,
+        "top_10_percent_precision": 0.9686,
+        "roc_auc": 0.8417
+      },
+      "12": {
+        "students": 1530,
+        "at_risk_share": 0.3196,
+        "top_10_percent_precision": 0.9935,
+        "roc_auc": 0.8692
+      }
+    },
+    "2013 without FFF -> FFF 2014": {
+      "3": {
+        "students": 3153,
+        "at_risk_share": 0.4383,
+        "top_10_percent_precision": 0.8038,
+        "roc_auc": 0.72
+      },
+      "5": {
+        "students": 3111,
+        "at_risk_share": 0.4307,
+        "top_10_percent_precision": 0.9038,
+        "roc_auc": 0.7558
+      },
+      "8": {
+        "students": 3026,
+        "at_risk_share": 0.4147,
+        "top_10_percent_precision": 0.9472,
+        "roc_auc": 0.8054
+      },
+      "12": {
+        "students": 2920,
+        "at_risk_share": 0.3935,
+        "top_10_percent_precision": 0.9659,
+        "roc_auc": 0.8532
+      }
+    },
+    "2013 without GGG -> GGG 2014": {
+      "3": {
+        "students": 1519,
+        "at_risk_share": 0.393,
+        "top_10_percent_precision": 0.6053,
+        "roc_auc": 0.6657
+      },
+      "5": {
+        "students": 1506,
+        "at_risk_share": 0.3878,
+        "top_10_percent_precision": 0.7171,
+        "roc_auc": 0.6841
+      },
+      "8": {
+        "students": 1486,
+        "at_risk_share": 0.3795,
+        "top_10_percent_precision": 0.7517,
+        "roc_auc": 0.7116
+      },
+      "12": {
+        "students": 1457,
+        "at_risk_share": 0.3672,
+        "top_10_percent_precision": 0.9728,
+        "roc_auc": 0.8013
+      }
+    }
+  }
+}

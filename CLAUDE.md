@@ -32,6 +32,7 @@ BSM 401 project, Sakarya University. Report due 2026-12-28; demo must work by th
 - Import: `python -m app.cli import-oulad`
 - Train and evaluate (about 1 minute): `python -m app.cli train`
 - Reset the demo (needs trained models): `python -m app.cli seed-demo`
+- Test the model on 11 data divisions (about 30 seconds): `python -m app.cli test-robustness`
 - Scanner test: `python -m app.cli evaluate-scanner`
 - Load test (about 1 minute, uses a temporary copy): `python -m app.cli load-test`
 - Run: `python -m uvicorn --factory app.main:create_app`; build the UI first with `npm run build` in `frontend/`

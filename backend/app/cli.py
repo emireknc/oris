@@ -11,6 +11,7 @@ from app.demo import demo_passwords, seed, write_demo_photo
 from app.load_test import run as run_load_test
 from app.loader import load_bundle
 from app.retention import purge
+from app.robustness import run as run_exams
 from app.scanner_eval import evaluate
 from app.scoring import score_source
 from app.sources.csv_source import CsvSource
@@ -65,6 +66,10 @@ def simulate_contacts(_args) -> None:
     print(write_report("contact_simulation.json", simulate(MODELS)))
 
 
+def test_robustness(_args) -> None:
+    print(write_report("robustness.json", run_exams(make_engine())))
+
+
 def purge_old(_args) -> None:
     with make_engine().begin() as con:
         print("Removed:", purge(con, date.today()))
@@ -78,6 +83,7 @@ COMMANDS = {
     "evaluate-scanner": (evaluate_scanner, "test the scanner on generated sheets"),
     "load-test": (load_test, "measure response times on a temporary copy of the demo database"),
     "simulate-contacts": (simulate_contacts, "SIMULATED what-if: whom a lecturer reaches in time"),
+    "test-robustness": (test_robustness, "test the model on 11 different divisions of OULAD"),
     "purge": (purge_old, "delete records older than the retention setting"),
 }
 

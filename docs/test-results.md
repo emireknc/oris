@@ -3,12 +3,12 @@
 Measured on 23 December 2026. The numbers come from the files in `reports/` and from test runs of this version.
 
 ## Automated tests
-124 tests passed, 0 failed (`python -m pytest`). `ruff` and the TypeScript check report no errors.
+125 tests passed, 0 failed (`python -m pytest`). `ruff` and the TypeScript check report no errors.
 
 | Area | Files | Tests |
 |---|---|---|
 | API, end-to-end demo, security | `test_api`, `test_demo_e2e`, `test_security` | 33 |
-| Scanner, simulated class and conversations, model | `test_scanner`, `test_simulated`, `test_contact_sim`, `test_model` | 29 |
+| Scanner, simulated class and conversations, model | `test_scanner`, `test_simulated`, `test_contact_sim`, `test_model`, `test_robustness` | 30 |
 | Import, features and leakage, rules and explanations, CSV | `test_oulad_import`, `test_features`, `test_rules`, `test_csv_source` | 62 |
 
 ## Risk model (real OULAD data)
@@ -47,6 +47,29 @@ Gradient boosting on 2014, previous version → current version:
 **Overall a tie:** better in weeks 3 and 12, slightly worse in weeks 5 and 8. We kept the new version because it was chosen inside
 2013 before this comparison, and one model is easier to explain. The 2014 data has now been looked at several times during
 development, so small differences on it should not be over-interpreted.
+
+### Eleven different exams
+`python -m app.cli test-robustness`. The same model and settings, trained again for each exam. No student is in both parts, and
+nothing was chosen from these results. The cells show: at-risk students among 100 chosen at random → among the 10% with
+the highest scores. B terms start in February, J terms in October.
+
+| Trained on → tested on | Students (week 8) | Week 3 | Week 5 | Week 8 | Week 12 | ROC-AUC, week 8 |
+|---|---|---|---|---|---|---|
+| 2013B → 2013J | 7,463 | 42 → 82 | 41 → 85 | 40 → 92 | 39 → 97 | 0.79 |
+| 2013 → 2014B | 6,211 | 49 → 87 | 48 → 93 | 46 → 95 | 44 → 99 | 0.81 |
+| 2013 → 2014J | 8,792 | 41 → 76 | 39 → 81 | 38 → 90 | 36 → 94 | 0.77 |
+| 2013 and 2014B → 2014J | 8,792 | 41 → 76 | 39 → 83 | 38 → 90 | 36 → 94 | 0.77 |
+| 2013 without AAA → AAA 2014 | 342 | 28 → 51 | 27 → 80 | 26 → 69 | 24 → 79 | 0.76 |
+| 2013 without BBB → BBB 2014 | 2,983 | 39 → 80 | 38 → 78 | 37 → 89 | 36 → 90 | 0.72 |
+| 2013 without CCC → CCC 2014 | 3,214 | 53 → 87 | 50 → 93 | 48 → 96 | 45 → 97 | 0.82 |
+| 2013 without DDD → DDD 2014 | 2,373 | 49 → 88 | 48 → 91 | 46 → 97 | 44 → 97 | 0.83 |
+| 2013 without EEE → EEE 2014 | 1,579 | 36 → 86 | 35 → 91 | 34 → 97 | 32 → 99 | 0.84 |
+| 2013 without FFF → FFF 2014 | 3,026 | 44 → 80 | 43 → 90 | 41 → 95 | 39 → 97 | 0.81 |
+| 2013 without GGG → GGG 2014 | 1,486 | 39 → 61 | 39 → 72 | 38 → 75 | 37 → 97 | 0.71 |
+
+- In every exam and every week the list was clearly better than a random choice.
+- The quality depends on the course. AAA and GGG are the weakest; AAA is also small, so its top 10% is only about 34 students.
+- The exams overlap (the course exams are parts of 2014), so they are not 11 independent proofs. All are UK distance courses.
 
 ### Confusion matrices, gradient boosting
 | Week | Students | Correctly flagged | False alarms | Missed | Correctly not flagged |
