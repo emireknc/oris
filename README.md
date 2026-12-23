@@ -43,3 +43,6 @@ Download OULAD from https://archive.ics.uci.edu/dataset/349 and extract the CSV 
 
 Kuzilek J., Hlosta M., Zdrahal Z. (2017). Open University Learning Analytics dataset.
 *Scientific Data* 4:170171. https://doi.org/10.1038/sdata.2017.171. Licence: CC BY 4.0.
+
+The interface uses the Poppins font (SIL Open Font License 1.1). Its look is inspired by the student information system
+of Sakarya University. There is no connection to that system, and no logo or data was taken from it.

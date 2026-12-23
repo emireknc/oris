@@ -93,6 +93,16 @@ function Login({ onLogin }: { onLogin: (user: User) => void }) {
   )
 }
 
+function LayersIcon() {
+  return (
+    <svg className="nav-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2 2 7l10 5 10-5z" />
+      <path d="m4.5 10.6-2.5 1.3 10 5 10-5-2.5-1.3L12 14.4z" opacity=".65" />
+      <path d="m4.5 15.5-2.5 1.3 10 5 10-5-2.5-1.3-7.5 3.8z" opacity=".4" />
+    </svg>
+  )
+}
+
 function Shell({ user }: { user: User }) {
   const [path, id] = useRoute()
   const pages = PAGES.filter((p) => p.roles.includes(user.role))
@@ -106,13 +116,9 @@ function Shell({ user }: { user: User }) {
   const needsCourse = ['genel', 'riskli', 'yoklama'].includes(page.path)
   return (
     <div className="shell">
-      <nav aria-label="Sayfalar">
+      <header className="topbar">
         <strong className="brand">ÖRİS</strong>
-        {pages.map((p) => (
-          <a key={p.path} href={`#/${p.path}`} aria-current={p === page ? 'page' : undefined}>
-            {p.title}
-          </a>
-        ))}
+        <span className="system">Öğrenci Risk İzleme Sistemi</span>
         <div className="account">
           <span>
             {user.username}
@@ -120,6 +126,14 @@ function Shell({ user }: { user: User }) {
           </span>
           <button onClick={logout}>Çıkış</button>
         </div>
+      </header>
+      <nav aria-label="Sayfalar">
+        {pages.map((p) => (
+          <a key={p.path} href={`#/${p.path}`} aria-current={p === page ? 'page' : undefined}>
+            <LayersIcon />
+            {p.title}
+          </a>
+        ))}
       </nav>
       <main>
         <h1>{path === 'ogrenci' ? 'Öğrenci Detayı' : page.title}</h1>
