@@ -4,7 +4,7 @@ import type { Level } from './api'
 export const LEVELS: { id: Level; label: string; color: string }[] = [
   { id: 'high', label: 'Destek gerekebilir', color: 'var(--high)' },
   { id: 'medium', label: 'İzlenmeli', color: 'var(--medium)' },
-  { id: 'low', label: 'Düşük', color: 'var(--low)' },
+  { id: 'low', label: 'Düşük riskli', color: 'var(--low)' },
 ]
 export const levelLabel = (level: Level) => LEVELS.find((l) => l.id === level)!.label
 
