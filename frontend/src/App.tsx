@@ -118,7 +118,6 @@ function Shell({ user }: { user: User }) {
     <div className="shell">
       <header className="topbar">
         <strong className="brand">ÖRİS</strong>
-        <span className="system">Öğrenci Risk İzleme Sistemi</span>
         <div className="account">
           <span>
             {user.username}
