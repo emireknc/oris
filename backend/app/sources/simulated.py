@@ -15,7 +15,7 @@ from app.weeks import week_of
 WEEKS = 14
 ATTENDANCE_WEEKS = 13  # week 14 is left open, so that the scanner can fill it in the demo
 START = date(2026, 9, 21)
-# Dates follow Sakarya University's public 2026-2027 calendar. Labels only: the simulated behaviour ignores exams.
+# Dates follow Sakarya University's public 2026-2027 calendar. Week notes are labels only.
 LAST_WEEK_NOTE = "Son ders haftası, finaller 28 Aralık'ta başlıyor"
 COURSE = {"code": "DEMO101", "term": "2026-Güz"}
 TITLE = "Örnek Ders (simüle veri)"
@@ -25,6 +25,7 @@ ASSESSMENTS = [  # external_id, kind, due_day, weight
     ("Ödev 1", "Assignment", 20, 10),
     ("Quiz 2", "Quiz", 34, 5),
     ("Ödev 2", "Assignment", 41, 10),
+    ("Vize", "Midterm", 53, 40),
     ("Quiz 3", "Quiz", 55, 5),
     ("Ödev 3", "Assignment", 62, 10),
     ("Quiz 4", "Quiz", 76, 5),
@@ -64,12 +65,13 @@ class SimulatedSource(StudentDataSource):
         return {f"SIM-{i:03d}": str(name) for i, name in enumerate(names, start=1)}
 
     def load(self) -> SourceBundle:
-        rng = np.random.default_rng(self.seed + 1)
+        rng, exam_rng = np.random.default_rng(self.seed + 1), np.random.default_rng(self.seed + 2)
         activity, submissions, attendance = [], [], []
         for student, pattern in self.patterns().items():
             level = engagement(pattern, rng)
             activity += self._activity(student, level, rng)
             submissions += self._submissions(student, pattern, level, rng)
+            submissions += self._midterm(student, pattern, level, exam_rng)
             attendance += self._attendance(student, pattern, level, rng)
 
         students = pd.DataFrame({"pseudonym": list(self.patterns())})
@@ -110,7 +112,9 @@ class SimulatedSource(StudentDataSource):
     @staticmethod
     def _submissions(student, pattern, level, rng) -> list[dict]:
         rows = []
-        for external_id, _kind, due_day, _weight in ASSESSMENTS:
+        for external_id, kind, due_day, _weight in ASSESSMENTS:
+            if kind == "Midterm":
+                continue
             value = level[week_of(due_day) - 1]
             if rng.random() > min(1, 0.15 + 1.2 * value):
                 continue
@@ -125,6 +129,18 @@ class SimulatedSource(StudentDataSource):
                 }
             )
         return rows
+
+    @staticmethod
+    def _midterm(student, pattern, level, rng) -> list[dict]:
+        """A hard exam: the class average is clearly below that of the quizzes and assignments."""
+        value = level[:8].mean()  # preparation during the term so far
+        score = rng.normal(22 if pattern == "attends_low_grades" else 12 + 45 * value, 9)
+        if rng.random() > min(0.98, 0.5 + level[7]):
+            return []
+        name, day = next((name, due) for name, kind, due, _ in ASSESSMENTS if kind == "Midterm")
+        score = float(np.clip(round(score), 0, 100))
+        row = {"external_id": name, "submitted_day": day, "score": score, "is_banked": False}
+        return [{"pseudonym": student, **row}]
 
     @staticmethod
     def _attendance(student, pattern, level, rng) -> list[dict]:

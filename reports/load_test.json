@@ -7,65 +7,65 @@
   "seconds_per_level": 8,
   "concurrent_users": {
     "1": {
-      "requests": 465,
+      "requests": 498,
       "failed": 0,
-      "requests_per_second": 57.8,
+      "requests_per_second": 62.2,
       "median_ms": 11,
-      "p95_ms": 33,
+      "p95_ms": 29,
       "pages": {
         "overview": {
-          "median_ms": 7,
-          "p95_ms": 12
+          "median_ms": 6,
+          "p95_ms": 7
         },
         "student_list": {
-          "median_ms": 11,
-          "p95_ms": 18
+          "median_ms": 10,
+          "p95_ms": 12
         },
         "student_detail": {
-          "median_ms": 29,
-          "p95_ms": 38
+          "median_ms": 28,
+          "p95_ms": 35
         }
       }
     },
     "10": {
-      "requests": 402,
+      "requests": 390,
       "failed": 0,
-      "requests_per_second": 47.7,
-      "median_ms": 151,
-      "p95_ms": 499,
+      "requests_per_second": 46.9,
+      "median_ms": 143,
+      "p95_ms": 564,
       "pages": {
         "overview": {
-          "median_ms": 85,
-          "p95_ms": 225
+          "median_ms": 8,
+          "p95_ms": 244
         },
         "student_list": {
-          "median_ms": 133,
-          "p95_ms": 271
+          "median_ms": 239,
+          "p95_ms": 551
         },
         "student_detail": {
-          "median_ms": 328,
-          "p95_ms": 617
+          "median_ms": 248,
+          "p95_ms": 691
         }
       }
     },
     "30": {
-      "requests": 357,
+      "requests": 402,
       "failed": 0,
-      "requests_per_second": 38.1,
-      "median_ms": 498,
-      "p95_ms": 1245,
+      "requests_per_second": 43.5,
+      "median_ms": 430,
+      "p95_ms": 1323,
       "pages": {
         "overview": {
-          "median_ms": 387,
-          "p95_ms": 1046
+          "median_ms": 277,
+          "p95_ms": 927
         },
         "student_list": {
-          "median_ms": 399,
-          "p95_ms": 915
+          "median_ms": 288,
+          "p95_ms": 986
         },
         "student_detail": {
-          "median_ms": 857,
-          "p95_ms": 1393
+          "median_ms": 780,
+          "p95_ms": 1549
         }
       }
     }

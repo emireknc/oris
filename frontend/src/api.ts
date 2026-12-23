@@ -58,10 +58,12 @@ export type Detail = {
   }[]
   submissions: {
     name: string
+    is_exam: boolean
     due_date: string | null
     submitted: boolean
     days_early: number | null
     score: number | null
+    class_average: number | null
   }[]
   interventions: Contact[]
 }

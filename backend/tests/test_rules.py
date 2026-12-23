@@ -57,7 +57,7 @@ def test_combined_level(probability, attendance, level):
 
 def student(**changes):
     typical = dict.fromkeys(FEATURES, 0.0) | {
-        "active_days_last_week": 3, "active_days_recent": 6, "days_since_active": 1, "score_average": 80,
+        "active_days_last_week": 3, "active_days_recent": 6, "days_since_active": 1, "score_vs_class": 5,
     }  # fmt: skip
     return typical | changes
 
@@ -78,10 +78,11 @@ def test_groups_cover_every_feature_once():
         ),
         ("trend", {"own_trend": np.log(0.5)}, "Etkinliği kendi önceki haftalarına göre %50 azaldı"),
         ("trend", {"own_trend": 1}, None),
-        ("missing", {"missing_count": 2, "missing_rate": 0.5}, "Süresi dolan 4 teslimden 2 tanesi eksik"),
+        ("missing", {"missing_count": 2, "missing_rate": 0.5}, "Süresi dolan 4 çalışmadan 2 tanesi eksik"),
         ("timing", {"late_rate": np.nan}, None),
-        ("scores", {"score_average": 42}, "Açıklanan notlarının ortalaması 42/100"),
-        ("scores", {"score_average": np.nan}, None),
+        ("scores", {"score_vs_class": -18.2}, "Açıklanan notları sınıf ortalamasının 18 puan altında"),
+        ("scores", {"score_vs_class": 10}, None),
+        ("scores", {"score_vs_class": np.nan}, None),
     ],
 )
 def test_sentences(group, values, text):
@@ -97,6 +98,6 @@ class MissingWorkModel:
 
 
 def test_only_reasons_that_move_the_score_are_given():
-    x = pd.DataFrame([student(), student(), student(missing_count=2, missing_rate=1, score_average=30)])
+    x = pd.DataFrame([student(), student(), student(missing_count=2, missing_rate=1, score_vs_class=-30)])
     reasons = explain(MissingWorkModel(), x, pd.Series(1, index=x.index))
-    assert reasons == [[], [], ["Süresi dolan 2 teslimden 2 tanesi eksik"]]
+    assert reasons == [[], [], ["Süresi dolan 2 çalışmadan 2 tanesi eksik"]]

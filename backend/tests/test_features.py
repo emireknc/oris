@@ -67,9 +67,18 @@ def test_submission_features(tables):
 
 def test_scores_count_only_after_marking(tables):
     # Due on day 5 plus 14 marking days: known on day 19. One day later it would not be known by day 20.
-    assert build_features(tables, WEEK).loc[1, "score_average"] == 70
+    # Scores 80 and 40, so student 1 is 20 above the average there, and alone (0) in the second assessment.
+    assert build_features(tables, WEEK)["score_vs_class"].dropna().to_dict() == {1: 10, 2: -20}
     tables.assessments.loc[0, "due_day"] = 7
-    assert build_features(tables, WEEK).loc[1, "score_average"] == 60
+    assert build_features(tables, WEEK).loc[1, "score_vs_class"] == 0
+
+
+def test_a_low_score_in_a_hard_exam_is_above_average(tables):
+    tables.assessments.loc[0, "kind"] = "Midterm"
+    tables.submissions = tables.submissions.iloc[[0, 2]].assign(score=[40, 20])  # class average 30
+    x = build_features(tables, WEEK)
+    assert x["score_vs_class"].dropna().to_dict() == {1: 10, 2: -10}
+    assert x["days_early"].isna().all()  # an exam is neither early nor late
 
 
 # --- leakage rules ---

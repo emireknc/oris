@@ -11,7 +11,7 @@ def fake_dataset(rows=2000):
     rng = np.random.default_rng(1)
     y = rng.integers(0, 2, rows)
     x = pd.DataFrame(rng.normal(size=(rows, len(FEATURES))) + y[:, None], columns=FEATURES)
-    x.loc[::3, "score_average"] = np.nan
+    x.loc[::3, "score_vs_class"] = np.nan
     info = pd.DataFrame(
         {
             "student_id": rng.integers(0, 1500, rows),

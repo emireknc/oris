@@ -105,7 +105,7 @@ export function Student({ id, week }: { id: string; week: number }) {
                   })}
                 </ol>
               </Card>
-              <Card title="Teslimler">
+              <Card title="Teslimler ve vize">
                 {data.submissions.length === 0 ? (
                   <Empty>Bu haftaya kadar süresi dolan teslim yok.</Empty>
                 ) : (
@@ -118,6 +118,7 @@ export function Student({ id, week }: { id: string; week: number }) {
                           <th>Durum</th>
                           <th>Zaman</th>
                           <th>Not</th>
+                          <th>Sınıf ortalaması</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -125,9 +126,10 @@ export function Student({ id, week }: { id: string; week: number }) {
                           <tr key={s.name}>
                             <td>{s.name}</td>
                             <td>{s.due_date ? longDate(s.due_date) : '–'}</td>
-                            <td>{s.submitted ? '✓ Teslim edildi' : '✕ Eksik'}</td>
-                            <td>{timing(s.days_early)}</td>
+                            <td>{s.submitted ? (s.is_exam ? '✓ Sınava girdi' : '✓ Teslim edildi') : s.is_exam ? '✕ Sınava girmedi' : '✕ Eksik'}</td>
+                            <td>{s.is_exam ? '–' : timing(s.days_early)}</td>
                             <td>{s.score === null ? (s.submitted ? 'Açıklanmadı' : '–') : `${s.score}/100`}</td>
+                            <td>{decimal(s.class_average, 1)}</td>
                           </tr>
                         ))}
                       </tbody>

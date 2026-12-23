@@ -3,7 +3,8 @@
 Leakage protection happens in one place: `snapshot_at` removes everything that was not known at the end of
 the week, including the outcome columns. `build_features` only ever sees that snapshot.
 
-Click volumes are compared with the student's own course, because courses differ widely in normal activity.
+Click volumes and scores are compared with the student's own course: courses differ widely in normal activity,
+and a low score in a hard exam is not a warning sign if the whole class scored low.
 """
 
 from dataclasses import dataclass
@@ -17,6 +18,7 @@ from app.weeks import cutoff_day
 FIRST_WEEK = 3  # two recent weeks plus at least one earlier week for the trend
 RECENT_WEEKS = 2
 AUTO_MARKED = {"CMA", "Quiz"}
+SITTING = "Midterm"  # taken in class on a fixed day, so "early" and "late" have no meaning
 MARKING_DAYS = 14  # assumption: OULAD does not say when tutor-marked scores were returned
 
 FEATURES = [
@@ -32,7 +34,7 @@ FEATURES = [
     "missing_count",
     "late_rate",  # share of submitted work handed in after the deadline
     "days_early",  # mean days before the deadline (negative: late)
-    "score_average",  # scores already returned to the student
+    "score_vs_class",  # returned scores against the class average of the same assessment (points)
 ]
 
 
@@ -131,7 +133,10 @@ def _submission_features(snap: Snapshot, course: pd.Series) -> pd.DataFrame:
     due = course.map(snap.assessments.groupby("course_id").size()).fillna(0)
     done = snap.submissions
     submitted = done.groupby("enrollment_id").size().reindex(course.index).fillna(0)
-    own = done[~done["is_banked"].astype(bool)]  # banked work has no meaningful submission time
+    # Banked work and exams have no meaningful submission time.
+    own = done[~done["is_banked"].astype(bool) & (done["kind"] != SITTING)]
+    score = done["score"]  # empty until the result is known, so the class average uses known results only
+    against_class = score - score.groupby(done["assessment_id"]).transform("mean")
     early = own["due_day"] - own["submitted_day"]
     return pd.DataFrame(
         {
@@ -139,6 +144,6 @@ def _submission_features(snap: Snapshot, course: pd.Series) -> pd.DataFrame:
             "missing_count": due - submitted,
             "late_rate": (early < 0).groupby(own["enrollment_id"]).mean().reindex(course.index),
             "days_early": early.groupby(own["enrollment_id"]).mean().reindex(course.index),
-            "score_average": done.groupby("enrollment_id")["score"].mean().reindex(course.index),
+            "score_vs_class": against_class.groupby(done["enrollment_id"]).mean().reindex(course.index),
         }
     )

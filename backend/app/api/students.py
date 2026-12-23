@@ -21,7 +21,7 @@ from app.api.deps import (
     last_week,
     read_midterm_week,
 )
-from app.features import FIRST_WEEK, read_tables, snapshot_at
+from app.features import FIRST_WEEK, SITTING, read_tables, snapshot_at
 from app.models import (
     Assessment,
     Attendance,
@@ -201,6 +201,8 @@ def student_detail(enrollment_id: int, week: Week, db: Db, user: Teaching):
         ).all()
     )
     done = snap.submissions[snap.submissions["enrollment_id"] == enrollment_id].set_index("assessment_id")
+    of_class = snap.submissions[snap.submissions["enrollment_id"].isin(classmates)]
+    averages = of_class.groupby("assessment_id")["score"].mean().dropna().round(1).to_dict()
     submissions = []
     due = snap.assessments[snap.assessments["course_id"] == course.id].sort_values("due_day")
     for item in due.itertuples():
@@ -208,11 +210,13 @@ def student_detail(enrollment_id: int, week: Week, db: Db, user: Teaching):
         submissions.append(
             {
                 "name": names[item.assessment_id],
+                "is_exam": item.kind == SITTING,
                 "due_date": course.start_date and course.start_date + timedelta(days=int(item.due_day)),
                 "due_week": int(item.due_day) // 7 + 1,
                 "submitted": row is not None,
                 "days_early": None if row is None else int(item.due_day - row["submitted_day"]),
                 "score": None if row is None or row["score"] != row["score"] else float(row["score"]),
+                "class_average": averages.get(item.assessment_id),
             }
         )
 

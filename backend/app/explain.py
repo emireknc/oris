@@ -15,12 +15,12 @@ GROUPS = {
     "trend": ["own_trend"],
     "missing": ["missing_rate", "missing_count"],
     "timing": ["late_rate", "days_early"],
-    "scores": ["score_average"],
+    "scores": ["score_vs_class"],
 }
 MAX_REASONS = 3
 MIN_DROP = 0.01
 NOTICEABLE = -0.3  # log ratio: roughly a quarter below the comparison value
-LOW_SCORE = 60
+LOW_SCORE = -5  # points below the class average
 
 
 def sentence(group: str, x: pd.Series) -> str | None:
@@ -47,11 +47,11 @@ def sentence(group: str, x: pd.Series) -> str | None:
         return f"Etkinliği kendi önceki haftalarına göre {below(x['own_trend'])} azaldı"
     elif group == "missing" and x["missing_count"] > 0:
         due = round(x["missing_count"] / x["missing_rate"])
-        return f"Süresi dolan {due} teslimden {int(x['missing_count'])} tanesi eksik"
+        return f"Süresi dolan {due} çalışmadan {int(x['missing_count'])} tanesi eksik"
     elif group == "timing" and x["late_rate"] > 0:
         return f"Geç teslim oranı %{round(100 * x['late_rate'])}"
-    elif group == "scores" and x["score_average"] < LOW_SCORE:
-        return f"Açıklanan notlarının ortalaması {round(x['score_average'])}/100"
+    elif group == "scores" and x["score_vs_class"] <= LOW_SCORE:
+        return f"Açıklanan notları sınıf ortalamasının {round(-x['score_vs_class'])} puan altında"
     return None
 
 
