@@ -29,6 +29,7 @@ export type Overview = {
 export type Score = {
   probability: number
   level: Level
+  support: 'talk' | 'lesson' | null
   attendance_level: Level | null
   attendance_reason: string | null
   reasons: string[]

@@ -5,9 +5,13 @@ import { Card, Empty, LevelBadge, Loaded, decimal, levelLabel, longDate, percent
 import { Reasons } from './Students'
 
 const CHANNELS: Record<string, string> = {
+  meeting: 'Yüz yüze görüşme',
   email: 'E-posta',
   phone: 'Telefon',
-  meeting: 'Yüz yüze görüşme',
+  extra_lesson: 'Ek ders verildi',
+  online_lesson: 'Canlı ders yapıldı',
+  extra_work: 'Ek ödev verildi (puan dışı)',
+  referral: 'Danışmana yönlendirildi',
   other: 'Diğer',
 }
 const ATTENDANCE: Record<Status, [string, string]> = {
@@ -61,6 +65,13 @@ export function Student({ id, week }: { id: string; week: number }) {
                     <div>
                       <h3>Öne çıkan işaretler</h3>
                       <Reasons student={data.score} />
+                      {data.score.support && (
+                        <p>
+                          <b>Önerilen destek:</b>{' '}
+                          {data.score.support === 'lesson' ? 'Konu eksiği için ek ders veya canlı ders' : 'Görüşme: ne zorlaştırıyor, birlikte bakın'}
+                          . Karar sizindir.
+                        </p>
+                      )}
                       <p className="note">
                         Bunlar puanla birlikte görülen işaretlerdir, neden değildir. Yoklama göstergesi ayrı bir kuraldır ve
                         gerçek veride doğrulanmamıştır.
@@ -149,7 +160,7 @@ export function Student({ id, week }: { id: string; week: number }) {
 function Contacts(props: { id: string; start: string | null; week: number; contacts: Contact[]; onSaved: () => void }) {
   const today = isoDay(new Date())
   const weekEnd = props.start ? isoDay(new Date(Date.parse(props.start) + (7 * props.week - 1) * DAY)) : today
-  const [form, setForm] = useState({ contacted_on: weekEnd < today ? weekEnd : today, channel: 'email', note: '' })
+  const [form, setForm] = useState({ contacted_on: weekEnd < today ? weekEnd : today, channel: 'meeting', note: '' })
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
 
@@ -168,7 +179,7 @@ function Contacts(props: { id: string; start: string | null; week: number; conta
   }
 
   return (
-    <Card title="Görüşme kaydı" note="Yalnızca destek için gerekli bilgiyi yazın. Sağlık gibi özel bilgileri kaydetmeyin.">
+    <Card title="Görüşme ve destek kaydı" note="Yalnızca destek için gerekli bilgiyi yazın. Sağlık gibi özel bilgileri kaydetmeyin.">
       <form className="filters" onSubmit={submit}>
         <label>
           Tarih
@@ -182,7 +193,7 @@ function Contacts(props: { id: string; start: string | null; week: number; conta
           />
         </label>
         <label>
-          Yöntem
+          Destek türü
           <select value={form.channel} onChange={(e) => setForm({ ...form, channel: e.target.value })}>
             {Object.entries(CHANNELS).map(([value, text]) => (
               <option key={value} value={value}>

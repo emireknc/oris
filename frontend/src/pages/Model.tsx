@@ -47,6 +47,8 @@ const METHODS: Record<string, string> = {
   inactive_rule: 'Basit kural: 2 haftadır etkinlik yok',
   after_midterm: 'Vize sonucunu bekleyip en düşük notlular',
   oris: 'ÖRİS listesi',
+  random_matched: 'Rastgele seçim + nedene göre ek ders',
+  oris_matched: 'ÖRİS listesi + nedene göre ek ders',
 }
 const MODELS: Record<string, string> = {
   logistic_regression: 'Lojistik regresyon',

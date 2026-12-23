@@ -122,6 +122,70 @@
         "talked_to": 33.1,
         "talked_to_who_would_fail": 25.9,
         "of_these_listened": 5.2,
+        "of_these_passed": 0.8,
+        "failed_in_the_end": 43.5,
+        "fewer_failures": 0.8,
+        "margin_95": 0.5,
+        "median_week": 8.0
+      },
+      "0.4": {
+        "talked_to": 33.1,
+        "talked_to_who_would_fail": 25.9,
+        "of_these_listened": 10.6,
+        "of_these_passed": 1.8,
+        "failed_in_the_end": 42.6,
+        "fewer_failures": 1.8,
+        "margin_95": 0.7,
+        "median_week": 8.0
+      },
+      "0.6": {
+        "talked_to": 33.1,
+        "talked_to_who_would_fail": 26.1,
+        "of_these_listened": 16.3,
+        "of_these_passed": 2.8,
+        "failed_in_the_end": 41.5,
+        "fewer_failures": 2.8,
+        "margin_95": 0.8,
+        "median_week": 8.0
+      }
+    },
+    "random_matched": {
+      "0.2": {
+        "talked_to": 33.3,
+        "talked_to_who_would_fail": 15.3,
+        "of_these_listened": 3.2,
+        "of_these_passed": 1.7,
+        "failed_in_the_end": 42.6,
+        "fewer_failures": 1.7,
+        "margin_95": 0.6,
+        "median_week": 8.0
+      },
+      "0.4": {
+        "talked_to": 33.3,
+        "talked_to_who_would_fail": 15.3,
+        "of_these_listened": 6.2,
+        "of_these_passed": 2.9,
+        "failed_in_the_end": 41.4,
+        "fewer_failures": 2.9,
+        "margin_95": 0.8,
+        "median_week": 8.0
+      },
+      "0.6": {
+        "talked_to": 33.3,
+        "talked_to_who_would_fail": 15.3,
+        "of_these_listened": 9.5,
+        "of_these_passed": 3.6,
+        "failed_in_the_end": 40.7,
+        "fewer_failures": 3.6,
+        "margin_95": 0.9,
+        "median_week": 8.0
+      }
+    },
+    "oris_matched": {
+      "0.2": {
+        "talked_to": 33.1,
+        "talked_to_who_would_fail": 25.9,
+        "of_these_listened": 5.2,
         "of_these_passed": 1.0,
         "failed_in_the_end": 43.3,
         "fewer_failures": 1.0,
@@ -131,21 +195,21 @@
       "0.4": {
         "talked_to": 33.1,
         "talked_to_who_would_fail": 25.9,
-        "of_these_listened": 10.2,
-        "of_these_passed": 1.9,
-        "failed_in_the_end": 42.4,
-        "fewer_failures": 1.9,
-        "margin_95": 0.7,
+        "of_these_listened": 10.7,
+        "of_these_passed": 2.3,
+        "failed_in_the_end": 42.1,
+        "fewer_failures": 2.3,
+        "margin_95": 0.8,
         "median_week": 8.0
       },
       "0.6": {
         "talked_to": 33.1,
-        "talked_to_who_would_fail": 26.0,
-        "of_these_listened": 15.6,
-        "of_these_passed": 2.8,
-        "failed_in_the_end": 41.6,
-        "fewer_failures": 2.8,
-        "margin_95": 0.8,
+        "talked_to_who_would_fail": 26.1,
+        "of_these_listened": 16.3,
+        "of_these_passed": 3.5,
+        "failed_in_the_end": 40.8,
+        "fewer_failures": 3.5,
+        "margin_95": 1.0,
         "median_week": 8.0
       }
     }

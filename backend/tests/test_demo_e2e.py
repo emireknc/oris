@@ -43,7 +43,11 @@ def test_demo_story(app, login, tmp_path):
     assert overview["weeks"][-1]["attendance_rate"] == present / 60
 
     # Record a contact and see it next to the trend.
-    contact = {"contacted_on": "2026-12-21", "channel": "meeting", "note": "Destek seçenekleri konuşuldu."}
+    contact = {
+        "contacted_on": "2026-12-21",
+        "channel": "extra_lesson",
+        "note": "Destek seçenekleri konuşuldu.",
+    }
     assert client.post(f"/api/students/{student['id']}/interventions", json=contact).status_code == 201
     detail = client.get(f"/api/students/{student['id']}?week=14").json()
     assert detail["interventions"][0]["by"] == "ogretim"

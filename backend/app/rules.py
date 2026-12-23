@@ -53,6 +53,11 @@ def attendance_indicator(statuses: Sequence[str], rule: AttendanceRule) -> tuple
     return level, f"Yoklaması alınan {len(counted)} dersin {absent} tanesine katılmadı"
 
 
+def suggested_support(reasons: Sequence[str]) -> str:
+    """A suggestion for the lecturer, from the strongest reason: low scores need teaching, the rest a talk."""
+    return "lesson" if reasons and reasons[0].startswith("Açıklanan notları") else "talk"
+
+
 def model_level(probability: float) -> str:
     return "high" if probability >= MODEL_HIGH else "medium" if probability >= MODEL_MEDIUM else "low"
 

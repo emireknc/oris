@@ -8,7 +8,7 @@ Short notes for the report. Unknown figures are marked TODO.
 | The click file has 10.7 million rows | DuckDB aggregates it by student and week; only 603,247 weekly rows are stored |
 | Leakage is easy to introduce by accident | One function, `snapshot_at`, applies the cutoff; tests change future events and outcomes and expect no difference |
 | OULAD does not say when a score was returned | Tutor-marked scores count only 14 days later; documented as an assumption |
-| Course CCC exists only in 2014 | Not hidden: its high false alarm rate (61% in week 3) is reported |
+| Course CCC exists only in 2014 | Not hidden: its high false alarm rate (64% in week 3) is reported |
 | Normal activity differs between courses | Click features are relative to the course median or the student's own past |
 | No attendance in the real data | Attendance is a separate rule, shown next to the model score and marked as not validated |
 | The first scanner test was 100% everywhere, so it showed no limits | Added small signatures and stray marks; stray marks are the weak point |

@@ -10,10 +10,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from app.explain import explain
 from app.features import Tables, build_features
-from app.rules import LEVELS, AttendanceRule, attendance_indicator, combine
+from app.rules import LEVELS, AttendanceRule, attendance_indicator, combine, suggested_support
 from app.scoring import load_models
 from app.sources.simulated import ASSESSMENTS, PATTERNS, WEEKS, SimulatedSource, engagement
+from app.weeks import week_of
 
 # Assumptions, fixed before the first run and not adjusted to the results.
 CLASSES = 30
@@ -24,12 +26,17 @@ RESULTS_WEEK = 10  # midterm results are known: "waiting for the exam" spends th
 LISTEN_RATES = (0.2, 0.4, 0.6)
 TARGET = 0.85  # a student who listens moves half of the way to this engagement, from the next week on
 EFFECT = 0.5
+# Added after the first run, with the same effect size: extra teaching instead of a talk. They then move
+# half of the way to the scores of a student at TARGET, in every later exam and piece of work.
+# The "matched" methods choose between the two with `rules.suggested_support`, the rule of the interface.
+GOOD_SCORES = {"midterm": 12 + 45 * TARGET, "other": 35 + 48 * TARGET}
 WEIGHTS = {"coursework": 0.2, "midterm": 0.3, "final": 0.5}
 PASS_GRADE = 50
-METHODS = ("random", "inactive_rule", "after_midterm", "oris")
+METHODS = ("random", "inactive_rule", "after_midterm", "oris", "random_matched", "oris_matched")
 
 NAMES = [name for name, *_ in ASSESSMENTS]
 KINDS = {name: kind for name, kind, *_ in ASSESSMENTS}
+DUE = {name: due for name, _, due, _ in ASSESSMENTS}
 WEIGHT = {name: weight for name, *_, weight in ASSESSMENTS}
 
 
@@ -43,25 +50,31 @@ class Student:
         self.listens_below = rng.random()
         self.final_luck, self.final_shows_up = rng.normal(0, 8), rng.random()
 
-    def live(self, talk_week: int | None = None) -> dict:
-        """The whole term, optionally changed by a conversation at the end of `talk_week`."""
+    def live(self, talk_week: int | None = None, support: str = "talk") -> dict:
+        """The whole term, optionally changed by a talk or a lesson at the end of `talk_week`."""
         level, helped = self.level.copy(), 0.0
-        if talk_week:
+        lesson = bool(talk_week) and support == "lesson"
+        if talk_week and not lesson:
             level[talk_week:] += EFFECT * np.clip(TARGET - level[talk_week:], 0, None)
             helped = EFFECT * (WEEKS - talk_week) / WEEKS
         rngs = [np.random.default_rng([*self.key, i]) for i in range(1, 5)]
         source = SimulatedSource
         work = source._submissions("", self.pattern, level, rngs[1])
         work += source._midterm("", self.pattern, level, rngs[2])
+        if lesson:
+            for row in work:
+                if week_of(DUE[row["external_id"]]) > talk_week:
+                    good = GOOD_SCORES["midterm" if KINDS[row["external_id"]] == "Midterm" else "other"]
+                    row["score"] += EFFECT * max(0, good - row["score"])
         attendance = source._attendance("", self.pattern, level, rngs[3])
         return {
             "activity": source._activity("", level, rngs[0]),
             "work": work,
             "attendance": [row["status"] for row in attendance],
-            "passed": self._grade(work, level, helped) >= PASS_GRADE,
+            "passed": self._grade(work, level, helped, lesson) >= PASS_GRADE,
         }
 
-    def _grade(self, work: list[dict], level: np.ndarray, helped: float) -> float:
+    def _grade(self, work: list[dict], level: np.ndarray, helped: float, lesson: bool) -> float:
         score = {row["external_id"]: row["score"] for row in work}
         coursework = [name for name in NAMES if KINDS[name] != "Midterm"]
         total = sum(WEIGHT[name] for name in coursework)
@@ -70,6 +83,8 @@ class Student:
         centre = 35 + 48 * level.mean()
         if self.pattern == "attends_low_grades":
             centre = 42 + helped * max(0, centre - 42)
+        if lesson:
+            centre += EFFECT * max(0, GOOD_SCORES["other"] - centre)
         takes_exam = self.final_shows_up <= min(0.98, 0.5 + level[-1])
         parts["final"] = float(np.clip(centre + self.final_luck, 0, 100)) if takes_exam else 0
         return sum(WEIGHTS[name] * value for name, value in parts.items())
@@ -106,10 +121,18 @@ def _tables(terms: list[dict], classes: np.ndarray, week: int) -> Tables:
     )
 
 
+def _support(chosen: list[int], week, terms, classes, models) -> dict[int, str]:
+    """Talk or lesson for each chosen student, from the strongest reason shown in the interface."""
+    x = build_features(_tables(terms, classes, week), week)[models["features"]]
+    reasons = explain(models["models"][week][models["chosen"]], x, pd.Series(classes, index=x.index))
+    by_student = dict(zip(x.index, reasons, strict=True))
+    return {i: suggested_support(by_student[i]) for i in chosen}
+
+
 def _candidates(method, week, terms, classes, models, luck) -> list[int]:
     """Students the method would talk to at the end of the week, most urgent first."""
     everyone = range(len(terms))
-    if method == "random":
+    if method.startswith("random"):
         return sorted(everyone, key=lambda i: luck[week, i])
     if method == "after_midterm":
         if week != RESULTS_WEEK:
@@ -136,13 +159,18 @@ def run_term(
     terms, talks = list(untouched), {}
     for week in CONTACT_WEEKS:
         places = dict.fromkeys(np.unique(classes), BUDGET if method == "after_midterm" else CONTACTS_PER_WEEK)
+        chosen = []
         for i in _candidates(method, week, terms, classes, models, luck):
             if i in talks or places[classes[i]] == 0:
                 continue
             places[classes[i]] -= 1
             talks[i] = week
+            chosen.append(i)
+        matched = method.endswith("_matched")
+        support = _support(chosen, week, terms, classes, models) if matched and chosen else {}
+        for i in chosen:
             if students[i].listens_below < listen_rate:
-                terms[i] = students[i].live(week)
+                terms[i] = students[i].live(week, support.get(i, "talk"))
     return terms, talks
 
 

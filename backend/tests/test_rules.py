@@ -5,7 +5,7 @@ from pydantic import ValidationError
 
 from app.explain import GROUPS, explain, sentence
 from app.features import FEATURES
-from app.rules import AttendanceRule, attendance_indicator, combine
+from app.rules import AttendanceRule, attendance_indicator, combine, suggested_support
 
 RULE = AttendanceRule()
 P, A, E = "present", "absent", "excused"
@@ -60,6 +60,12 @@ def student(**changes):
         "active_days_last_week": 3, "active_days_recent": 6, "days_since_active": 1, "score_vs_class": 5,
     }  # fmt: skip
     return typical | changes
+
+
+def test_support_follows_the_strongest_reason():
+    low = sentence("scores", pd.Series(student(score_vs_class=-20)))
+    assert suggested_support([low, "Son 2 haftadır sisteme girmedi"]) == "lesson"
+    assert suggested_support(["Son 2 haftadır sisteme girmedi", low]) == suggested_support([]) == "talk"
 
 
 def test_groups_cover_every_feature_once():

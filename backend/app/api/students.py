@@ -34,7 +34,7 @@ from app.models import (
     User,
     WeeklyActivity,
 )
-from app.rules import LEVELS
+from app.rules import LEVELS, suggested_support
 from app.sources.simulated import LAST_WEEK_NOTE, WEEKS, SimulatedSource
 from app.weeks import cutoff_day
 
@@ -119,6 +119,7 @@ def _score(row: RiskScore | None):
     return {
         "probability": round(row.probability, 3),
         "level": row.combined_level,
+        "support": None if row.combined_level == "low" else suggested_support(row.reasons),
         "attendance_level": row.attendance_level,
         "attendance_reason": row.attendance_reason,
         "reasons": row.reasons,
@@ -262,7 +263,9 @@ def _interventions(db, enrollment_id: int) -> list[dict]:
 
 class InterventionIn(BaseModel):
     contacted_on: date
-    channel: Literal["email", "phone", "meeting", "other"]
+    channel: Literal[
+        "meeting", "email", "phone", "extra_lesson", "online_lesson", "extra_work", "referral", "other"
+    ]
     note: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
 
 

@@ -3,31 +3,32 @@
 Measured on 23 December 2026. The numbers come from the files in `reports/` and from test runs of this version.
 
 ## Automated tests
-120 tests passed, 0 failed (`python -m pytest`). `ruff` and the TypeScript check report no errors.
+121 tests passed, 0 failed (`python -m pytest`). `ruff` and the TypeScript check report no errors.
 
 | Area | Files | Tests |
 |---|---|---|
 | API, end-to-end demo, security | `test_api`, `test_demo_e2e`, `test_security` | 33 |
 | Scanner, simulated class and conversations, model | `test_scanner`, `test_simulated`, `test_contact_sim`, `test_model` | 27 |
-| Import, features and leakage, rules and explanations, CSV | `test_oulad_import`, `test_features`, `test_rules`, `test_csv_source` | 60 |
+| Import, features and leakage, rules and explanations, CSV | `test_oulad_import`, `test_features`, `test_rules`, `test_csv_source` | 61 |
 
 ## Risk model (real OULAD data)
 Trained on 2013, tested on 2014. "At risk" means `Fail` or `Withdrawn`. Threshold 0.5. On 23 December the
 score feature was changed from the plain average to the difference from the class average, and the models were trained again.
+The settings of gradient boosting were then chosen by cross-validation inside 2013 (see the modelling notes).
 
 | Week | Method | Precision | Recall | F1 | PR-AUC | ROC-AUC | Calibration error | Precision, top 10% | Recall, top 10% |
 |---|---|---|---|---|---|---|---|---|---|
 | 3 | Logistic regression | 0.599 | 0.607 | 0.603 | 0.652 | 0.691 | 0.058 | 0.798 | 0.181 |
-| 3 | **Gradient boosting** | 0.616 | 0.524 | 0.566 | 0.656 | 0.692 | 0.039 | 0.797 | 0.181 |
+| 3 | **Gradient boosting** | 0.612 | 0.553 | 0.581 | 0.655 | 0.692 | 0.045 | 0.805 | 0.183 |
 | 3 | No activity in 2 weeks | 0.735 | 0.137 | 0.230 | – | – | – | – | – |
 | 5 | Logistic regression | 0.666 | 0.546 | 0.600 | 0.698 | 0.734 | 0.053 | 0.869 | 0.203 |
-| 5 | **Gradient boosting** | 0.645 | 0.589 | 0.616 | 0.700 | 0.737 | 0.041 | 0.856 | 0.201 |
+| 5 | **Gradient boosting** | 0.651 | 0.594 | 0.621 | 0.708 | 0.741 | 0.043 | 0.864 | 0.203 |
 | 5 | No activity in 2 weeks | 0.725 | 0.200 | 0.313 | – | – | – | – | – |
 | 8 | Logistic regression | 0.696 | 0.591 | 0.639 | 0.737 | 0.777 | 0.042 | 0.908 | 0.221 |
-| 8 | **Gradient boosting** | 0.690 | 0.615 | 0.650 | 0.759 | 0.790 | 0.030 | 0.919 | 0.224 |
+| 8 | **Gradient boosting** | 0.678 | 0.635 | 0.656 | 0.752 | 0.786 | 0.038 | 0.914 | 0.223 |
 | 8 | No activity in 2 weeks | 0.771 | 0.304 | 0.436 | – | – | – | – | – |
 | 12 | Logistic regression | 0.708 | 0.631 | 0.668 | 0.780 | 0.808 | 0.053 | 0.952 | 0.244 |
-| 12 | **Gradient boosting** | 0.739 | 0.628 | 0.679 | 0.796 | 0.823 | 0.025 | 0.955 | 0.244 |
+| 12 | **Gradient boosting** | 0.715 | 0.653 | 0.683 | 0.797 | 0.824 | 0.036 | 0.955 | 0.244 |
 | 12 | No activity in 2 weeks | 0.628 | 0.499 | 0.556 | – | – | – | – | – |
 
 The system uses gradient boosting. It was chosen by cross-validation inside 2013, not from this table.
@@ -35,10 +36,10 @@ The system uses gradient boosting. It was chosen by cross-validation inside 2013
 ### Confusion matrices, gradient boosting
 | Week | Students | Correctly flagged | False alarms | Missed | Correctly not flagged |
 |---|---|---|---|---|---|
-| 3 | 15,783 | 3,655 | 2,279 | 3,318 | 6,531 |
-| 5 | 15,431 | 3,898 | 2,146 | 2,720 | 6,667 |
-| 8 | 15,003 | 3,804 | 1,709 | 2,385 | 7,105 |
-| 12 | 14,504 | 3,575 | 1,262 | 2,114 | 7,553 |
+| 3 | 15,783 | 3,854 | 2,447 | 3,119 | 6,363 |
+| 5 | 15,431 | 3,928 | 2,101 | 2,690 | 6,712 |
+| 8 | 15,003 | 3,931 | 1,865 | 2,258 | 6,949 |
+| 12 | 14,504 | 3,718 | 1,482 | 1,971 | 7,333 |
 
 ### What this means
 - **False alarms:** in week 3, about 4 of 10 flagged students later pass. The cost is an unnecessary friendly
@@ -56,12 +57,12 @@ False alarm rate / missed rate. These attributes are not model inputs.
 
 | Group | Week 3 | Week 5 | Week 8 | Week 12 |
 |---|---|---|---|---|
-| Women | 21% / 56% | 26% / 47% | 22% / 43% | 17% / 40% |
-| Men | 30% / 42% | 23% / 37% | 17% / 35% | 12% / 35% |
-| Age 0–35 | 28% / 46% | 25% / 40% | 20% / 37% | 15% / 36% |
-| Age 35–55 | 21% / 51% | 23% / 45% | 18% / 43% | 13% / 41% |
-| No disability | 25% / 48% | 24% / 41% | 19% / 39% | 14% / 38% |
-| Disability | 30% / 48% | 26% / 41% | 20% / 37% | 19% / 35% |
+| Women | 22% / 54% | 26% / 46% | 25% / 40% | 21% / 37% |
+| Men | 32% / 39% | 22% / 37% | 18% / 34% | 13% / 33% |
+| Age 0–35 | 30% / 43% | 25% / 39% | 22% / 35% | 17% / 33% |
+| Age 35–55 | 23% / 49% | 22% / 45% | 19% / 40% | 16% / 39% |
+| No disability | 27% / 44% | 24% / 41% | 21% / 37% | 16% / 35% |
+| Disability | 33% / 47% | 25% / 39% | 22% / 35% | 22% / 32% |
 
 Error rates are not equal between groups. The age group 55+ has only 105 to 117 students and is left out here; it is in
 the JSON report. A real use would need this check on local data. More limitations: [modelling notes](modelling-notes.md).
@@ -72,10 +73,10 @@ Of 100 students a lecturer talks to, how many really failed or withdrew later?
 
 | Week | Chosen at random | Top 10% of the model |
 |---|---|---|
-| 3 | 44 | 80 |
+| 3 | 44 | 81 |
 | 5 | 43 | 86 |
-| 8 | 41 | 92 |
-| 12 | 39 | 95 |
+| 8 | 41 | 91 |
+| 12 | 39 | 96 |
 
 ### Conversations during a term (SIMULATED)
 `python -m app.cli simulate-contacts`. 30 fictional classes of 60 students. The risk model is the real one; the students, their reactions and
@@ -91,13 +92,17 @@ Without any conversation 44.3 of 100 students fail. If 40% listen (per 100 stude
 | Random choice | 33.3 | 15.3 | 6.2 | 2.7 | 2.7 ± 0.8 | 8 |
 | No activity in 2 weeks | 23.0 | 17.2 | 7.6 | 2.9 | 2.9 ± 0.7 | 9 |
 | Wait for the midterm, lowest marks | 33.3 | 27.9 | 11.7 | 0.7 | 0.7 ± 0.4 | 10 |
-| ÖRİS list | 33.1 | 25.9 | 10.2 | 1.9 | 1.9 ± 0.7 | 8 |
+| ÖRİS list | 33.1 | 25.9 | 10.6 | 1.8 | 1.8 ± 0.7 | 8 |
+| Random choice, talk or lesson | 33.3 | 15.3 | 6.2 | 2.9 | 2.9 ± 0.8 | 8 |
+| ÖRİS list, talk or lesson | 33.1 | 25.9 | 10.7 | 2.3 | 2.3 ± 0.8 | 8 |
 
 - With the same number of conversations, ÖRİS reaches clearly more students who would fail than a random choice.
 - Waiting for the midterm finds slightly more of them, but so late that few still pass.
-- **ÖRİS does not lead to more passes than a random choice or the simple rule here.** It also lists students who attend but have low
-  grades. Under our assumptions a conversation raises engagement and hardly helps them; they would need academic support.
-- We did not change the assumptions after seeing this result.
+- **ÖRİS does not lead to more passes than a random choice or the simple rule here.** Its list also holds students who attend
+  but have low grades, and students whose situation is already hard to turn around.
+- "Talk or lesson" was added after the first run, with the same effect size: students whose strongest reason is low scores get
+  extra teaching. It helps ÖRİS a little, but within the margin, and it does not change the conclusion.
+- We did not change the original assumptions after seeing the results.
 
 A real answer needs a pilot: agree on the method in advance, contact students in some groups and not in comparable others,
 and compare the pass rates. Ethics approval and the KVKK assessment come first.

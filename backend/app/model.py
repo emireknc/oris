@@ -28,8 +28,15 @@ def estimators() -> dict:
             StandardScaler(),
             LogisticRegression(max_iter=1000),
         ),
+        # Small trees: chosen by cross-validation inside 2013, see docs/modelling-notes.md.
         "gradient_boosting": HistGradientBoostingClassifier(
-            learning_rate=0.05, max_iter=200, max_leaf_nodes=15, min_samples_leaf=40, random_state=SEED
+            learning_rate=0.05,
+            max_iter=200,
+            max_leaf_nodes=7,
+            min_samples_leaf=50,
+            l2_regularization=1,
+            early_stopping=False,
+            random_state=SEED,
         ),
     }
 

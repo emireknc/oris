@@ -11,17 +11,36 @@ Numbers come from `reports/model_metrics.json`, produced by `python -m app.cli t
 | Returned scores | Tutor-marked work counts 14 days after the later of deadline and submission; computer-marked work from the later of the two | OULAD has no return date, so 14 days is our assumption |
 | Weeks | One model for each of weeks 3 to 14; weeks 3, 5, 8 and 12 are the reported ones | The demo replays every week; earlier weeks have too little history |
 | Split | Train 2013, test 2014, shared students removed from training | Imitates using last year's model this year |
-| Settings | Fixed in advance, not tuned; model type chosen by cross-validation inside 2013 | The test year influences nothing |
+| Settings | Nine settings of gradient boosting, random forest and extra trees compared by cross-validation inside 2013 | The test year influences nothing |
 | Calibration | Sigmoid, on folds that keep each student together | Few parameters, easy to explain |
 | Threshold | 0.5 | "More likely than not" for a calibrated probability |
 | Unknown leaving day | 93 withdrawn records without a day are left out | We cannot tell whether they were still registered |
+
+## Choosing the settings (2013 only)
+Mean PR-AUC in 5-fold cross-validation, students kept together, weeks 3, 5, 8 and 12:
+
+| Model | PR-AUC |
+|---|---|
+| **Boosting, 7 leaves (chosen)** | 0.771 |
+| The same with repeated attempts and course load | 0.773 |
+| Boosting, 15 leaves (used before) | 0.767 |
+| Random forest | 0.767 |
+| Extra trees | 0.765 |
+| Boosting, 31 leaves | 0.759 |
+
+All results lie close together, so the data, not the method, sets the limit. The two extra inputs were left out: +0.002 does
+not justify collecting more data about students. On 2014 the new settings find 0.5 to 3 points more at-risk students, rank them
+about equally well, and give slightly more false alarms in weeks 3, 8 and 12.
+
+Other public datasets we looked at (descriptions only): UCI 697, Portugal, has no weekly activity; Mendeley fj67jtpfp8
+has attendance, but one row per student instead of weeks, and its origin is unclear. Neither can replace OULAD here.
 
 ## Limitations
 - Gradient boosting is only slightly better than logistic regression.
 - Week 3 is weak: about half of the students who later fail or withdraw are missed.
 - The interface shows the courses AAA to GGG as "Ders 1" to "Ders 7", because the codes look like letter grades.
 - CCC exists only in 2014, so the model never saw it in training. Its week 3 false alarm rate is far above the others.
-- Predictions between 0.6 and 0.8 are often too high. The largest gap is in week 5: 0.75 predicted, 0.56 observed. We did
+- Predictions between 0.6 and 0.9 are often too high. The largest gap is in week 5: 0.75 predicted, 0.57 observed. We did
   not adjust for this, because that would mean tuning on the test year.
 - A score relative to the class says nothing when the whole class struggles. The lecturer still sees the class average.
 - The "no activity in the last 2 weeks" rule is precise but finds few students early. Its precision falls around week 12.
