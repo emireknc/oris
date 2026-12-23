@@ -109,9 +109,9 @@ def _tables(terms: list[dict], classes: np.ndarray, week: int) -> Tables:
     ]
     people = pd.DataFrame({"enrollment_id": range(len(terms)), "course_id": classes})
     assessments = [
-        {"assessment_id": c * 100 + ids[name], "course_id": c, "kind": kind, "due_day": due}
+        {"assessment_id": c * 100 + ids[name], "course_id": c, "kind": kind, "due_day": due, "weight": weight}
         for c in np.unique(classes)
-        for name, kind, due, _ in ASSESSMENTS
+        for name, kind, due, weight in ASSESSMENTS
     ]
     return Tables(
         people.assign(registered_day=-7, unregistered_day=np.nan),

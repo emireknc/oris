@@ -10,10 +10,10 @@ from sqlalchemy import Engine
 
 from app.evaluate import flag_metrics, group_metrics, model_metrics
 from app.features import FEATURES, FIRST_WEEK, MARKING_DAYS, read_tables
-from app.model import SEED, coefficients, fit, make_dataset, split
+from app.model import SEED, coefficients, fit, join, make_dataset, split
 
 REPORT_WEEKS = (3, 5, 8, 12)
-LAST_WEEK = 14  # the simulated term has 14 weeks, and each week gets its own model
+LAST_WEEK = 14  # the simulated term has 14 weeks
 
 
 def train_all(engine: Engine, model_path: Path, report_path: Path) -> dict:
@@ -21,17 +21,18 @@ def train_all(engine: Engine, model_path: Path, report_path: Path) -> dict:
         tables = read_tables(con, "oulad")
     # Read separately, after the features: demographics are only for the fairness check.
     people = pd.read_sql("SELECT * FROM student_demographics", engine, index_col="student_id")
+    # Joined before the split, so a student seen in 2014 in any week is removed from training in every week.
+    train, test = split(join([make_dataset(tables, w) for w in range(FIRST_WEEK, LAST_WEEK + 1)]))
+    fitted, cv_scores = fit(train)
     models, weeks = {}, {}
     for week in range(FIRST_WEEK, LAST_WEEK + 1):
-        train, test = split(make_dataset(tables, week))
-        models[week], cv_scores = fit(train)
-        weeks[week] = _evaluate(models[week], cv_scores, train, test, people)
+        models[week] = fitted  # the same model for every week; the week is one of its inputs
+        cv_week = {name: scores[week] for name, scores in cv_scores.items()}
+        parts = (data.where(data.x["week"] == week) for data in (train, test))
+        weeks[week] = _evaluate(fitted, cv_week, *parts, people)
 
-    # One model type for all weeks, chosen inside the training year only.
-    cv_mean = {
-        name: float(np.mean([weeks[w]["cv_pr_auc_2013"][name] for w in REPORT_WEEKS]))
-        for name in models[FIRST_WEEK]
-    }
+    # The model type is chosen inside the training year only.
+    cv_mean = {name: float(np.mean([scores[w] for w in REPORT_WEEKS])) for name, scores in cv_scores.items()}
     chosen = max(cv_mean, key=cv_mean.get)
     report = {
         "data": "OULAD (real, distance learning). Trained on 2013, tested on 2014.",
@@ -41,6 +42,7 @@ def train_all(engine: Engine, model_path: Path, report_path: Path) -> dict:
         "report_weeks": REPORT_WEEKS,
         "chosen_model": chosen,
         "cv_pr_auc_2013_mean": {name: round(score, 4) for name, score in cv_mean.items()},
+        "logistic_coefficients": coefficients(fitted["logistic_regression"]),
         "weeks": weeks,
     }
     model_path.parent.mkdir(parents=True, exist_ok=True)
@@ -61,7 +63,6 @@ def _evaluate(models, cv_scores, train, test, people) -> dict:
         "cv_pr_auc_2013": {name: round(score, 4) for name, score in cv_scores.items()},
         "models": {name: model_metrics(y, p, course) for name, p in probability.items()},
         "rule_no_activity_2_weeks": flag_metrics(y, (test.x["active_days_recent"] == 0).to_numpy()),
-        "logistic_coefficients": coefficients(models["logistic_regression"]),
         "by_module": {name: group_metrics(y, p, test.info["code"]) for name, p in probability.items()},
         "fairness": {
             name: {

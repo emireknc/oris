@@ -32,6 +32,7 @@ def make_tables():
             "course_id": 1,
             "kind": ["TMA", "CMA", "TMA", "Exam"],
             "due_day": [5, 18, 30, 10],
+            "weight": [10, 30, 60, 100],
         }
     )
     submissions = pd.DataFrame(
@@ -63,6 +64,27 @@ def test_submission_features(tables):
     assert x.loc[1, "late_rate"] == 0.5
     assert x.loc[1, "days_early"] == 0.5
     assert pd.isna(x.loc[4, "days_early"])
+
+
+def test_added_features(tables):
+    x = build_features(tables, WEEK)
+    assert set(x["week"]) == {WEEK}
+    assert x.loc[2, ["missing_weight", "last_missing", "inactive_weeks_share"]].tolist() == [0.75, 1, 2 / 3]
+    assert x.loc[1, ["missing_weight", "last_missing", "inactive_weeks_share"]].tolist() == [0, 0, 0]
+    assert x.loc[1, ["last_score_vs_class", "lowest_score_vs_class"]].tolist() == [0, 0]
+    assert x.loc[2, ["last_score_vs_class", "lowest_score_vs_class", "score_rank"]].tolist() == [
+        -20,
+        -20,
+        0.5,
+    ]
+    assert x["handed_in_ahead"].tolist() == [0, 0, 0]
+    early = pd.DataFrame(
+        [(1, 3, 20, 90.0, False), (2, 3, 21, 90.0, False)], columns=tables.submissions.columns
+    )
+    tables.submissions = pd.concat(
+        [tables.submissions, early]
+    )  # work due on day 30; day 21 is after the cutoff
+    assert build_features(tables, WEEK)["handed_in_ahead"].tolist() == [1, 0, 0]
 
 
 def test_scores_count_only_after_marking(tables):

@@ -350,7 +350,7 @@ function ModelReport(props: { model: NonNullable<Report['model']>; week: number;
       </div>
       <Card title="Sınırlamalar">
         <ul>
-          <li>Erken haftalarda model zayıftır; 3. haftada riskli öğrencilerin yaklaşık yarısını kaçırır.</li>
+          <li>Erken haftalarda model zayıftır; 3. haftada riskli 10 öğrenciden yaklaşık 4’ünü kaçırır.</li>
           <li>Gradient boosting, lojistik regresyondan yalnızca biraz daha iyidir.</li>
           <li>Dersi bırakanlar arasında, ders dışı nedenlerle ayrılanlar da vardır.</li>
           <li>Öğretmenin okuduğu ödev notlarının 14 gün sonra bilindiği varsayılmıştır; veri kümesinde bu tarih yoktur.</li>

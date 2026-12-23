@@ -1,4 +1,4 @@
-"""Risk models: one per week, trained on the 2013 presentations only."""
+"""Risk models: one model for all weeks, trained on the 2013 presentations only."""
 
 from dataclasses import dataclass
 
@@ -19,22 +19,48 @@ TRAIN_YEAR, TEST_YEAR = "2013", "2014"
 AT_RISK = ("Fail", "Withdrawn")
 SEED = 401
 
+# Fixed directions for boosting: with everything else equal, more missing work can never lower the risk and a
+# better score can never raise it. This keeps single predictions easy to defend.
+RAISES_RISK = [
+    "days_since_active",
+    "inactive_weeks_share",
+    "missing_rate",
+    "missing_count",
+    "missing_weight",
+    "last_missing",
+    "late_rate",
+]
+LOWERS_RISK = [
+    "active_days_last_week",
+    "active_days_recent",
+    "active_days_average",
+    "active_days_week_before",
+    "active_days_rank",
+    "activity_rank",
+    "handed_in_ahead",
+    "score_vs_class",
+    "last_score_vs_class",
+    "lowest_score_vs_class",
+    "score_rank",
+]
+
 
 def estimators() -> dict:
-    """Settings are fixed in advance, not tuned, so the test year never influences them."""
+    """Settings were chosen inside 2013, see docs/modelling-notes.md. The test year never influences them."""
     return {
         "logistic_regression": make_pipeline(
             SimpleImputer(strategy="median", add_indicator=True, keep_empty_features=True),
             StandardScaler(),
             LogisticRegression(max_iter=1000),
         ),
-        # Small trees: chosen by cross-validation inside 2013, see docs/modelling-notes.md.
         "gradient_boosting": HistGradientBoostingClassifier(
             learning_rate=0.05,
-            max_iter=200,
+            max_iter=300,
             max_leaf_nodes=7,
             min_samples_leaf=50,
             l2_regularization=1,
+            max_features=0.5,
+            monotonic_cst=dict.fromkeys(RAISES_RISK, 1) | dict.fromkeys(LOWERS_RISK, -1),
             early_stopping=False,
             random_state=SEED,
         ),
@@ -43,7 +69,7 @@ def estimators() -> dict:
 
 @dataclass
 class Dataset:
-    """Features for one week. `info` holds the label and keys and is never passed to a model."""
+    """One row per student and week. `info` holds the label and keys and is never passed to a model."""
 
     x: pd.DataFrame
     info: pd.DataFrame
@@ -54,6 +80,10 @@ class Dataset:
 
     def where(self, mask: pd.Series) -> "Dataset":
         return Dataset(self.x[mask], self.info[mask])
+
+
+def join(parts: list[Dataset]) -> Dataset:
+    return Dataset(pd.concat([p.x for p in parts]), pd.concat([p.info for p in parts]))
 
 
 def make_dataset(tables: Tables, week: int) -> Dataset:
@@ -72,14 +102,18 @@ def split(data: Dataset) -> tuple[Dataset, Dataset]:
     return train, test
 
 
-def fit(train: Dataset) -> tuple[dict, dict[str, float]]:
-    """Fit calibrated models. Also return PR-AUC from cross-validation inside the training year."""
-    # A student who takes two courses always stays within one fold.
+def fit(train: Dataset) -> tuple[dict, dict[str, dict[int, float]]]:
+    """Fit calibrated models. Also return PR-AUC per week from cross-validation inside the training year."""
+    # All weeks and courses of a student stay within one fold.
     folds = list(GroupKFold(n_splits=5).split(train.x, train.y, train.info["student_id"]))
     models, cv_scores = {}, {}
     for name, estimator in estimators().items():
         held_out = cross_val_predict(estimator, train.x, train.y, cv=folds, method="predict_proba")[:, 1]
-        cv_scores[name] = float(average_precision_score(train.y, held_out))
+        cv_scores[name] = {
+            int(week): float(average_precision_score(train.y[rows], held_out[rows]))
+            for week in train.x["week"].unique()
+            if (rows := (train.x["week"] == week).to_numpy()).any()
+        }
         # Sigmoid calibration learned on held-out folds, then one model fitted on the whole training year.
         calibrated = CalibratedClassifierCV(estimator, method="sigmoid", cv=folds, ensemble=False)
         models[name] = calibrated.fit(train.x, train.y)

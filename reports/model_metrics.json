@@ -13,7 +13,20 @@
   "missing_count",
   "late_rate",
   "days_early",
-  "score_vs_class"
+  "score_vs_class",
+  "clicks_last_week_vs_class",
+  "clicks_week_before_vs_class",
+  "total_clicks_vs_class",
+  "active_days_week_before",
+  "active_days_rank",
+  "inactive_weeks_share",
+  "missing_weight",
+  "last_missing",
+  "handed_in_ahead",
+  "last_score_vs_class",
+  "lowest_score_vs_class",
+  "score_rank",
+  "week"
  ],
  "marking_days_assumed": 14,
  "seed": 401,
@@ -25,177 +38,220 @@
  ],
  "chosen_model": "gradient_boosting",
  "cv_pr_auc_2013_mean": {
-  "logistic_regression": 0.763,
-  "gradient_boosting": 0.7698
+  "logistic_regression": 0.765,
+  "gradient_boosting": 0.7718
+ },
+ "logistic_coefficients": {
+  "score_vs_class": -0.669,
+  "active_days_rank": -0.479,
+  "missing_weight": 0.446,
+  "missing_count": 0.383,
+  "active_days_average": 0.327,
+  "days_since_active": 0.296,
+  "activity_rank": 0.196,
+  "clicks_last_week_vs_class": -0.178,
+  "week": -0.175,
+  "missingindicator_late_rate": 0.174,
+  "missingindicator_days_early": 0.174,
+  "clicks_week_before_vs_class": -0.164,
+  "late_rate": 0.163,
+  "score_rank": 0.153,
+  "days_early": -0.133,
+  "last_missing": -0.133,
+  "missingindicator_missing_weight": 0.12,
+  "handed_in_ahead": -0.119,
+  "missingindicator_missing_rate": -0.118,
+  "missingindicator_last_missing": -0.118,
+  "materials_vs_class": -0.103,
+  "active_days_last_week": -0.095,
+  "own_trend": 0.073,
+  "inactive_weeks_share": -0.068,
+  "active_days_recent": -0.061,
+  "lowest_score_vs_class": -0.054,
+  "total_clicks_vs_class": -0.046,
+  "last_score_vs_class": -0.033,
+  "clicks_vs_class": -0.032,
+  "missing_rate": -0.021,
+  "active_days_week_before": -0.017,
+  "missingindicator_score_vs_class": 0.014,
+  "missingindicator_last_score_vs_class": 0.014,
+  "missingindicator_lowest_score_vs_class": 0.014,
+  "missingindicator_score_rank": 0.014
  },
  "weeks": {
   "3": {
-   "train_students": 10601,
+   "train_students": 10593,
    "test_students": 15783,
-   "train_at_risk_share": 0.4502,
+   "train_at_risk_share": 0.4498,
    "test_at_risk_share": 0.4418,
    "cv_pr_auc_2013": {
-    "logistic_regression": 0.7058,
-    "gradient_boosting": 0.7117
+    "logistic_regression": 0.7053,
+    "gradient_boosting": 0.7133
    },
    "models": {
     "logistic_regression": {
-     "precision": 0.5994,
-     "recall": 0.6071,
-     "f1": 0.6032,
+     "precision": 0.5987,
+     "recall": 0.6075,
+     "f1": 0.6031,
      "confusion": {
-      "tn": 5981,
-      "fp": 2829,
-      "fn": 2740,
-      "tp": 4233
+      "tn": 5971,
+      "fp": 2839,
+      "fn": 2737,
+      "tp": 4236
      },
-     "pr_auc": 0.6521,
-     "roc_auc": 0.6909,
-     "brier": 0.2219,
-     "calibration_error": 0.0584,
+     "pr_auc": 0.6356,
+     "roc_auc": 0.6867,
+     "brier": 0.2332,
+     "calibration_error": 0.0846,
      "calibration": [
       {
        "from": 0.0,
-       "students": 58,
-       "predicted": 0.0807,
-       "observed": 0.1552
+       "students": 97,
+       "predicted": 0.0714,
+       "observed": 0.134
       },
       {
        "from": 0.1,
-       "students": 543,
-       "predicted": 0.1622,
-       "observed": 0.2099
+       "students": 316,
+       "predicted": 0.1609,
+       "observed": 0.1962
       },
       {
        "from": 0.2,
-       "students": 1713,
-       "predicted": 0.2578,
-       "observed": 0.2417
+       "students": 1843,
+       "predicted": 0.2604,
+       "observed": 0.2355
       },
       {
        "from": 0.3,
-       "students": 3242,
-       "predicted": 0.3524,
-       "observed": 0.3134
+       "students": 3473,
+       "predicted": 0.3533,
+       "observed": 0.3012
       },
       {
        "from": 0.4,
-       "students": 3165,
-       "predicted": 0.4482,
-       "observed": 0.375
+       "students": 2979,
+       "predicted": 0.4468,
+       "observed": 0.3968
       },
       {
        "from": 0.5,
-       "students": 2239,
-       "predicted": 0.5478,
-       "observed": 0.4917
+       "students": 2046,
+       "predicted": 0.5465,
+       "observed": 0.4956
       },
       {
        "from": 0.6,
-       "students": 2230,
-       "predicted": 0.6468,
-       "observed": 0.5543
+       "students": 1255,
+       "predicted": 0.6446,
+       "observed": 0.6167
       },
       {
        "from": 0.7,
-       "students": 1433,
-       "predicted": 0.7481,
-       "observed": 0.6434
+       "students": 752,
+       "predicted": 0.7582,
+       "observed": 0.6636
       },
       {
        "from": 0.8,
-       "students": 942,
-       "predicted": 0.8453,
-       "observed": 0.8259
+       "students": 1715,
+       "predicted": 0.8497,
+       "observed": 0.5528
       },
       {
        "from": 0.9,
-       "students": 218,
-       "predicted": 0.9233,
-       "observed": 0.8991
-      }
-     ],
-     "top_10_percent": {
-      "students": 1582,
-      "precision": 0.7984,
-      "recall": 0.1811,
-      "best_possible_recall": 0.2269
-     }
-    },
-    "gradient_boosting": {
-     "precision": 0.6116,
-     "recall": 0.5527,
-     "f1": 0.5807,
-     "confusion": {
-      "tn": 6363,
-      "fp": 2447,
-      "fn": 3119,
-      "tp": 3854
-     },
-     "pr_auc": 0.6554,
-     "roc_auc": 0.6924,
-     "brier": 0.2198,
-     "calibration_error": 0.0452,
-     "calibration": [
-      {
-       "from": 0.1,
-       "students": 437,
-       "predicted": 0.1765,
-       "observed": 0.1602
-      },
-      {
-       "from": 0.2,
-       "students": 2015,
-       "predicted": 0.2508,
-       "observed": 0.2442
-      },
-      {
-       "from": 0.3,
-       "students": 3257,
-       "predicted": 0.358,
-       "observed": 0.3107
-      },
-      {
-       "from": 0.4,
-       "students": 3773,
-       "predicted": 0.4438,
-       "observed": 0.4095
-      },
-      {
-       "from": 0.5,
-       "students": 2113,
-       "predicted": 0.5487,
-       "observed": 0.4931
-      },
-      {
-       "from": 0.6,
-       "students": 1863,
-       "predicted": 0.6453,
-       "observed": 0.5738
-      },
-      {
-       "from": 0.7,
-       "students": 1058,
-       "predicted": 0.7475,
-       "observed": 0.6437
-      },
-      {
-       "from": 0.8,
-       "students": 862,
-       "predicted": 0.8555,
-       "observed": 0.8051
-      },
-      {
-       "from": 0.9,
-       "students": 405,
-       "predicted": 0.9236,
-       "observed": 0.9086
+       "students": 1307,
+       "predicted": 0.9358,
+       "observed": 0.7659
       }
      ],
      "top_10_percent": {
       "students": 1582,
       "precision": 0.8053,
       "recall": 0.1827,
+      "best_possible_recall": 0.2269
+     }
+    },
+    "gradient_boosting": {
+     "precision": 0.6085,
+     "recall": 0.5921,
+     "f1": 0.6002,
+     "confusion": {
+      "tn": 6153,
+      "fp": 2657,
+      "fn": 2844,
+      "tp": 4129
+     },
+     "pr_auc": 0.6727,
+     "roc_auc": 0.7069,
+     "brier": 0.2166,
+     "calibration_error": 0.0484,
+     "calibration": [
+      {
+       "from": 0.0,
+       "students": 28,
+       "predicted": 0.0713,
+       "observed": 0.1071
+      },
+      {
+       "from": 0.1,
+       "students": 731,
+       "predicted": 0.1707,
+       "observed": 0.1696
+      },
+      {
+       "from": 0.2,
+       "students": 2491,
+       "predicted": 0.2571,
+       "observed": 0.2449
+      },
+      {
+       "from": 0.3,
+       "students": 3204,
+       "predicted": 0.3488,
+       "observed": 0.3224
+      },
+      {
+       "from": 0.4,
+       "students": 2543,
+       "predicted": 0.4465,
+       "observed": 0.4223
+      },
+      {
+       "from": 0.5,
+       "students": 1850,
+       "predicted": 0.5501,
+       "observed": 0.4784
+      },
+      {
+       "from": 0.6,
+       "students": 2109,
+       "predicted": 0.6525,
+       "observed": 0.5344
+      },
+      {
+       "from": 0.7,
+       "students": 1224,
+       "predicted": 0.7423,
+       "observed": 0.6266
+      },
+      {
+       "from": 0.8,
+       "students": 1102,
+       "predicted": 0.8497,
+       "observed": 0.8149
+      },
+      {
+       "from": 0.9,
+       "students": 501,
+       "predicted": 0.9499,
+       "observed": 0.9022
+      }
+     ],
+     "top_10_percent": {
+      "students": 1582,
+      "precision": 0.8135,
+      "recall": 0.1846,
       "best_possible_recall": 0.2269
      }
     }
@@ -211,126 +267,107 @@
      "tp": 952
     }
    },
-   "logistic_coefficients": {
-    "clicks_vs_class": -0.81,
-    "active_days_recent": -0.335,
-    "own_trend": 0.213,
-    "active_days_average": 0.194,
-    "days_since_active": -0.184,
-    "missing_rate": 0.154,
-    "missing_count": 0.154,
-    "days_early": -0.154,
-    "activity_rank": 0.116,
-    "missingindicator_late_rate": 0.098,
-    "missingindicator_days_early": 0.098,
-    "active_days_last_week": -0.054,
-    "late_rate": 0.038,
-    "materials_vs_class": 0.022,
-    "score_vs_class": -0.008,
-    "missingindicator_score_vs_class": -0.004,
-    "missingindicator_missing_rate": -0.001
-   },
    "by_module": {
     "logistic_regression": {
      "AAA": {
       "students": 349,
       "at_risk_share": 0.2751,
-      "false_alarm_rate": 0.3123,
-      "missed_rate": 0.5,
-      "roc_auc": 0.65
+      "false_alarm_rate": 0.2925,
+      "missed_rate": 0.5104,
+      "roc_auc": 0.6453
      },
      "BBB": {
       "students": 3068,
       "at_risk_share": 0.3885,
-      "false_alarm_rate": 0.1498,
-      "missed_rate": 0.6057,
-      "roc_auc": 0.6768
+      "false_alarm_rate": 0.2106,
+      "missed_rate": 0.5755,
+      "roc_auc": 0.6662
      },
      "CCC": {
       "students": 3571,
       "at_risk_share": 0.5304,
-      "false_alarm_rate": 0.7746,
-      "missed_rate": 0.094,
-      "roc_auc": 0.6558
+      "false_alarm_rate": 0.7084,
+      "missed_rate": 0.1183,
+      "roc_auc": 0.6849
      },
      "DDD": {
       "students": 2494,
       "at_risk_share": 0.4908,
-      "false_alarm_rate": 0.1378,
-      "missed_rate": 0.5809,
-      "roc_auc": 0.7163
+      "false_alarm_rate": 0.1551,
+      "missed_rate": 0.5654,
+      "roc_auc": 0.7116
      },
      "EEE": {
       "students": 1629,
       "at_risk_share": 0.361,
-      "false_alarm_rate": 0.2767,
-      "missed_rate": 0.352,
-      "roc_auc": 0.747
+      "false_alarm_rate": 0.2824,
+      "missed_rate": 0.3384,
+      "roc_auc": 0.7463
      },
      "FFF": {
       "students": 3153,
       "at_risk_share": 0.4383,
-      "false_alarm_rate": 0.2304,
-      "missed_rate": 0.4472,
-      "roc_auc": 0.7214
+      "false_alarm_rate": 0.2699,
+      "missed_rate": 0.4088,
+      "roc_auc": 0.7221
      },
      "GGG": {
       "students": 1519,
       "at_risk_share": 0.393,
-      "false_alarm_rate": 0.3243,
-      "missed_rate": 0.4288,
-      "roc_auc": 0.6542
+      "false_alarm_rate": 0.231,
+      "missed_rate": 0.5394,
+      "roc_auc": 0.6666
      }
     },
     "gradient_boosting": {
      "AAA": {
       "students": 349,
       "at_risk_share": 0.2751,
-      "false_alarm_rate": 0.2846,
-      "missed_rate": 0.4688,
-      "roc_auc": 0.6586
+      "false_alarm_rate": 0.3399,
+      "missed_rate": 0.4583,
+      "roc_auc": 0.664
      },
      "BBB": {
       "students": 3068,
       "at_risk_share": 0.3885,
-      "false_alarm_rate": 0.1082,
-      "missed_rate": 0.6384,
-      "roc_auc": 0.6812
+      "false_alarm_rate": 0.1423,
+      "missed_rate": 0.6141,
+      "roc_auc": 0.6856
      },
      "CCC": {
       "students": 3571,
       "at_risk_share": 0.5304,
-      "false_alarm_rate": 0.638,
-      "missed_rate": 0.2371,
-      "roc_auc": 0.6319
+      "false_alarm_rate": 0.7162,
+      "missed_rate": 0.1193,
+      "roc_auc": 0.7129
      },
      "DDD": {
       "students": 2494,
       "at_risk_share": 0.4908,
-      "false_alarm_rate": 0.1693,
-      "missed_rate": 0.5327,
-      "roc_auc": 0.7205
+      "false_alarm_rate": 0.1614,
+      "missed_rate": 0.5474,
+      "roc_auc": 0.7267
      },
      "EEE": {
       "students": 1629,
       "at_risk_share": 0.361,
-      "false_alarm_rate": 0.2104,
-      "missed_rate": 0.4626,
-      "roc_auc": 0.7312
+      "false_alarm_rate": 0.2296,
+      "missed_rate": 0.4354,
+      "roc_auc": 0.7407
      },
      "FFF": {
       "students": 3153,
       "at_risk_share": 0.4383,
-      "false_alarm_rate": 0.2213,
-      "missed_rate": 0.4588,
-      "roc_auc": 0.7232
+      "false_alarm_rate": 0.2349,
+      "missed_rate": 0.445,
+      "roc_auc": 0.7231
      },
      "GGG": {
       "students": 1519,
       "at_risk_share": 0.393,
-      "false_alarm_rate": 0.2993,
-      "missed_rate": 0.5126,
-      "roc_auc": 0.6365
+      "false_alarm_rate": 0.2636,
+      "missed_rate": 0.5042,
+      "roc_auc": 0.6616
      }
     }
    },
@@ -340,55 +377,55 @@
       "F": {
        "students": 6676,
        "at_risk_share": 0.4139,
-       "false_alarm_rate": 0.2586,
-       "missed_rate": 0.4966,
-       "roc_auc": 0.6698
+       "false_alarm_rate": 0.2627,
+       "missed_rate": 0.494,
+       "roc_auc": 0.6682
       },
       "M": {
        "students": 9107,
        "at_risk_share": 0.4623,
-       "false_alarm_rate": 0.371,
-       "missed_rate": 0.3249,
-       "roc_auc": 0.7041
+       "false_alarm_rate": 0.3698,
+       "missed_rate": 0.3259,
+       "roc_auc": 0.6965
       }
      },
      "age_band": {
       "0-35": {
        "students": 11050,
        "at_risk_share": 0.4612,
-       "false_alarm_rate": 0.3394,
-       "missed_rate": 0.3795,
-       "roc_auc": 0.6842
+       "false_alarm_rate": 0.3379,
+       "missed_rate": 0.3825,
+       "roc_auc": 0.6817
       },
       "35-55": {
        "students": 4616,
        "at_risk_share": 0.3973,
-       "false_alarm_rate": 0.2789,
-       "missed_rate": 0.4318,
-       "roc_auc": 0.7007
+       "false_alarm_rate": 0.2865,
+       "missed_rate": 0.422,
+       "roc_auc": 0.6944
       },
       "55<=": {
        "students": 117,
        "at_risk_share": 0.3675,
-       "false_alarm_rate": 0.4324,
+       "false_alarm_rate": 0.4054,
        "missed_rate": 0.3256,
-       "roc_auc": 0.695
+       "roc_auc": 0.6755
       }
      },
      "disability": {
       "no": {
        "students": 14286,
        "at_risk_share": 0.4313,
-       "false_alarm_rate": 0.3188,
-       "missed_rate": 0.3897,
-       "roc_auc": 0.6942
+       "false_alarm_rate": 0.3231,
+       "missed_rate": 0.3868,
+       "roc_auc": 0.6897
       },
       "yes": {
        "students": 1497,
        "at_risk_share": 0.5424,
-       "false_alarm_rate": 0.3489,
-       "missed_rate": 0.4175,
-       "roc_auc": 0.6631
+       "false_alarm_rate": 0.3124,
+       "missed_rate": 0.436,
+       "roc_auc": 0.6676
       }
      }
     },
@@ -397,233 +434,233 @@
       "F": {
        "students": 6676,
        "at_risk_share": 0.4139,
-       "false_alarm_rate": 0.2239,
-       "missed_rate": 0.5353,
-       "roc_auc": 0.6698
+       "false_alarm_rate": 0.2389,
+       "missed_rate": 0.5081,
+       "roc_auc": 0.683
       },
       "M": {
        "students": 9107,
        "at_risk_share": 0.4623,
-       "false_alarm_rate": 0.3208,
-       "missed_rate": 0.3895,
-       "roc_auc": 0.7046
+       "false_alarm_rate": 0.3516,
+       "missed_rate": 0.342,
+       "roc_auc": 0.721
       }
      },
      "age_band": {
       "0-35": {
        "students": 11050,
        "at_risk_share": 0.4612,
-       "false_alarm_rate": 0.2995,
-       "missed_rate": 0.4327,
-       "roc_auc": 0.686
+       "false_alarm_rate": 0.3173,
+       "missed_rate": 0.3954,
+       "roc_auc": 0.7018
       },
       "35-55": {
        "students": 4616,
        "at_risk_share": 0.3973,
-       "false_alarm_rate": 0.2286,
-       "missed_rate": 0.4885,
-       "roc_auc": 0.7012
+       "false_alarm_rate": 0.2649,
+       "missed_rate": 0.4438,
+       "roc_auc": 0.7139
       },
       "55<=": {
        "students": 117,
        "at_risk_share": 0.3675,
-       "false_alarm_rate": 0.3784,
-       "missed_rate": 0.4186,
-       "roc_auc": 0.6915
+       "false_alarm_rate": 0.4189,
+       "missed_rate": 0.3488,
+       "roc_auc": 0.7055
       }
      },
      "disability": {
       "no": {
        "students": 14286,
        "at_risk_share": 0.4313,
-       "false_alarm_rate": 0.2736,
-       "missed_rate": 0.4444,
-       "roc_auc": 0.6952
+       "false_alarm_rate": 0.3008,
+       "missed_rate": 0.4029,
+       "roc_auc": 0.7094
       },
       "yes": {
        "students": 1497,
        "at_risk_share": 0.5424,
-       "false_alarm_rate": 0.327,
-       "missed_rate": 0.4692,
-       "roc_auc": 0.6649
+       "false_alarm_rate": 0.3109,
+       "missed_rate": 0.4458,
+       "roc_auc": 0.6889
       }
      }
     }
    }
   },
   "4": {
-   "train_students": 10430,
+   "train_students": 10400,
    "test_students": 15634,
-   "train_at_risk_share": 0.4395,
+   "train_at_risk_share": 0.4394,
    "test_at_risk_share": 0.4363,
    "cv_pr_auc_2013": {
-    "logistic_regression": 0.7237,
-    "gradient_boosting": 0.726
+    "logistic_regression": 0.7193,
+    "gradient_boosting": 0.7249
    },
    "models": {
     "logistic_regression": {
-     "precision": 0.6949,
-     "recall": 0.5159,
-     "f1": 0.5922,
+     "precision": 0.6898,
+     "recall": 0.5149,
+     "f1": 0.5897,
      "confusion": {
-      "tn": 7268,
-      "fp": 1545,
-      "fn": 3302,
-      "tp": 3519
+      "tn": 7234,
+      "fp": 1579,
+      "fn": 3309,
+      "tp": 3512
      },
-     "pr_auc": 0.7145,
-     "roc_auc": 0.7419,
-     "brier": 0.2005,
-     "calibration_error": 0.0184,
+     "pr_auc": 0.715,
+     "roc_auc": 0.7373,
+     "brier": 0.201,
+     "calibration_error": 0.0196,
      "calibration": [
       {
        "from": 0.0,
-       "students": 111,
-       "predicted": 0.0798,
-       "observed": 0.1171
+       "students": 160,
+       "predicted": 0.0758,
+       "observed": 0.1
       },
       {
        "from": 0.1,
-       "students": 1044,
-       "predicted": 0.163,
-       "observed": 0.1628
+       "students": 1005,
+       "predicted": 0.1602,
+       "observed": 0.1682
       },
       {
        "from": 0.2,
-       "students": 3145,
-       "predicted": 0.2551,
-       "observed": 0.2277
+       "students": 3288,
+       "predicted": 0.2554,
+       "observed": 0.247
       },
       {
        "from": 0.3,
-       "students": 3689,
-       "predicted": 0.348,
-       "observed": 0.3418
+       "students": 3567,
+       "predicted": 0.349,
+       "observed": 0.3434
       },
       {
        "from": 0.4,
-       "students": 2581,
-       "predicted": 0.4454,
-       "observed": 0.4425
+       "students": 2523,
+       "predicted": 0.4471,
+       "observed": 0.4308
       },
       {
        "from": 0.5,
-       "students": 1539,
-       "predicted": 0.5451,
-       "observed": 0.5289
+       "students": 1564,
+       "predicted": 0.5441,
+       "observed": 0.507
       },
       {
        "from": 0.6,
-       "students": 797,
-       "predicted": 0.6467,
-       "observed": 0.5897
+       "students": 1019,
+       "predicted": 0.6419,
+       "observed": 0.6075
       },
       {
        "from": 0.7,
-       "students": 727,
-       "predicted": 0.7496,
-       "observed": 0.6988
+       "students": 511,
+       "predicted": 0.7501,
+       "observed": 0.6947
       },
       {
        "from": 0.8,
-       "students": 1021,
-       "predicted": 0.853,
-       "observed": 0.8041
+       "students": 675,
+       "predicted": 0.8561,
+       "observed": 0.803
       },
       {
        "from": 0.9,
-       "students": 980,
-       "predicted": 0.9343,
-       "observed": 0.9245
+       "students": 1322,
+       "predicted": 0.9462,
+       "observed": 0.91
       }
      ],
      "top_10_percent": {
       "students": 1568,
-      "precision": 0.8489,
-      "recall": 0.1951,
+      "precision": 0.8552,
+      "recall": 0.1966,
       "best_possible_recall": 0.2299
      }
     },
     "gradient_boosting": {
-     "precision": 0.6591,
-     "recall": 0.5641,
-     "f1": 0.6079,
+     "precision": 0.6989,
+     "recall": 0.5363,
+     "f1": 0.6069,
      "confusion": {
-      "tn": 6823,
-      "fp": 1990,
-      "fn": 2973,
-      "tp": 3848
+      "tn": 7237,
+      "fp": 1576,
+      "fn": 3163,
+      "tp": 3658
      },
-     "pr_auc": 0.7126,
-     "roc_auc": 0.7384,
-     "brier": 0.2022,
-     "calibration_error": 0.029,
+     "pr_auc": 0.7235,
+     "roc_auc": 0.7453,
+     "brier": 0.198,
+     "calibration_error": 0.0116,
      "calibration": [
       {
        "from": 0.0,
-       "students": 2,
-       "predicted": 0.0932,
-       "observed": 0.0
+       "students": 116,
+       "predicted": 0.0803,
+       "observed": 0.0862
       },
       {
        "from": 0.1,
-       "students": 1040,
-       "predicted": 0.1687,
-       "observed": 0.149
+       "students": 1539,
+       "predicted": 0.1626,
+       "observed": 0.1689
       },
       {
        "from": 0.2,
-       "students": 3394,
-       "predicted": 0.2538,
-       "observed": 0.2357
+       "students": 2991,
+       "predicted": 0.2536,
+       "observed": 0.2518
       },
       {
        "from": 0.3,
-       "students": 3151,
-       "predicted": 0.3454,
-       "observed": 0.3456
+       "students": 3178,
+       "predicted": 0.3484,
+       "observed": 0.3408
       },
       {
        "from": 0.4,
-       "students": 2209,
-       "predicted": 0.4502,
-       "observed": 0.4206
+       "students": 2576,
+       "predicted": 0.448,
+       "observed": 0.4103
       },
       {
        "from": 0.5,
-       "students": 1656,
-       "predicted": 0.5483,
-       "observed": 0.4801
+       "students": 1824,
+       "predicted": 0.5489,
+       "observed": 0.5493
       },
       {
        "from": 0.6,
-       "students": 1428,
-       "predicted": 0.6451,
-       "observed": 0.5749
+       "students": 1076,
+       "predicted": 0.6487,
+       "observed": 0.619
       },
       {
        "from": 0.7,
-       "students": 887,
-       "predicted": 0.7496,
-       "observed": 0.6798
+       "students": 701,
+       "predicted": 0.746,
+       "observed": 0.7389
       },
       {
        "from": 0.8,
-       "students": 1222,
+       "students": 791,
        "predicted": 0.8536,
-       "observed": 0.8339
+       "observed": 0.8483
       },
       {
        "from": 0.9,
-       "students": 645,
-       "predicted": 0.9357,
-       "observed": 0.9457
+       "students": 842,
+       "predicted": 0.9475,
+       "observed": 0.9513
       }
      ],
      "top_10_percent": {
       "students": 1568,
-      "precision": 0.8495,
-      "recall": 0.1953,
+      "precision": 0.8578,
+      "recall": 0.1972,
       "best_possible_recall": 0.2299
      }
     }
@@ -639,126 +676,107 @@
      "tp": 1053
     }
    },
-   "logistic_coefficients": {
-    "clicks_vs_class": -0.453,
-    "missing_count": 0.334,
-    "score_vs_class": -0.265,
-    "own_trend": 0.244,
-    "days_early": -0.226,
-    "missingindicator_missing_rate": -0.224,
-    "active_days_recent": -0.189,
-    "missing_rate": 0.148,
-    "late_rate": 0.093,
-    "missingindicator_late_rate": 0.087,
-    "missingindicator_days_early": 0.087,
-    "active_days_last_week": -0.067,
-    "activity_rank": 0.059,
-    "materials_vs_class": -0.039,
-    "active_days_average": -0.029,
-    "missingindicator_score_vs_class": -0.02,
-    "days_since_active": -0.017
-   },
    "by_module": {
     "logistic_regression": {
      "AAA": {
       "students": 348,
       "at_risk_share": 0.273,
-      "false_alarm_rate": 0.2885,
-      "missed_rate": 0.4947,
-      "roc_auc": 0.6747
+      "false_alarm_rate": 0.2964,
+      "missed_rate": 0.4526,
+      "roc_auc": 0.6806
      },
      "BBB": {
       "students": 3052,
       "at_risk_share": 0.3847,
-      "false_alarm_rate": 0.1965,
-      "missed_rate": 0.523,
-      "roc_auc": 0.698
+      "false_alarm_rate": 0.2023,
+      "missed_rate": 0.5307,
+      "roc_auc": 0.6968
      },
      "CCC": {
       "students": 3493,
       "at_risk_share": 0.5196,
-      "false_alarm_rate": 0.3981,
-      "missed_rate": 0.1774,
-      "roc_auc": 0.8073
+      "false_alarm_rate": 0.2503,
+      "missed_rate": 0.2694,
+      "roc_auc": 0.811
      },
      "DDD": {
       "students": 2475,
       "at_risk_share": 0.4869,
-      "false_alarm_rate": 0.0913,
-      "missed_rate": 0.6075,
-      "roc_auc": 0.7415
+      "false_alarm_rate": 0.0882,
+      "missed_rate": 0.6357,
+      "roc_auc": 0.7404
      },
      "EEE": {
       "students": 1621,
       "at_risk_share": 0.3578,
-      "false_alarm_rate": 0.0615,
-      "missed_rate": 0.6466,
-      "roc_auc": 0.7571
+      "false_alarm_rate": 0.2546,
+      "missed_rate": 0.3948,
+      "roc_auc": 0.74
      },
      "FFF": {
       "students": 3133,
       "at_risk_share": 0.4347,
-      "false_alarm_rate": 0.0977,
-      "missed_rate": 0.58,
-      "roc_auc": 0.7538
+      "false_alarm_rate": 0.0915,
+      "missed_rate": 0.6043,
+      "roc_auc": 0.7516
      },
      "GGG": {
       "students": 1512,
       "at_risk_share": 0.3902,
-      "false_alarm_rate": 0.0889,
-      "missed_rate": 0.7153,
-      "roc_auc": 0.6822
+      "false_alarm_rate": 0.179,
+      "missed_rate": 0.5695,
+      "roc_auc": 0.6785
      }
     },
     "gradient_boosting": {
      "AAA": {
       "students": 348,
       "at_risk_share": 0.273,
-      "false_alarm_rate": 0.332,
-      "missed_rate": 0.4526,
-      "roc_auc": 0.6724
+      "false_alarm_rate": 0.3715,
+      "missed_rate": 0.4,
+      "roc_auc": 0.687
      },
      "BBB": {
       "students": 3052,
       "at_risk_share": 0.3847,
-      "false_alarm_rate": 0.2284,
-      "missed_rate": 0.4966,
-      "roc_auc": 0.6965
+      "false_alarm_rate": 0.14,
+      "missed_rate": 0.5622,
+      "roc_auc": 0.7117
      },
      "CCC": {
       "students": 3493,
       "at_risk_share": 0.5196,
-      "false_alarm_rate": 0.5179,
-      "missed_rate": 0.1207,
-      "roc_auc": 0.7976
+      "false_alarm_rate": 0.2765,
+      "missed_rate": 0.2573,
+      "roc_auc": 0.8076
      },
      "DDD": {
       "students": 2475,
       "at_risk_share": 0.4869,
-      "false_alarm_rate": 0.1449,
-      "missed_rate": 0.5378,
-      "roc_auc": 0.7456
+      "false_alarm_rate": 0.1228,
+      "missed_rate": 0.5402,
+      "roc_auc": 0.7486
      },
      "EEE": {
       "students": 1621,
       "at_risk_share": 0.3578,
-      "false_alarm_rate": 0.0922,
-      "missed_rate": 0.6086,
-      "roc_auc": 0.748
+      "false_alarm_rate": 0.2354,
+      "missed_rate": 0.4224,
+      "roc_auc": 0.7381
      },
      "FFF": {
       "students": 3133,
       "at_risk_share": 0.4347,
-      "false_alarm_rate": 0.1333,
-      "missed_rate": 0.525,
-      "roc_auc": 0.7511
+      "false_alarm_rate": 0.1135,
+      "missed_rate": 0.5485,
+      "roc_auc": 0.7548
      },
      "GGG": {
       "students": 1512,
       "at_risk_share": 0.3902,
-      "false_alarm_rate": 0.0998,
-      "missed_rate": 0.6983,
-      "roc_auc": 0.6629
+      "false_alarm_rate": 0.1659,
+      "missed_rate": 0.6017,
+      "roc_auc": 0.6687
      }
     }
    },
@@ -768,55 +786,55 @@
       "F": {
        "students": 6629,
        "at_risk_share": 0.4093,
-       "false_alarm_rate": 0.1642,
-       "missed_rate": 0.5525,
-       "roc_auc": 0.7094
+       "false_alarm_rate": 0.1734,
+       "missed_rate": 0.5378,
+       "roc_auc": 0.7135
       },
       "M": {
        "students": 9005,
        "at_risk_share": 0.4562,
-       "false_alarm_rate": 0.1842,
-       "missed_rate": 0.4389,
-       "roc_auc": 0.7624
+       "false_alarm_rate": 0.1838,
+       "missed_rate": 0.4503,
+       "roc_auc": 0.7525
       }
      },
      "age_band": {
       "0-35": {
        "students": 10935,
        "at_risk_share": 0.4554,
-       "false_alarm_rate": 0.1881,
-       "missed_rate": 0.4767,
-       "roc_auc": 0.7377
+       "false_alarm_rate": 0.1929,
+       "missed_rate": 0.4755,
+       "roc_auc": 0.7328
       },
       "35-55": {
        "students": 4584,
        "at_risk_share": 0.3927,
-       "false_alarm_rate": 0.1483,
-       "missed_rate": 0.5056,
-       "roc_auc": 0.7455
+       "false_alarm_rate": 0.1505,
+       "missed_rate": 0.5111,
+       "roc_auc": 0.7418
       },
       "55<=": {
        "students": 115,
        "at_risk_share": 0.3565,
-       "false_alarm_rate": 0.1622,
-       "missed_rate": 0.439,
-       "roc_auc": 0.7624
+       "false_alarm_rate": 0.1486,
+       "missed_rate": 0.5122,
+       "roc_auc": 0.7614
       }
      },
      "disability": {
       "no": {
        "students": 14160,
        "at_risk_share": 0.426,
-       "false_alarm_rate": 0.174,
-       "missed_rate": 0.4806,
-       "roc_auc": 0.7458
+       "false_alarm_rate": 0.1789,
+       "missed_rate": 0.4823,
+       "roc_auc": 0.7407
       },
       "yes": {
        "students": 1474,
        "at_risk_share": 0.5353,
-       "false_alarm_rate": 0.1912,
-       "missed_rate": 0.5108,
-       "roc_auc": 0.7093
+       "false_alarm_rate": 0.1825,
+       "missed_rate": 0.507,
+       "roc_auc": 0.7121
       }
      }
     },
@@ -825,233 +843,233 @@
       "F": {
        "students": 6629,
        "at_risk_share": 0.4093,
-       "false_alarm_rate": 0.2048,
-       "missed_rate": 0.5112,
-       "roc_auc": 0.7042
+       "false_alarm_rate": 0.155,
+       "missed_rate": 0.5393,
+       "roc_auc": 0.7202
       },
       "M": {
        "students": 9005,
        "at_risk_share": 0.4562,
-       "false_alarm_rate": 0.2426,
-       "missed_rate": 0.3861,
-       "roc_auc": 0.7588
+       "false_alarm_rate": 0.1979,
+       "missed_rate": 0.4138,
+       "roc_auc": 0.761
       }
      },
      "age_band": {
       "0-35": {
        "students": 10935,
        "at_risk_share": 0.4554,
-       "false_alarm_rate": 0.245,
-       "missed_rate": 0.4259,
-       "roc_auc": 0.7345
+       "false_alarm_rate": 0.1953,
+       "missed_rate": 0.4476,
+       "roc_auc": 0.7404
       },
       "35-55": {
        "students": 4584,
        "at_risk_share": 0.3927,
-       "false_alarm_rate": 0.1853,
-       "missed_rate": 0.4633,
-       "roc_auc": 0.7403
+       "false_alarm_rate": 0.144,
+       "missed_rate": 0.5067,
+       "roc_auc": 0.7508
       },
       "55<=": {
        "students": 115,
        "at_risk_share": 0.3565,
-       "false_alarm_rate": 0.2027,
-       "missed_rate": 0.439,
-       "roc_auc": 0.7584
+       "false_alarm_rate": 0.1622,
+       "missed_rate": 0.5366,
+       "roc_auc": 0.736
       }
      },
      "disability": {
       "no": {
        "students": 14160,
        "at_risk_share": 0.426,
-       "false_alarm_rate": 0.225,
-       "missed_rate": 0.4332,
-       "roc_auc": 0.7418
+       "false_alarm_rate": 0.1769,
+       "missed_rate": 0.4612,
+       "roc_auc": 0.7482
       },
       "yes": {
        "students": 1474,
        "at_risk_share": 0.5353,
-       "false_alarm_rate": 0.235,
-       "missed_rate": 0.4563,
-       "roc_auc": 0.7071
+       "false_alarm_rate": 0.2015,
+       "missed_rate": 0.4829,
+       "roc_auc": 0.7205
       }
      }
     }
    }
   },
   "5": {
-   "train_students": 10390,
+   "train_students": 10320,
    "test_students": 15431,
-   "train_at_risk_share": 0.4344,
+   "train_at_risk_share": 0.435,
    "test_at_risk_share": 0.4289,
    "cv_pr_auc_2013": {
-    "logistic_regression": 0.7454,
-    "gradient_boosting": 0.7472
+    "logistic_regression": 0.7442,
+    "gradient_boosting": 0.7505
    },
    "models": {
     "logistic_regression": {
-     "precision": 0.666,
-     "recall": 0.5456,
-     "f1": 0.5998,
+     "precision": 0.6689,
+     "recall": 0.5326,
+     "f1": 0.593,
      "confusion": {
-      "tn": 7002,
-      "fp": 1811,
-      "fn": 3007,
-      "tp": 3611
+      "tn": 7068,
+      "fp": 1745,
+      "fn": 3093,
+      "tp": 3525
      },
-     "pr_auc": 0.6977,
-     "roc_auc": 0.7338,
-     "brier": 0.2085,
-     "calibration_error": 0.0526,
+     "pr_auc": 0.6641,
+     "roc_auc": 0.7278,
+     "brier": 0.216,
+     "calibration_error": 0.0673,
      "calibration": [
       {
        "from": 0.0,
-       "students": 795,
-       "predicted": 0.0684,
-       "observed": 0.1912
+       "students": 1241,
+       "predicted": 0.053,
+       "observed": 0.2184
       },
       {
        "from": 0.1,
-       "students": 1469,
-       "predicted": 0.1537,
-       "observed": 0.2022
+       "students": 1614,
+       "predicted": 0.1563,
+       "observed": 0.1983
       },
       {
        "from": 0.2,
-       "students": 2851,
-       "predicted": 0.2539,
-       "observed": 0.2441
+       "students": 3218,
+       "predicted": 0.2531,
+       "observed": 0.2505
       },
       {
        "from": 0.3,
-       "students": 2963,
-       "predicted": 0.3465,
-       "observed": 0.3291
+       "students": 2455,
+       "predicted": 0.3469,
+       "observed": 0.3743
       },
       {
        "from": 0.4,
-       "students": 1931,
-       "predicted": 0.4475,
-       "observed": 0.4593
+       "students": 1633,
+       "predicted": 0.4471,
+       "observed": 0.4758
       },
       {
        "from": 0.5,
-       "students": 1310,
-       "predicted": 0.5468,
-       "observed": 0.5687
+       "students": 1195,
+       "predicted": 0.5473,
+       "observed": 0.5657
       },
       {
        "from": 0.6,
-       "students": 857,
-       "predicted": 0.6487,
-       "observed": 0.5823
+       "students": 819,
+       "predicted": 0.6456,
+       "observed": 0.5946
       },
       {
        "from": 0.7,
-       "students": 787,
-       "predicted": 0.7497,
-       "observed": 0.5565
+       "students": 476,
+       "predicted": 0.7485,
+       "observed": 0.6618
       },
       {
        "from": 0.8,
-       "students": 1071,
-       "predicted": 0.8513,
-       "observed": 0.634
+       "students": 673,
+       "predicted": 0.8589,
+       "observed": 0.7013
       },
       {
        "from": 0.9,
-       "students": 1397,
-       "predicted": 0.9449,
-       "observed": 0.8948
+       "students": 2107,
+       "predicted": 0.9528,
+       "observed": 0.7475
       }
      ],
      "top_10_percent": {
       "students": 1551,
-      "precision": 0.8685,
-      "recall": 0.2035,
+      "precision": 0.8485,
+      "recall": 0.1989,
       "best_possible_recall": 0.2344
      }
     },
     "gradient_boosting": {
-     "precision": 0.6515,
-     "recall": 0.5935,
-     "f1": 0.6212,
+     "precision": 0.6531,
+     "recall": 0.582,
+     "f1": 0.6155,
      "confusion": {
-      "tn": 6712,
-      "fp": 2101,
-      "fn": 2690,
-      "tp": 3928
+      "tn": 6767,
+      "fp": 2046,
+      "fn": 2766,
+      "tp": 3852
      },
-     "pr_auc": 0.7078,
-     "roc_auc": 0.7413,
-     "brier": 0.2042,
-     "calibration_error": 0.0433,
+     "pr_auc": 0.6949,
+     "roc_auc": 0.7364,
+     "brier": 0.2082,
+     "calibration_error": 0.0457,
      "calibration": [
       {
        "from": 0.0,
-       "students": 482,
-       "predicted": 0.0806,
-       "observed": 0.1266
+       "students": 602,
+       "predicted": 0.0743,
+       "observed": 0.1611
       },
       {
        "from": 0.1,
        "students": 1890,
-       "predicted": 0.1555,
-       "observed": 0.1836
+       "predicted": 0.1551,
+       "observed": 0.1825
       },
       {
        "from": 0.2,
-       "students": 2704,
-       "predicted": 0.251,
-       "observed": 0.2445
+       "students": 2732,
+       "predicted": 0.2516,
+       "observed": 0.2456
       },
       {
        "from": 0.3,
-       "students": 2535,
-       "predicted": 0.349,
-       "observed": 0.3361
+       "students": 2416,
+       "predicted": 0.3467,
+       "observed": 0.3469
       },
       {
        "from": 0.4,
-       "students": 1791,
-       "predicted": 0.447,
-       "observed": 0.4294
+       "students": 1893,
+       "predicted": 0.448,
+       "observed": 0.4305
       },
       {
        "from": 0.5,
-       "students": 1395,
-       "predicted": 0.5482,
-       "observed": 0.5197
+       "students": 1509,
+       "predicted": 0.5507,
+       "observed": 0.5567
       },
       {
        "from": 0.6,
-       "students": 1208,
-       "predicted": 0.6465,
-       "observed": 0.596
+       "students": 1109,
+       "predicted": 0.6481,
+       "observed": 0.5861
       },
       {
        "from": 0.7,
-       "students": 1268,
-       "predicted": 0.7489,
-       "observed": 0.5662
+       "students": 803,
+       "predicted": 0.7505,
+       "observed": 0.6413
       },
       {
        "from": 0.8,
-       "students": 1000,
-       "predicted": 0.845,
-       "observed": 0.67
+       "students": 1244,
+       "predicted": 0.8508,
+       "observed": 0.5876
       },
       {
        "from": 0.9,
-       "students": 1158,
-       "predicted": 0.9489,
-       "observed": 0.9456
+       "students": 1233,
+       "predicted": 0.9521,
+       "observed": 0.9051
       }
      ],
      "top_10_percent": {
       "students": 1551,
-      "precision": 0.864,
-      "recall": 0.2025,
+      "precision": 0.8659,
+      "recall": 0.2029,
       "best_possible_recall": 0.2344
      }
     }
@@ -1067,75 +1085,56 @@
      "tp": 1320
     }
    },
-   "logistic_coefficients": {
-    "clicks_vs_class": -0.495,
-    "score_vs_class": -0.437,
-    "missing_count": 0.366,
-    "active_days_last_week": -0.345,
-    "missingindicator_missing_rate": -0.263,
-    "own_trend": 0.252,
-    "days_early": -0.2,
-    "activity_rank": 0.169,
-    "late_rate": 0.167,
-    "materials_vs_class": -0.131,
-    "active_days_recent": 0.124,
-    "missingindicator_late_rate": 0.117,
-    "missingindicator_days_early": 0.117,
-    "missingindicator_score_vs_class": 0.1,
-    "active_days_average": -0.084,
-    "missing_rate": 0.077,
-    "days_since_active": 0.045
-   },
    "by_module": {
     "logistic_regression": {
      "AAA": {
       "students": 345,
       "at_risk_share": 0.2667,
-      "false_alarm_rate": 0.3399,
-      "missed_rate": 0.413,
-      "roc_auc": 0.7042
+      "false_alarm_rate": 0.3202,
+      "missed_rate": 0.3913,
+      "roc_auc": 0.7164
      },
      "BBB": {
       "students": 3040,
       "at_risk_share": 0.3822,
-      "false_alarm_rate": 0.3381,
-      "missed_rate": 0.4174,
-      "roc_auc": 0.6587
+      "false_alarm_rate": 0.312,
+      "missed_rate": 0.4707,
+      "roc_auc": 0.6259
      },
      "CCC": {
       "students": 3371,
       "at_risk_share": 0.5022,
-      "false_alarm_rate": 0.3409,
+      "false_alarm_rate": 0.3087,
       "missed_rate": 0.2658,
-      "roc_auc": 0.7872
+      "roc_auc": 0.7956
      },
      "DDD": {
       "students": 2455,
       "at_risk_share": 0.4827,
-      "false_alarm_rate": 0.137,
-      "missed_rate": 0.4895,
-      "roc_auc": 0.7755
+      "false_alarm_rate": 0.1244,
+      "missed_rate": 0.5165,
+      "roc_auc": 0.7722
      },
      "EEE": {
       "students": 1603,
       "at_risk_share": 0.3506,
-      "false_alarm_rate": 0.0653,
-      "missed_rate": 0.5391,
-      "roc_auc": 0.7729
+      "false_alarm_rate": 0.0663,
+      "missed_rate": 0.5658,
+      "roc_auc": 0.7618
      },
      "FFF": {
       "students": 3111,
       "at_risk_share": 0.4307,
-      "false_alarm_rate": 0.1158,
-      "missed_rate": 0.5336,
-      "roc_auc": 0.7627
+      "false_alarm_rate": 0.1028,
+      "missed_rate": 0.5806,
+      "roc_auc": 0.7641
      },
      "GGG": {
       "students": 1506,
       "at_risk_share": 0.3878,
-      "false_alarm_rate": 0.077,
-      "missed_rate": 0.7466,
-      "roc_auc": 0.6743
+      "false_alarm_rate": 0.1638,
+      "missed_rate": 0.6027,
+      "roc_auc": 0.6763
      }
     },
     "gradient_boosting": {
@@ -1143,50 +1142,50 @@
       "students": 345,
       "at_risk_share": 0.2667,
       "false_alarm_rate": 0.3439,
-      "missed_rate": 0.3696,
-      "roc_auc": 0.7195
+      "missed_rate": 0.3804,
+      "roc_auc": 0.7216
      },
      "BBB": {
       "students": 3040,
       "at_risk_share": 0.3822,
-      "false_alarm_rate": 0.3333,
-      "missed_rate": 0.4346,
-      "roc_auc": 0.6649
+      "false_alarm_rate": 0.3078,
+      "missed_rate": 0.4621,
+      "roc_auc": 0.658
      },
      "CCC": {
       "students": 3371,
       "at_risk_share": 0.5022,
-      "false_alarm_rate": 0.385,
-      "missed_rate": 0.1985,
-      "roc_auc": 0.7961
+      "false_alarm_rate": 0.3981,
+      "missed_rate": 0.1967,
+      "roc_auc": 0.7926
      },
      "DDD": {
       "students": 2455,
       "at_risk_share": 0.4827,
-      "false_alarm_rate": 0.1732,
-      "missed_rate": 0.4363,
-      "roc_auc": 0.7776
+      "false_alarm_rate": 0.1449,
+      "missed_rate": 0.4616,
+      "roc_auc": 0.7758
      },
      "EEE": {
       "students": 1603,
       "at_risk_share": 0.3506,
-      "false_alarm_rate": 0.1114,
-      "missed_rate": 0.4662,
-      "roc_auc": 0.7785
+      "false_alarm_rate": 0.1085,
+      "missed_rate": 0.4804,
+      "roc_auc": 0.7813
      },
      "FFF": {
       "students": 3111,
       "at_risk_share": 0.4307,
-      "false_alarm_rate": 0.1564,
-      "missed_rate": 0.4806,
-      "roc_auc": 0.7629
+      "false_alarm_rate": 0.1412,
+      "missed_rate": 0.5082,
+      "roc_auc": 0.7651
      },
      "GGG": {
       "students": 1506,
       "at_risk_share": 0.3878,
-      "false_alarm_rate": 0.1399,
-      "missed_rate": 0.6712,
-      "roc_auc": 0.6654
+      "false_alarm_rate": 0.18,
+      "missed_rate": 0.6216,
+      "roc_auc": 0.6745
      }
     }
    },
@@ -1196,55 +1195,55 @@
       "F": {
        "students": 6574,
        "at_risk_share": 0.4043,
-       "false_alarm_rate": 0.2385,
-       "missed_rate": 0.4996,
-       "roc_auc": 0.6852
+       "false_alarm_rate": 0.2388,
+       "missed_rate": 0.503,
+       "roc_auc": 0.6758
       },
       "M": {
        "students": 8857,
        "at_risk_share": 0.4471,
-       "false_alarm_rate": 0.1791,
-       "missed_rate": 0.424,
-       "roc_auc": 0.7703
+       "false_alarm_rate": 0.1654,
+       "missed_rate": 0.4434,
+       "roc_auc": 0.7684
       }
      },
      "age_band": {
       "0-35": {
        "students": 10797,
        "at_risk_share": 0.4485,
-       "false_alarm_rate": 0.2065,
-       "missed_rate": 0.4416,
-       "roc_auc": 0.7376
+       "false_alarm_rate": 0.198,
+       "missed_rate": 0.4564,
+       "roc_auc": 0.7324
       },
       "35-55": {
        "students": 4521,
        "at_risk_share": 0.3842,
-       "false_alarm_rate": 0.2037,
-       "missed_rate": 0.4893,
-       "roc_auc": 0.7199
+       "false_alarm_rate": 0.1983,
+       "missed_rate": 0.498,
+       "roc_auc": 0.7127
       },
       "55<=": {
        "students": 113,
        "at_risk_share": 0.3451,
        "false_alarm_rate": 0.1892,
-       "missed_rate": 0.4872,
-       "roc_auc": 0.7751
+       "missed_rate": 0.4615,
+       "roc_auc": 0.7734
       }
      },
      "disability": {
       "no": {
        "students": 13979,
        "at_risk_share": 0.4186,
-       "false_alarm_rate": 0.204,
-       "missed_rate": 0.455,
-       "roc_auc": 0.7351
+       "false_alarm_rate": 0.1976,
+       "missed_rate": 0.4669,
+       "roc_auc": 0.729
       },
       "yes": {
        "students": 1452,
        "at_risk_share": 0.5282,
-       "false_alarm_rate": 0.2234,
-       "missed_rate": 0.4498,
-       "roc_auc": 0.7208
+       "false_alarm_rate": 0.2029,
+       "missed_rate": 0.4707,
+       "roc_auc": 0.7156
       }
      }
     },
@@ -1253,233 +1252,233 @@
       "F": {
        "students": 6574,
        "at_risk_share": 0.4043,
-       "false_alarm_rate": 0.2617,
-       "missed_rate": 0.465,
-       "roc_auc": 0.6927
+       "false_alarm_rate": 0.2569,
+       "missed_rate": 0.4725,
+       "roc_auc": 0.6848
       },
       "M": {
        "students": 8857,
        "at_risk_share": 0.4471,
-       "false_alarm_rate": 0.2197,
-       "missed_rate": 0.3672,
-       "roc_auc": 0.7757
+       "false_alarm_rate": 0.2124,
+       "missed_rate": 0.3813,
+       "roc_auc": 0.7747
       }
      },
      "age_band": {
       "0-35": {
        "students": 10797,
        "at_risk_share": 0.4485,
-       "false_alarm_rate": 0.2452,
-       "missed_rate": 0.3901,
-       "roc_auc": 0.744
+       "false_alarm_rate": 0.2348,
+       "missed_rate": 0.4025,
+       "roc_auc": 0.7399
       },
       "35-55": {
        "students": 4521,
        "at_risk_share": 0.3842,
-       "false_alarm_rate": 0.2238,
-       "missed_rate": 0.4508,
-       "roc_auc": 0.7289
+       "false_alarm_rate": 0.2263,
+       "missed_rate": 0.46,
+       "roc_auc": 0.7235
       },
       "55<=": {
        "students": 113,
        "at_risk_share": 0.3451,
        "false_alarm_rate": 0.2432,
        "missed_rate": 0.4615,
-       "roc_auc": 0.7904
+       "roc_auc": 0.755
       }
      },
      "disability": {
       "no": {
        "students": 13979,
        "at_risk_share": 0.4186,
-       "false_alarm_rate": 0.2377,
-       "missed_rate": 0.4085,
-       "roc_auc": 0.7425
+       "false_alarm_rate": 0.2312,
+       "missed_rate": 0.4179,
+       "roc_auc": 0.7382
       },
       "yes": {
        "students": 1452,
        "at_risk_share": 0.5282,
-       "false_alarm_rate": 0.2467,
-       "missed_rate": 0.3911,
-       "roc_auc": 0.7282
+       "false_alarm_rate": 0.2438,
+       "missed_rate": 0.4185,
+       "roc_auc": 0.7195
       }
      }
     }
    }
   },
   "6": {
-   "train_students": 10334,
+   "train_students": 10244,
    "test_students": 15312,
-   "train_at_risk_share": 0.4299,
+   "train_at_risk_share": 0.4308,
    "test_at_risk_share": 0.4244,
    "cv_pr_auc_2013": {
-    "logistic_regression": 0.764,
-    "gradient_boosting": 0.7656
+    "logistic_regression": 0.7669,
+    "gradient_boosting": 0.7689
    },
    "models": {
     "logistic_regression": {
-     "precision": 0.6662,
-     "recall": 0.5782,
-     "f1": 0.6191,
+     "precision": 0.6784,
+     "recall": 0.5664,
+     "f1": 0.6174,
      "confusion": {
-      "tn": 6930,
-      "fp": 1883,
-      "fn": 2741,
-      "tp": 3758
+      "tn": 7068,
+      "fp": 1745,
+      "fn": 2818,
+      "tp": 3681
      },
-     "pr_auc": 0.7094,
-     "roc_auc": 0.7484,
-     "brier": 0.2053,
-     "calibration_error": 0.0548,
+     "pr_auc": 0.676,
+     "roc_auc": 0.7436,
+     "brier": 0.2081,
+     "calibration_error": 0.0606,
      "calibration": [
       {
        "from": 0.0,
-       "students": 1014,
-       "predicted": 0.064,
-       "observed": 0.1765
+       "students": 1396,
+       "predicted": 0.0553,
+       "observed": 0.1948
       },
       {
        "from": 0.1,
-       "students": 2090,
-       "predicted": 0.1544,
-       "observed": 0.1833
+       "students": 2323,
+       "predicted": 0.1526,
+       "observed": 0.198
       },
       {
        "from": 0.2,
-       "students": 2854,
-       "predicted": 0.2492,
-       "observed": 0.2474
+       "students": 2706,
+       "predicted": 0.2484,
+       "observed": 0.2535
       },
       {
        "from": 0.3,
-       "students": 2188,
-       "predicted": 0.3461,
-       "observed": 0.3556
+       "students": 2015,
+       "predicted": 0.3468,
+       "observed": 0.3548
       },
       {
        "from": 0.4,
-       "students": 1525,
-       "predicted": 0.4501,
-       "observed": 0.4557
+       "students": 1446,
+       "predicted": 0.4491,
+       "observed": 0.4737
       },
       {
        "from": 0.5,
-       "students": 1170,
-       "predicted": 0.5448,
-       "observed": 0.547
+       "students": 1131,
+       "predicted": 0.5472,
+       "observed": 0.5296
       },
       {
        "from": 0.6,
-       "students": 843,
-       "predicted": 0.648,
-       "observed": 0.5765
+       "students": 889,
+       "predicted": 0.6477,
+       "observed": 0.6457
       },
       {
        "from": 0.7,
-       "students": 785,
-       "predicted": 0.7492,
-       "observed": 0.6102
+       "students": 649,
+       "predicted": 0.7486,
+       "observed": 0.6949
       },
       {
        "from": 0.8,
-       "students": 1013,
-       "predicted": 0.8524,
-       "observed": 0.5854
+       "students": 700,
+       "predicted": 0.8554,
+       "observed": 0.7014
       },
       {
        "from": 0.9,
-       "students": 1830,
-       "predicted": 0.955,
-       "observed": 0.8525
+       "students": 2057,
+       "predicted": 0.9548,
+       "observed": 0.7613
       }
      ],
      "top_10_percent": {
       "students": 1536,
-      "precision": 0.8861,
-      "recall": 0.2094,
+      "precision": 0.8607,
+      "recall": 0.2034,
       "best_possible_recall": 0.2363
      }
     },
     "gradient_boosting": {
-     "precision": 0.6589,
-     "recall": 0.6149,
-     "f1": 0.6361,
+     "precision": 0.664,
+     "recall": 0.6042,
+     "f1": 0.6327,
      "confusion": {
-      "tn": 6744,
-      "fp": 2069,
-      "fn": 2503,
-      "tp": 3996
+      "tn": 6826,
+      "fp": 1987,
+      "fn": 2572,
+      "tp": 3927
      },
-     "pr_auc": 0.717,
-     "roc_auc": 0.7573,
-     "brier": 0.2008,
-     "calibration_error": 0.0542,
+     "pr_auc": 0.7106,
+     "roc_auc": 0.7526,
+     "brier": 0.2021,
+     "calibration_error": 0.0503,
      "calibration": [
       {
        "from": 0.0,
-       "students": 655,
-       "predicted": 0.0752,
-       "observed": 0.1221
+       "students": 823,
+       "predicted": 0.0753,
+       "observed": 0.1179
       },
       {
        "from": 0.1,
-       "students": 2550,
-       "predicted": 0.1525,
-       "observed": 0.1737
+       "students": 2195,
+       "predicted": 0.1518,
+       "observed": 0.18
       },
       {
        "from": 0.2,
-       "students": 2456,
-       "predicted": 0.2491,
-       "observed": 0.2602
+       "students": 2537,
+       "predicted": 0.2492,
+       "observed": 0.2554
       },
       {
        "from": 0.3,
-       "students": 2121,
-       "predicted": 0.3482,
-       "observed": 0.3503
+       "students": 2102,
+       "predicted": 0.3474,
+       "observed": 0.3421
       },
       {
        "from": 0.4,
-       "students": 1465,
-       "predicted": 0.4442,
-       "observed": 0.4082
+       "students": 1741,
+       "predicted": 0.448,
+       "observed": 0.4095
       },
       {
        "from": 0.5,
-       "students": 1155,
-       "predicted": 0.552,
-       "observed": 0.5255
+       "students": 1319,
+       "predicted": 0.5477,
+       "observed": 0.561
       },
       {
        "from": 0.6,
-       "students": 1156,
-       "predicted": 0.6528,
-       "observed": 0.558
+       "students": 1046,
+       "predicted": 0.6468,
+       "observed": 0.5774
       },
       {
        "from": 0.7,
-       "students": 1050,
-       "predicted": 0.7487,
-       "observed": 0.5905
+       "students": 873,
+       "predicted": 0.7504,
+       "observed": 0.6483
       },
       {
        "from": 0.8,
-       "students": 1013,
-       "predicted": 0.8537,
-       "observed": 0.6505
+       "students": 1289,
+       "predicted": 0.8509,
+       "observed": 0.5974
       },
       {
        "from": 0.9,
-       "students": 1691,
-       "predicted": 0.9544,
-       "observed": 0.8664
+       "students": 1387,
+       "predicted": 0.9515,
+       "observed": 0.8991
       }
      ],
      "top_10_percent": {
       "students": 1536,
-      "precision": 0.875,
-      "recall": 0.2068,
+      "precision": 0.8743,
+      "recall": 0.2066,
       "best_possible_recall": 0.2363
      }
     }
@@ -1495,126 +1494,107 @@
      "tp": 1490
     }
    },
-   "logistic_coefficients": {
-    "score_vs_class": -0.555,
-    "missing_rate": 0.296,
-    "missing_count": 0.284,
-    "missingindicator_missing_rate": -0.261,
-    "days_early": -0.204,
-    "active_days_last_week": -0.188,
-    "late_rate": 0.185,
-    "clicks_vs_class": -0.164,
-    "missingindicator_late_rate": 0.154,
-    "missingindicator_days_early": 0.154,
-    "days_since_active": 0.142,
-    "materials_vs_class": -0.126,
-    "active_days_recent": -0.062,
-    "activity_rank": -0.047,
-    "missingindicator_score_vs_class": -0.03,
-    "own_trend": -0.022,
-    "active_days_average": 0.007
-   },
    "by_module": {
     "logistic_regression": {
      "AAA": {
       "students": 344,
       "at_risk_share": 0.2645,
-      "false_alarm_rate": 0.2885,
-      "missed_rate": 0.4066,
-      "roc_auc": 0.7141
+      "false_alarm_rate": 0.2727,
+      "missed_rate": 0.4396,
+      "roc_auc": 0.7137
      },
      "BBB": {
       "students": 3028,
       "at_risk_share": 0.3798,
-      "false_alarm_rate": 0.3323,
-      "missed_rate": 0.4087,
-      "roc_auc": 0.6811
+      "false_alarm_rate": 0.3126,
+      "missed_rate": 0.4252,
+      "roc_auc": 0.6447
      },
      "CCC": {
       "students": 3315,
       "at_risk_share": 0.4938,
-      "false_alarm_rate": 0.3754,
-      "missed_rate": 0.2291,
-      "roc_auc": 0.7883
+      "false_alarm_rate": 0.2914,
+      "missed_rate": 0.2859,
+      "roc_auc": 0.7932
      },
      "DDD": {
       "students": 2432,
       "at_risk_share": 0.4778,
-      "false_alarm_rate": 0.1409,
-      "missed_rate": 0.432,
-      "roc_auc": 0.7999
+      "false_alarm_rate": 0.1362,
+      "missed_rate": 0.426,
+      "roc_auc": 0.8018
      },
      "EEE": {
       "students": 1598,
       "at_risk_share": 0.3486,
-      "false_alarm_rate": 0.0509,
-      "missed_rate": 0.6122,
-      "roc_auc": 0.7959
+      "false_alarm_rate": 0.0634,
+      "missed_rate": 0.5673,
+      "roc_auc": 0.7929
      },
      "FFF": {
       "students": 3092,
       "at_risk_share": 0.4272,
-      "false_alarm_rate": 0.1316,
-      "missed_rate": 0.4739,
-      "roc_auc": 0.7905
+      "false_alarm_rate": 0.131,
+      "missed_rate": 0.486,
+      "roc_auc": 0.7927
      },
      "GGG": {
       "students": 1503,
       "at_risk_share": 0.3866,
-      "false_alarm_rate": 0.0987,
-      "missed_rate": 0.6713,
-      "roc_auc": 0.6789
+      "false_alarm_rate": 0.1399,
+      "missed_rate": 0.6334,
+      "roc_auc": 0.6925
      }
     },
     "gradient_boosting": {
      "AAA": {
       "students": 344,
       "at_risk_share": 0.2645,
-      "false_alarm_rate": 0.3083,
-      "missed_rate": 0.3516,
-      "roc_auc": 0.7222
+      "false_alarm_rate": 0.2727,
+      "missed_rate": 0.3626,
+      "roc_auc": 0.7218
      },
      "BBB": {
       "students": 3028,
       "at_risk_share": 0.3798,
-      "false_alarm_rate": 0.3621,
-      "missed_rate": 0.3643,
-      "roc_auc": 0.6989
+      "false_alarm_rate": 0.3301,
+      "missed_rate": 0.407,
+      "roc_auc": 0.688
      },
      "CCC": {
       "students": 3315,
       "at_risk_share": 0.4938,
-      "false_alarm_rate": 0.3701,
-      "missed_rate": 0.2053,
-      "roc_auc": 0.7981
+      "false_alarm_rate": 0.3749,
+      "missed_rate": 0.2193,
+      "roc_auc": 0.7888
      },
      "DDD": {
       "students": 2432,
       "at_risk_share": 0.4778,
-      "false_alarm_rate": 0.1512,
-      "missed_rate": 0.4139,
-      "roc_auc": 0.8007
+      "false_alarm_rate": 0.1535,
+      "missed_rate": 0.4028,
+      "roc_auc": 0.8026
      },
      "EEE": {
       "students": 1598,
       "at_risk_share": 0.3486,
-      "false_alarm_rate": 0.072,
-      "missed_rate": 0.5314,
-      "roc_auc": 0.7919
+      "false_alarm_rate": 0.1278,
+      "missed_rate": 0.4219,
+      "roc_auc": 0.8041
      },
      "FFF": {
       "students": 3092,
       "at_risk_share": 0.4272,
-      "false_alarm_rate": 0.1592,
-      "missed_rate": 0.4307,
-      "roc_auc": 0.7868
+      "false_alarm_rate": 0.1423,
+      "missed_rate": 0.4678,
+      "roc_auc": 0.7907
      },
      "GGG": {
       "students": 1503,
       "at_risk_share": 0.3866,
-      "false_alarm_rate": 0.1529,
-      "missed_rate": 0.6368,
-      "roc_auc": 0.6713
+      "false_alarm_rate": 0.0965,
+      "missed_rate": 0.673,
+      "roc_auc": 0.6941
      }
     }
    },
@@ -1624,55 +1604,55 @@
       "F": {
        "students": 6539,
        "at_risk_share": 0.4011,
-       "false_alarm_rate": 0.2457,
-       "missed_rate": 0.4575,
-       "roc_auc": 0.699
+       "false_alarm_rate": 0.2367,
+       "missed_rate": 0.464,
+       "roc_auc": 0.6918
       },
       "M": {
        "students": 8773,
        "at_risk_share": 0.4418,
-       "false_alarm_rate": 0.1881,
-       "missed_rate": 0.3976,
-       "roc_auc": 0.787
+       "false_alarm_rate": 0.167,
+       "missed_rate": 0.4131,
+       "roc_auc": 0.7848
       }
      },
      "age_band": {
       "0-35": {
        "students": 10704,
        "at_risk_share": 0.4437,
-       "false_alarm_rate": 0.2168,
-       "missed_rate": 0.4083,
-       "roc_auc": 0.7535
+       "false_alarm_rate": 0.2017,
+       "missed_rate": 0.4224,
+       "roc_auc": 0.7488
       },
       "35-55": {
        "students": 4495,
        "at_risk_share": 0.3806,
-       "false_alarm_rate": 0.2069,
-       "missed_rate": 0.4594,
-       "roc_auc": 0.7322
+       "false_alarm_rate": 0.19,
+       "missed_rate": 0.4646,
+       "roc_auc": 0.7266
       },
       "55<=": {
        "students": 113,
        "at_risk_share": 0.3451,
-       "false_alarm_rate": 0.2162,
-       "missed_rate": 0.4103,
-       "roc_auc": 0.7717
+       "false_alarm_rate": 0.2027,
+       "missed_rate": 0.4359,
+       "roc_auc": 0.7741
       }
      },
      "disability": {
       "no": {
        "students": 13879,
        "at_risk_share": 0.4144,
-       "false_alarm_rate": 0.2126,
-       "missed_rate": 0.4222,
-       "roc_auc": 0.7492
+       "false_alarm_rate": 0.1971,
+       "missed_rate": 0.4351,
+       "roc_auc": 0.7436
       },
       "yes": {
        "students": 1433,
        "at_risk_share": 0.522,
-       "false_alarm_rate": 0.2263,
-       "missed_rate": 0.4184,
-       "roc_auc": 0.7397
+       "false_alarm_rate": 0.2088,
+       "missed_rate": 0.4225,
+       "roc_auc": 0.7427
       }
      }
     },
@@ -1681,233 +1661,233 @@
       "F": {
        "students": 6539,
        "at_risk_share": 0.4011,
-       "false_alarm_rate": 0.2704,
-       "missed_rate": 0.4239,
-       "roc_auc": 0.7103
+       "false_alarm_rate": 0.2485,
+       "missed_rate": 0.4434,
+       "roc_auc": 0.7048
       },
       "M": {
        "students": 8773,
        "at_risk_share": 0.4418,
-       "false_alarm_rate": 0.2062,
-       "missed_rate": 0.3589,
-       "roc_auc": 0.7924
+       "false_alarm_rate": 0.2071,
+       "missed_rate": 0.3635,
+       "roc_auc": 0.7888
       }
      },
      "age_band": {
       "0-35": {
        "students": 10704,
        "at_risk_share": 0.4437,
-       "false_alarm_rate": 0.2405,
-       "missed_rate": 0.3725,
-       "roc_auc": 0.7621
+       "false_alarm_rate": 0.2316,
+       "missed_rate": 0.3807,
+       "roc_auc": 0.7564
       },
       "35-55": {
        "students": 4495,
        "at_risk_share": 0.3806,
-       "false_alarm_rate": 0.2223,
-       "missed_rate": 0.4196,
-       "roc_auc": 0.7419
+       "false_alarm_rate": 0.2119,
+       "missed_rate": 0.4372,
+       "roc_auc": 0.7398
       },
       "55<=": {
        "students": 113,
        "at_risk_share": 0.3451,
        "false_alarm_rate": 0.2432,
        "missed_rate": 0.4103,
-       "roc_auc": 0.7741
+       "roc_auc": 0.7616
       }
      },
      "disability": {
       "no": {
        "students": 13879,
        "at_risk_share": 0.4144,
-       "false_alarm_rate": 0.2333,
-       "missed_rate": 0.3879,
-       "roc_auc": 0.7576
+       "false_alarm_rate": 0.2258,
+       "missed_rate": 0.397,
+       "roc_auc": 0.7531
       },
       "yes": {
        "students": 1433,
        "at_risk_share": 0.522,
-       "false_alarm_rate": 0.2526,
-       "missed_rate": 0.3636,
-       "roc_auc": 0.7531
+       "false_alarm_rate": 0.2219,
+       "missed_rate": 0.3864,
+       "roc_auc": 0.7473
       }
      }
     }
    }
   },
   "7": {
-   "train_students": 10256,
+   "train_students": 10153,
    "test_students": 15176,
-   "train_at_risk_share": 0.4247,
+   "train_at_risk_share": 0.4257,
    "test_at_risk_share": 0.4192,
    "cv_pr_auc_2013": {
-    "logistic_regression": 0.7838,
-    "gradient_boosting": 0.7887
+    "logistic_regression": 0.7872,
+    "gradient_boosting": 0.7889
    },
    "models": {
     "logistic_regression": {
-     "precision": 0.6775,
-     "recall": 0.5861,
-     "f1": 0.6285,
+     "precision": 0.6918,
+     "recall": 0.5762,
+     "f1": 0.6288,
      "confusion": {
-      "tn": 7039,
-      "fp": 1775,
-      "fn": 2633,
-      "tp": 3729
+      "tn": 7181,
+      "fp": 1633,
+      "fn": 2696,
+      "tp": 3666
      },
-     "pr_auc": 0.7155,
-     "roc_auc": 0.7584,
-     "brier": 0.1983,
-     "calibration_error": 0.0467,
+     "pr_auc": 0.6909,
+     "roc_auc": 0.7589,
+     "brier": 0.2003,
+     "calibration_error": 0.0554,
      "calibration": [
       {
        "from": 0.0,
-       "students": 1237,
-       "predicted": 0.0633,
-       "observed": 0.156
+       "students": 1447,
+       "predicted": 0.055,
+       "observed": 0.1776
       },
       {
        "from": 0.1,
-       "students": 2440,
-       "predicted": 0.1537,
-       "observed": 0.1865
+       "students": 2762,
+       "predicted": 0.152,
+       "observed": 0.1756
       },
       {
        "from": 0.2,
-       "students": 2545,
-       "predicted": 0.2476,
-       "observed": 0.2519
+       "students": 2583,
+       "predicted": 0.2478,
+       "observed": 0.2609
       },
       {
        "from": 0.3,
-       "students": 1845,
-       "predicted": 0.3466,
-       "observed": 0.3474
+       "students": 1760,
+       "predicted": 0.3468,
+       "observed": 0.3716
       },
       {
        "from": 0.4,
-       "students": 1605,
-       "predicted": 0.4495,
-       "observed": 0.438
+       "students": 1325,
+       "predicted": 0.4471,
+       "observed": 0.4725
       },
       {
        "from": 0.5,
-       "students": 1268,
+       "students": 1048,
        "predicted": 0.5474,
-       "observed": 0.5497
+       "observed": 0.542
       },
       {
        "from": 0.6,
-       "students": 844,
-       "predicted": 0.6499,
-       "observed": 0.5711
+       "students": 906,
+       "predicted": 0.6482,
+       "observed": 0.6214
       },
       {
        "from": 0.7,
-       "students": 846,
-       "predicted": 0.7509,
-       "observed": 0.6513
+       "students": 644,
+       "predicted": 0.7487,
+       "observed": 0.736
       },
       {
        "from": 0.8,
-       "students": 951,
-       "predicted": 0.8503,
-       "observed": 0.6583
+       "students": 719,
+       "predicted": 0.8552,
+       "observed": 0.7538
       },
       {
        "from": 0.9,
-       "students": 1595,
-       "predicted": 0.9532,
-       "observed": 0.8608
+       "students": 1982,
+       "predicted": 0.9558,
+       "observed": 0.7664
       }
      ],
      "top_10_percent": {
       "students": 1525,
-      "precision": 0.8931,
-      "recall": 0.2141,
+      "precision": 0.8721,
+      "recall": 0.2091,
       "best_possible_recall": 0.2397
      }
     },
     "gradient_boosting": {
-     "precision": 0.6699,
-     "recall": 0.5827,
-     "f1": 0.6232,
+     "precision": 0.6842,
+     "recall": 0.5762,
+     "f1": 0.6256,
      "confusion": {
-      "tn": 6987,
-      "fp": 1827,
-      "fn": 2655,
-      "tp": 3707
+      "tn": 7122,
+      "fp": 1692,
+      "fn": 2696,
+      "tp": 3666
      },
-     "pr_auc": 0.7184,
-     "roc_auc": 0.7598,
-     "brier": 0.1966,
-     "calibration_error": 0.0416,
+     "pr_auc": 0.7235,
+     "roc_auc": 0.7664,
+     "brier": 0.1949,
+     "calibration_error": 0.0446,
      "calibration": [
       {
        "from": 0.0,
-       "students": 642,
-       "predicted": 0.0771,
-       "observed": 0.0903
+       "students": 1196,
+       "predicted": 0.075,
+       "observed": 0.1129
       },
       {
        "from": 0.1,
-       "students": 2722,
-       "predicted": 0.1497,
-       "observed": 0.1675
+       "students": 2801,
+       "predicted": 0.1473,
+       "observed": 0.1839
       },
       {
        "from": 0.2,
-       "students": 2542,
-       "predicted": 0.2515,
-       "observed": 0.2718
+       "students": 2406,
+       "predicted": 0.2496,
+       "observed": 0.2747
       },
       {
        "from": 0.3,
-       "students": 2013,
-       "predicted": 0.3466,
-       "observed": 0.3562
+       "students": 1911,
+       "predicted": 0.347,
+       "observed": 0.3663
       },
       {
        "from": 0.4,
-       "students": 1723,
-       "predicted": 0.4491,
-       "observed": 0.4254
+       "students": 1504,
+       "predicted": 0.4505,
+       "observed": 0.4555
       },
       {
        "from": 0.5,
-       "students": 1254,
-       "predicted": 0.5466,
-       "observed": 0.5287
+       "students": 1069,
+       "predicted": 0.5468,
+       "observed": 0.537
       },
       {
        "from": 0.6,
-       "students": 1071,
-       "predicted": 0.6483,
-       "observed": 0.5976
+       "students": 1016,
+       "predicted": 0.6479,
+       "observed": 0.6112
       },
       {
        "from": 0.7,
-       "students": 927,
-       "predicted": 0.7474,
-       "observed": 0.5609
+       "students": 779,
+       "predicted": 0.7511,
+       "observed": 0.6881
       },
       {
        "from": 0.8,
-       "students": 858,
-       "predicted": 0.8537,
-       "observed": 0.7284
+       "students": 1146,
+       "predicted": 0.8509,
+       "observed": 0.6108
       },
       {
        "from": 0.9,
-       "students": 1424,
-       "predicted": 0.9581,
-       "observed": 0.8841
+       "students": 1348,
+       "predicted": 0.9548,
+       "observed": 0.9162
       }
      ],
      "top_10_percent": {
       "students": 1525,
-      "precision": 0.8807,
-      "recall": 0.2111,
+      "precision": 0.8885,
+      "recall": 0.213,
       "best_possible_recall": 0.2397
      }
     }
@@ -1923,126 +1903,107 @@
      "tp": 1815
     }
    },
-   "logistic_coefficients": {
-    "score_vs_class": -0.591,
-    "missing_rate": 0.427,
-    "missingindicator_missing_rate": -0.297,
-    "active_days_recent": -0.284,
-    "materials_vs_class": -0.225,
-    "clicks_vs_class": -0.214,
-    "missingindicator_late_rate": 0.185,
-    "missingindicator_days_early": 0.185,
-    "days_early": -0.166,
-    "late_rate": 0.158,
-    "missing_count": 0.155,
-    "days_since_active": 0.118,
-    "own_trend": 0.084,
-    "active_days_average": 0.082,
-    "missingindicator_score_vs_class": 0.056,
-    "activity_rank": -0.028,
-    "active_days_last_week": 0.018
-   },
    "by_module": {
     "logistic_regression": {
      "AAA": {
       "students": 344,
       "at_risk_share": 0.2645,
-      "false_alarm_rate": 0.253,
-      "missed_rate": 0.4396,
-      "roc_auc": 0.7216
+      "false_alarm_rate": 0.2411,
+      "missed_rate": 0.4615,
+      "roc_auc": 0.7195
      },
      "BBB": {
       "students": 3013,
       "at_risk_share": 0.3764,
-      "false_alarm_rate": 0.3986,
-      "missed_rate": 0.351,
-      "roc_auc": 0.6752
+      "false_alarm_rate": 0.3161,
+      "missed_rate": 0.4339,
+      "roc_auc": 0.6513
      },
      "CCC": {
       "students": 3264,
       "at_risk_share": 0.4859,
-      "false_alarm_rate": 0.2497,
-      "missed_rate": 0.2636,
-      "roc_auc": 0.8261
+      "false_alarm_rate": 0.2414,
+      "missed_rate": 0.2793,
+      "roc_auc": 0.8236
      },
      "DDD": {
       "students": 2412,
       "at_risk_share": 0.4735,
-      "false_alarm_rate": 0.1094,
-      "missed_rate": 0.4623,
-      "roc_auc": 0.7996
+      "false_alarm_rate": 0.115,
+      "missed_rate": 0.4396,
+      "roc_auc": 0.804
      },
      "EEE": {
       "students": 1587,
       "at_risk_share": 0.344,
-      "false_alarm_rate": 0.123,
-      "missed_rate": 0.3938,
-      "roc_auc": 0.8432
+      "false_alarm_rate": 0.1172,
+      "missed_rate": 0.3919,
+      "roc_auc": 0.844
      },
      "FFF": {
       "students": 3063,
       "at_risk_share": 0.4218,
-      "false_alarm_rate": 0.1101,
-      "missed_rate": 0.4853,
-      "roc_auc": 0.7973
+      "false_alarm_rate": 0.1067,
+      "missed_rate": 0.4876,
+      "roc_auc": 0.8017
      },
      "GGG": {
       "students": 1493,
       "at_risk_share": 0.3825,
-      "false_alarm_rate": 0.0879,
-      "missed_rate": 0.7128,
-      "roc_auc": 0.6896
+      "false_alarm_rate": 0.1258,
+      "missed_rate": 0.6532,
+      "roc_auc": 0.7034
      }
     },
     "gradient_boosting": {
      "AAA": {
       "students": 344,
       "at_risk_share": 0.2645,
-      "false_alarm_rate": 0.2213,
-      "missed_rate": 0.5275,
-      "roc_auc": 0.7214
+      "false_alarm_rate": 0.2332,
+      "missed_rate": 0.4835,
+      "roc_auc": 0.7253
      },
      "BBB": {
       "students": 3013,
       "at_risk_share": 0.3764,
-      "false_alarm_rate": 0.4215,
-      "missed_rate": 0.3307,
-      "roc_auc": 0.6799
+      "false_alarm_rate": 0.2991,
+      "missed_rate": 0.4392,
+      "roc_auc": 0.6928
      },
      "CCC": {
       "students": 3264,
       "at_risk_share": 0.4859,
-      "false_alarm_rate": 0.2825,
-      "missed_rate": 0.215,
-      "roc_auc": 0.8318
+      "false_alarm_rate": 0.3236,
+      "missed_rate": 0.2238,
+      "roc_auc": 0.8195
      },
      "DDD": {
       "students": 2412,
       "at_risk_share": 0.4735,
-      "false_alarm_rate": 0.1181,
-      "missed_rate": 0.4448,
-      "roc_auc": 0.8035
+      "false_alarm_rate": 0.1102,
+      "missed_rate": 0.4597,
+      "roc_auc": 0.8049
      },
      "EEE": {
       "students": 1587,
       "at_risk_share": 0.344,
-      "false_alarm_rate": 0.1172,
-      "missed_rate": 0.3974,
-      "roc_auc": 0.8373
+      "false_alarm_rate": 0.1239,
+      "missed_rate": 0.381,
+      "roc_auc": 0.8428
      },
      "FFF": {
       "students": 3063,
       "at_risk_share": 0.4218,
-      "false_alarm_rate": 0.0881,
-      "missed_rate": 0.5766,
-      "roc_auc": 0.7813
+      "false_alarm_rate": 0.0988,
+      "missed_rate": 0.5201,
+      "roc_auc": 0.7972
      },
      "GGG": {
       "students": 1493,
       "at_risk_share": 0.3825,
-      "false_alarm_rate": 0.0835,
-      "missed_rate": 0.7373,
-      "roc_auc": 0.6923
+      "false_alarm_rate": 0.0911,
+      "missed_rate": 0.69,
+      "roc_auc": 0.6992
      }
     }
    },
@@ -2052,55 +2013,55 @@
       "F": {
        "students": 6491,
        "at_risk_share": 0.3965,
-       "false_alarm_rate": 0.2489,
-       "missed_rate": 0.451,
-       "roc_auc": 0.6988
+       "false_alarm_rate": 0.2231,
+       "missed_rate": 0.4732,
+       "roc_auc": 0.7005
       },
       "M": {
        "students": 8685,
        "at_risk_share": 0.4362,
-       "false_alarm_rate": 0.1634,
-       "missed_rate": 0.3886,
-       "roc_auc": 0.8055
+       "false_alarm_rate": 0.155,
+       "missed_rate": 0.3902,
+       "roc_auc": 0.8059
       }
      },
      "age_band": {
       "0-35": {
        "students": 10607,
        "at_risk_share": 0.4386,
-       "false_alarm_rate": 0.2064,
-       "missed_rate": 0.3988,
-       "roc_auc": 0.7642
+       "false_alarm_rate": 0.1872,
+       "missed_rate": 0.4084,
+       "roc_auc": 0.7652
       },
       "35-55": {
        "students": 4458,
        "at_risk_share": 0.3753,
-       "false_alarm_rate": 0.191,
-       "missed_rate": 0.4555,
-       "roc_auc": 0.7399
+       "false_alarm_rate": 0.181,
+       "missed_rate": 0.4662,
+       "roc_auc": 0.7397
       },
       "55<=": {
        "students": 111,
        "at_risk_share": 0.3333,
        "false_alarm_rate": 0.1892,
        "missed_rate": 0.4324,
-       "roc_auc": 0.7944
+       "roc_auc": 0.802
       }
      },
      "disability": {
       "no": {
        "students": 13758,
        "at_risk_share": 0.4091,
-       "false_alarm_rate": 0.2009,
-       "missed_rate": 0.415,
-       "roc_auc": 0.7585
+       "false_alarm_rate": 0.1855,
+       "missed_rate": 0.4258,
+       "roc_auc": 0.7587
       },
       "yes": {
        "students": 1418,
        "at_risk_share": 0.5169,
-       "false_alarm_rate": 0.2073,
-       "missed_rate": 0.4052,
-       "roc_auc": 0.7542
+       "false_alarm_rate": 0.1825,
+       "missed_rate": 0.4079,
+       "roc_auc": 0.7589
       }
      }
     },
@@ -2109,233 +2070,233 @@
       "F": {
        "students": 6491,
        "at_risk_share": 0.3965,
-       "false_alarm_rate": 0.2563,
-       "missed_rate": 0.4456,
-       "roc_auc": 0.7047
+       "false_alarm_rate": 0.2183,
+       "missed_rate": 0.4779,
+       "roc_auc": 0.7131
       },
       "M": {
        "students": 8685,
        "at_risk_share": 0.4362,
-       "false_alarm_rate": 0.1681,
-       "missed_rate": 0.3981,
-       "roc_auc": 0.8006
+       "false_alarm_rate": 0.1709,
+       "missed_rate": 0.387,
+       "roc_auc": 0.8058
       }
      },
      "age_band": {
       "0-35": {
        "students": 10607,
        "at_risk_share": 0.4386,
-       "false_alarm_rate": 0.2116,
-       "missed_rate": 0.4024,
-       "roc_auc": 0.7636
+       "false_alarm_rate": 0.1953,
+       "missed_rate": 0.408,
+       "roc_auc": 0.7707
       },
       "35-55": {
        "students": 4458,
        "at_risk_share": 0.3753,
-       "false_alarm_rate": 0.1978,
-       "missed_rate": 0.4567,
-       "roc_auc": 0.7465
+       "false_alarm_rate": 0.1842,
+       "missed_rate": 0.4674,
+       "roc_auc": 0.7527
       },
       "55<=": {
        "students": 111,
        "at_risk_share": 0.3333,
        "false_alarm_rate": 0.2162,
-       "missed_rate": 0.5135,
-       "roc_auc": 0.7947
+       "missed_rate": 0.4324,
+       "roc_auc": 0.7787
       }
      },
      "disability": {
       "no": {
        "students": 13758,
        "at_risk_share": 0.4091,
-       "false_alarm_rate": 0.2072,
-       "missed_rate": 0.4191,
-       "roc_auc": 0.7598
+       "false_alarm_rate": 0.1923,
+       "missed_rate": 0.4257,
+       "roc_auc": 0.767
       },
       "yes": {
        "students": 1418,
        "at_risk_share": 0.5169,
-       "false_alarm_rate": 0.2088,
-       "missed_rate": 0.4038,
-       "roc_auc": 0.7584
+       "false_alarm_rate": 0.1883,
+       "missed_rate": 0.4093,
+       "roc_auc": 0.7586
       }
      }
     }
    }
   },
   "8": {
-   "train_students": 10197,
+   "train_students": 10079,
    "test_students": 15003,
-   "train_at_risk_share": 0.4204,
+   "train_at_risk_share": 0.4214,
    "test_at_risk_share": 0.4125,
    "cv_pr_auc_2013": {
-    "logistic_regression": 0.7796,
-    "gradient_boosting": 0.7941
+    "logistic_regression": 0.7895,
+    "gradient_boosting": 0.7956
    },
    "models": {
     "logistic_regression": {
-     "precision": 0.6963,
-     "recall": 0.5906,
-     "f1": 0.6391,
+     "precision": 0.7042,
+     "recall": 0.5804,
+     "f1": 0.6363,
      "confusion": {
-      "tn": 7220,
-      "fp": 1594,
-      "fn": 2534,
-      "tp": 3655
+      "tn": 7305,
+      "fp": 1509,
+      "fn": 2597,
+      "tp": 3592
      },
-     "pr_auc": 0.7368,
-     "roc_auc": 0.7766,
-     "brier": 0.1886,
-     "calibration_error": 0.0417,
+     "pr_auc": 0.7182,
+     "roc_auc": 0.7746,
+     "brier": 0.1925,
+     "calibration_error": 0.0517,
      "calibration": [
       {
        "from": 0.0,
-       "students": 1403,
-       "predicted": 0.0635,
-       "observed": 0.1426
+       "students": 1450,
+       "predicted": 0.0498,
+       "observed": 0.1579
       },
       {
        "from": 0.1,
-       "students": 2759,
+       "students": 2917,
        "predicted": 0.1533,
-       "observed": 0.1714
+       "observed": 0.1639
       },
       {
        "from": 0.2,
-       "students": 2632,
-       "predicted": 0.248,
-       "observed": 0.269
+       "students": 2574,
+       "predicted": 0.2475,
+       "observed": 0.2638
       },
       {
        "from": 0.3,
-       "students": 1749,
-       "predicted": 0.3475,
-       "observed": 0.3499
+       "students": 1765,
+       "predicted": 0.3457,
+       "observed": 0.3728
       },
       {
        "from": 0.4,
-       "students": 1211,
-       "predicted": 0.4499,
-       "observed": 0.4467
+       "students": 1196,
+       "predicted": 0.4485,
+       "observed": 0.4624
       },
       {
        "from": 0.5,
-       "students": 1070,
-       "predicted": 0.5464,
-       "observed": 0.5159
+       "students": 913,
+       "predicted": 0.5483,
+       "observed": 0.5257
       },
       {
        "from": 0.6,
-       "students": 891,
-       "predicted": 0.6499,
-       "observed": 0.6453
+       "students": 854,
+       "predicted": 0.6497,
+       "observed": 0.6616
       },
       {
        "from": 0.7,
-       "students": 753,
-       "predicted": 0.7523,
-       "observed": 0.6454
+       "students": 569,
+       "predicted": 0.7493,
+       "observed": 0.7557
       },
       {
        "from": 0.8,
-       "students": 974,
-       "predicted": 0.8504,
-       "observed": 0.6509
+       "students": 819,
+       "predicted": 0.8577,
+       "observed": 0.6764
       },
       {
        "from": 0.9,
-       "students": 1561,
-       "predicted": 0.9594,
-       "observed": 0.902
+       "students": 1946,
+       "predicted": 0.9563,
+       "observed": 0.8032
       }
      ],
      "top_10_percent": {
       "students": 1507,
-      "precision": 0.9084,
-      "recall": 0.2212,
+      "precision": 0.919,
+      "recall": 0.2238,
       "best_possible_recall": 0.2435
      }
     },
     "gradient_boosting": {
-     "precision": 0.6782,
-     "recall": 0.6352,
-     "f1": 0.656,
+     "precision": 0.6902,
+     "recall": 0.6091,
+     "f1": 0.6472,
      "confusion": {
-      "tn": 6949,
-      "fp": 1865,
-      "fn": 2258,
-      "tp": 3931
+      "tn": 7122,
+      "fp": 1692,
+      "fn": 2419,
+      "tp": 3770
      },
-     "pr_auc": 0.752,
-     "roc_auc": 0.7862,
-     "brier": 0.1833,
-     "calibration_error": 0.0382,
+     "pr_auc": 0.7441,
+     "roc_auc": 0.7847,
+     "brier": 0.1865,
+     "calibration_error": 0.0419,
      "calibration": [
       {
        "from": 0.0,
-       "students": 643,
-       "predicted": 0.0763,
-       "observed": 0.0747
+       "students": 1162,
+       "predicted": 0.0759,
+       "observed": 0.0947
       },
       {
        "from": 0.1,
-       "students": 2960,
-       "predicted": 0.1515,
-       "observed": 0.1534
+       "students": 2866,
+       "predicted": 0.1472,
+       "observed": 0.171
       },
       {
        "from": 0.2,
-       "students": 2510,
-       "predicted": 0.2476,
-       "observed": 0.2625
+       "students": 2412,
+       "predicted": 0.2487,
+       "observed": 0.255
       },
       {
        "from": 0.3,
-       "students": 1660,
-       "predicted": 0.3473,
-       "observed": 0.3211
+       "students": 1744,
+       "predicted": 0.3472,
+       "observed": 0.3549
       },
       {
        "from": 0.4,
-       "students": 1434,
-       "predicted": 0.4477,
-       "observed": 0.3933
+       "students": 1357,
+       "predicted": 0.4493,
+       "observed": 0.4311
       },
       {
        "from": 0.5,
-       "students": 1311,
-       "predicted": 0.5492,
-       "observed": 0.4966
+       "students": 993,
+       "predicted": 0.5459,
+       "observed": 0.5096
       },
       {
        "from": 0.6,
-       "students": 1210,
-       "predicted": 0.6532,
-       "observed": 0.581
+       "students": 931,
+       "predicted": 0.6519,
+       "observed": 0.6122
       },
       {
        "from": 0.7,
-       "students": 1005,
-       "predicted": 0.7469,
-       "observed": 0.5891
+       "students": 784,
+       "predicted": 0.7518,
+       "observed": 0.6569
       },
       {
        "from": 0.8,
-       "students": 974,
-       "predicted": 0.8535,
-       "observed": 0.768
+       "students": 1149,
+       "predicted": 0.8491,
+       "observed": 0.611
       },
       {
        "from": 0.9,
-       "students": 1296,
-       "predicted": 0.9621,
-       "observed": 0.9545
+       "students": 1605,
+       "predicted": 0.96,
+       "observed": 0.9202
       }
      ],
      "top_10_percent": {
       "students": 1507,
-      "precision": 0.9137,
-      "recall": 0.2225,
+      "precision": 0.9204,
+      "recall": 0.2241,
       "best_possible_recall": 0.2435
      }
     }
@@ -2351,126 +2312,107 @@
      "tp": 1879
     }
    },
-   "logistic_coefficients": {
-    "missing_rate": 0.759,
-    "score_vs_class": -0.584,
-    "missing_count": -0.477,
-    "missingindicator_missing_rate": -0.437,
-    "clicks_vs_class": -0.426,
-    "missingindicator_score_vs_class": 0.255,
-    "days_since_active": 0.221,
-    "active_days_recent": -0.207,
-    "late_rate": 0.197,
-    "days_early": -0.194,
-    "missingindicator_late_rate": 0.178,
-    "missingindicator_days_early": 0.178,
-    "materials_vs_class": -0.13,
-    "own_trend": 0.109,
-    "active_days_average": 0.077,
-    "activity_rank": -0.035,
-    "active_days_last_week": 0.015
-   },
    "by_module": {
     "logistic_regression": {
      "AAA": {
       "students": 342,
       "at_risk_share": 0.2602,
-      "false_alarm_rate": 0.2569,
-      "missed_rate": 0.4157,
-      "roc_auc": 0.7506
+      "false_alarm_rate": 0.3202,
+      "missed_rate": 0.3146,
+      "roc_auc": 0.7589
      },
      "BBB": {
       "students": 2983,
       "at_risk_share": 0.3701,
-      "false_alarm_rate": 0.3183,
-      "missed_rate": 0.4221,
-      "roc_auc": 0.686
+      "false_alarm_rate": 0.2954,
+      "missed_rate": 0.4429,
+      "roc_auc": 0.6824
      },
      "CCC": {
       "students": 3214,
       "at_risk_share": 0.4779,
-      "false_alarm_rate": 0.2288,
-      "missed_rate": 0.2676,
-      "roc_auc": 0.8322
+      "false_alarm_rate": 0.2205,
+      "missed_rate": 0.2943,
+      "roc_auc": 0.8256
      },
      "DDD": {
       "students": 2373,
       "at_risk_share": 0.4648,
-      "false_alarm_rate": 0.1,
-      "missed_rate": 0.4524,
-      "roc_auc": 0.8242
+      "false_alarm_rate": 0.1071,
+      "missed_rate": 0.4279,
+      "roc_auc": 0.8258
      },
      "EEE": {
       "students": 1579,
       "at_risk_share": 0.3407,
-      "false_alarm_rate": 0.1182,
-      "missed_rate": 0.3866,
+      "false_alarm_rate": 0.1095,
+      "missed_rate": 0.3978,
       "roc_auc": 0.8421
      },
      "FFF": {
       "students": 3026,
       "at_risk_share": 0.4147,
-      "false_alarm_rate": 0.0847,
-      "missed_rate": 0.4749,
-      "roc_auc": 0.811
+      "false_alarm_rate": 0.092,
+      "missed_rate": 0.4614,
+      "roc_auc": 0.818
      },
      "GGG": {
       "students": 1486,
       "at_risk_share": 0.3795,
-      "false_alarm_rate": 0.1594,
-      "missed_rate": 0.5621,
-      "roc_auc": 0.6953
+      "false_alarm_rate": 0.0976,
+      "missed_rate": 0.6436,
+      "roc_auc": 0.7153
      }
     },
     "gradient_boosting": {
      "AAA": {
       "students": 342,
       "at_risk_share": 0.2602,
-      "false_alarm_rate": 0.2688,
-      "missed_rate": 0.3596,
-      "roc_auc": 0.7553
+      "false_alarm_rate": 0.3597,
+      "missed_rate": 0.2921,
+      "roc_auc": 0.7637
      },
      "BBB": {
       "students": 2983,
       "at_risk_share": 0.3701,
-      "false_alarm_rate": 0.331,
-      "missed_rate": 0.3596,
-      "roc_auc": 0.7174
+      "false_alarm_rate": 0.298,
+      "missed_rate": 0.3868,
+      "roc_auc": 0.7213
      },
      "CCC": {
       "students": 3214,
       "at_risk_share": 0.4779,
-      "false_alarm_rate": 0.3194,
-      "missed_rate": 0.2051,
-      "roc_auc": 0.8299
+      "false_alarm_rate": 0.3135,
+      "missed_rate": 0.2396,
+      "roc_auc": 0.8178
      },
      "DDD": {
       "students": 2373,
       "at_risk_share": 0.4648,
-      "false_alarm_rate": 0.1213,
-      "missed_rate": 0.418,
-      "roc_auc": 0.8205
+      "false_alarm_rate": 0.1189,
+      "missed_rate": 0.408,
+      "roc_auc": 0.83
      },
      "EEE": {
       "students": 1579,
       "at_risk_share": 0.3407,
-      "false_alarm_rate": 0.1134,
-      "missed_rate": 0.3978,
-      "roc_auc": 0.837
+      "false_alarm_rate": 0.1057,
+      "missed_rate": 0.3829,
+      "roc_auc": 0.8412
      },
      "FFF": {
       "students": 3026,
       "at_risk_share": 0.4147,
-      "false_alarm_rate": 0.1073,
-      "missed_rate": 0.4414,
-      "roc_auc": 0.8156
+      "false_alarm_rate": 0.1022,
+      "missed_rate": 0.439,
+      "roc_auc": 0.8171
      },
      "GGG": {
       "students": 1486,
       "at_risk_share": 0.3795,
-      "false_alarm_rate": 0.192,
-      "missed_rate": 0.5053,
-      "roc_auc": 0.6882
+      "false_alarm_rate": 0.0792,
+      "missed_rate": 0.6933,
+      "roc_auc": 0.7048
      }
     }
    },
@@ -2480,55 +2422,55 @@
       "F": {
        "students": 6419,
        "at_risk_share": 0.3898,
-       "false_alarm_rate": 0.2216,
-       "missed_rate": 0.4556,
-       "roc_auc": 0.7197
+       "false_alarm_rate": 0.205,
+       "missed_rate": 0.4692,
+       "roc_auc": 0.7192
       },
       "M": {
        "students": 8584,
        "at_risk_share": 0.4295,
-       "false_alarm_rate": 0.1483,
-       "missed_rate": 0.3781,
-       "roc_auc": 0.8191
+       "false_alarm_rate": 0.1442,
+       "missed_rate": 0.386,
+       "roc_auc": 0.8184
       }
      },
      "age_band": {
       "0-35": {
        "students": 10480,
        "at_risk_share": 0.4318,
-       "false_alarm_rate": 0.1847,
-       "missed_rate": 0.3934,
-       "roc_auc": 0.7817
+       "false_alarm_rate": 0.1699,
+       "missed_rate": 0.4038,
+       "roc_auc": 0.781
       },
       "35-55": {
        "students": 4414,
        "at_risk_share": 0.3691,
-       "false_alarm_rate": 0.1731,
-       "missed_rate": 0.4537,
-       "roc_auc": 0.7596
+       "false_alarm_rate": 0.1727,
+       "missed_rate": 0.4629,
+       "roc_auc": 0.7552
       },
       "55<=": {
        "students": 109,
        "at_risk_share": 0.3211,
-       "false_alarm_rate": 0.1622,
-       "missed_rate": 0.4286,
-       "roc_auc": 0.8116
+       "false_alarm_rate": 0.2162,
+       "missed_rate": 0.4571,
+       "roc_auc": 0.8062
       }
      },
      "disability": {
       "no": {
        "students": 13606,
        "at_risk_share": 0.4025,
-       "false_alarm_rate": 0.1803,
-       "missed_rate": 0.4119,
-       "roc_auc": 0.7769
+       "false_alarm_rate": 0.1716,
+       "missed_rate": 0.4223,
+       "roc_auc": 0.7746
       },
       "yes": {
        "students": 1397,
        "at_risk_share": 0.5097,
-       "false_alarm_rate": 0.1869,
-       "missed_rate": 0.3904,
-       "roc_auc": 0.7696
+       "false_alarm_rate": 0.1664,
+       "missed_rate": 0.3989,
+       "roc_auc": 0.772
       }
      }
     },
@@ -2537,233 +2479,233 @@
       "F": {
        "students": 6419,
        "at_risk_share": 0.3898,
-       "false_alarm_rate": 0.2456,
-       "missed_rate": 0.3969,
-       "roc_auc": 0.7383
+       "false_alarm_rate": 0.2201,
+       "missed_rate": 0.4456,
+       "roc_auc": 0.735
       },
       "M": {
        "students": 8584,
        "at_risk_share": 0.4295,
-       "false_alarm_rate": 0.1844,
-       "missed_rate": 0.3431,
-       "roc_auc": 0.8194
+       "false_alarm_rate": 0.1695,
+       "missed_rate": 0.3537,
+       "roc_auc": 0.8211
       }
      },
      "age_band": {
       "0-35": {
        "students": 10480,
        "at_risk_share": 0.4318,
-       "false_alarm_rate": 0.2213,
-       "missed_rate": 0.352,
-       "roc_auc": 0.79
+       "false_alarm_rate": 0.1923,
+       "missed_rate": 0.3781,
+       "roc_auc": 0.7906
       },
       "35-55": {
        "students": 4414,
        "at_risk_share": 0.3691,
-       "false_alarm_rate": 0.1925,
-       "missed_rate": 0.3996,
-       "roc_auc": 0.7722
+       "false_alarm_rate": 0.1903,
+       "missed_rate": 0.4266,
+       "roc_auc": 0.7674
       },
       "55<=": {
        "students": 109,
        "at_risk_share": 0.3211,
-       "false_alarm_rate": 0.1486,
-       "missed_rate": 0.4,
-       "roc_auc": 0.8135
+       "false_alarm_rate": 0.2297,
+       "missed_rate": 0.3714,
+       "roc_auc": 0.7919
       }
      },
      "disability": {
       "no": {
        "students": 13606,
        "at_risk_share": 0.4025,
-       "false_alarm_rate": 0.2109,
-       "missed_rate": 0.3674,
-       "roc_auc": 0.7865
+       "false_alarm_rate": 0.1914,
+       "missed_rate": 0.3938,
+       "roc_auc": 0.785
       },
       "yes": {
        "students": 1397,
        "at_risk_share": 0.5097,
-       "false_alarm_rate": 0.2204,
-       "missed_rate": 0.3455,
-       "roc_auc": 0.7786
+       "false_alarm_rate": 0.1985,
+       "missed_rate": 0.368,
+       "roc_auc": 0.7774
       }
      }
     }
    }
   },
   "9": {
-   "train_students": 10120,
+   "train_students": 9992,
    "test_students": 14876,
-   "train_at_risk_share": 0.4152,
+   "train_at_risk_share": 0.4163,
    "test_at_risk_share": 0.4075,
    "cv_pr_auc_2013": {
-    "logistic_regression": 0.8014,
-    "gradient_boosting": 0.8066
+    "logistic_regression": 0.8032,
+    "gradient_boosting": 0.81
    },
    "models": {
     "logistic_regression": {
-     "precision": 0.7155,
-     "recall": 0.5792,
-     "f1": 0.6402,
+     "precision": 0.7145,
+     "recall": 0.5787,
+     "f1": 0.6394,
      "confusion": {
-      "tn": 7418,
-      "fp": 1396,
-      "fn": 2551,
-      "tp": 3511
+      "tn": 7412,
+      "fp": 1402,
+      "fn": 2554,
+      "tp": 3508
      },
-     "pr_auc": 0.7308,
-     "roc_auc": 0.7775,
-     "brier": 0.1889,
-     "calibration_error": 0.054,
+     "pr_auc": 0.7293,
+     "roc_auc": 0.7809,
+     "brier": 0.1884,
+     "calibration_error": 0.05,
      "calibration": [
       {
        "from": 0.0,
-       "students": 1742,
-       "predicted": 0.0585,
-       "observed": 0.1567
+       "students": 1645,
+       "predicted": 0.0513,
+       "observed": 0.155
       },
       {
        "from": 0.1,
-       "students": 3047,
-       "predicted": 0.1511,
-       "observed": 0.171
+       "students": 3078,
+       "predicted": 0.151,
+       "observed": 0.1589
       },
       {
        "from": 0.2,
-       "students": 2596,
-       "predicted": 0.246,
-       "observed": 0.2878
+       "students": 2444,
+       "predicted": 0.247,
+       "observed": 0.2684
       },
       {
        "from": 0.3,
-       "students": 1579,
-       "predicted": 0.3468,
-       "observed": 0.3591
+       "students": 1636,
+       "predicted": 0.3452,
+       "observed": 0.3845
       },
       {
        "from": 0.4,
-       "students": 1005,
-       "predicted": 0.4459,
-       "observed": 0.4408
+       "students": 1163,
+       "predicted": 0.4475,
+       "observed": 0.4514
       },
       {
        "from": 0.5,
-       "students": 744,
-       "predicted": 0.5473,
-       "observed": 0.5309
+       "students": 798,
+       "predicted": 0.5487,
+       "observed": 0.5426
       },
       {
        "from": 0.6,
-       "students": 673,
-       "predicted": 0.6501,
-       "observed": 0.6478
+       "students": 678,
+       "predicted": 0.6485,
+       "observed": 0.6327
       },
       {
        "from": 0.7,
-       "students": 586,
-       "predicted": 0.7512,
-       "observed": 0.6826
+       "students": 629,
+       "predicted": 0.7525,
+       "observed": 0.7345
       },
       {
        "from": 0.8,
-       "students": 1122,
-       "predicted": 0.8591,
-       "observed": 0.7077
+       "students": 998,
+       "predicted": 0.8552,
+       "observed": 0.6914
       },
       {
        "from": 0.9,
-       "students": 1782,
-       "predicted": 0.9548,
-       "observed": 0.8339
-      }
-     ],
-     "top_10_percent": {
-      "students": 1492,
-      "precision": 0.9363,
-      "recall": 0.2305,
-      "best_possible_recall": 0.2461
-     }
-    },
-    "gradient_boosting": {
-     "precision": 0.7026,
-     "recall": 0.6125,
-     "f1": 0.6544,
-     "confusion": {
-      "tn": 7242,
-      "fp": 1572,
-      "fn": 2349,
-      "tp": 3713
-     },
-     "pr_auc": 0.7544,
-     "roc_auc": 0.7932,
-     "brier": 0.1809,
-     "calibration_error": 0.0427,
-     "calibration": [
-      {
-       "from": 0.0,
-       "students": 1272,
-       "predicted": 0.0745,
-       "observed": 0.0983
-      },
-      {
-       "from": 0.1,
-       "students": 3298,
-       "predicted": 0.1481,
-       "observed": 0.1731
-      },
-      {
-       "from": 0.2,
-       "students": 2427,
-       "predicted": 0.2456,
-       "observed": 0.2666
-      },
-      {
-       "from": 0.3,
-       "students": 1510,
-       "predicted": 0.3461,
-       "observed": 0.3603
-      },
-      {
-       "from": 0.4,
-       "students": 1084,
-       "predicted": 0.4481,
-       "observed": 0.4262
-      },
-      {
-       "from": 0.5,
-       "students": 927,
-       "predicted": 0.5481,
-       "observed": 0.4962
-      },
-      {
-       "from": 0.6,
-       "students": 752,
-       "predicted": 0.6468,
-       "observed": 0.6024
-      },
-      {
-       "from": 0.7,
-       "students": 846,
-       "predicted": 0.7535,
-       "observed": 0.6407
-      },
-      {
-       "from": 0.8,
-       "students": 1252,
-       "predicted": 0.855,
-       "observed": 0.6861
-      },
-      {
-       "from": 0.9,
-       "students": 1508,
-       "predicted": 0.9528,
-       "observed": 0.9277
+       "students": 1807,
+       "predicted": 0.9582,
+       "observed": 0.8268
       }
      ],
      "top_10_percent": {
       "students": 1492,
       "precision": 0.9303,
       "recall": 0.229,
+      "best_possible_recall": 0.2461
+     }
+    },
+    "gradient_boosting": {
+     "precision": 0.6981,
+     "recall": 0.6118,
+     "f1": 0.6521,
+     "confusion": {
+      "tn": 7210,
+      "fp": 1604,
+      "fn": 2353,
+      "tp": 3709
+     },
+     "pr_auc": 0.7532,
+     "roc_auc": 0.7929,
+     "brier": 0.1821,
+     "calibration_error": 0.0445,
+     "calibration": [
+      {
+       "from": 0.0,
+       "students": 1357,
+       "predicted": 0.0746,
+       "observed": 0.0921
+      },
+      {
+       "from": 0.1,
+       "students": 3233,
+       "predicted": 0.1499,
+       "observed": 0.1735
+      },
+      {
+       "from": 0.2,
+       "students": 2395,
+       "predicted": 0.2451,
+       "observed": 0.2731
+      },
+      {
+       "from": 0.3,
+       "students": 1473,
+       "predicted": 0.3461,
+       "observed": 0.353
+      },
+      {
+       "from": 0.4,
+       "students": 1105,
+       "predicted": 0.4489,
+       "observed": 0.4462
+      },
+      {
+       "from": 0.5,
+       "students": 901,
+       "predicted": 0.5478,
+       "observed": 0.5072
+      },
+      {
+       "from": 0.6,
+       "students": 755,
+       "predicted": 0.6492,
+       "observed": 0.5828
+      },
+      {
+       "from": 0.7,
+       "students": 822,
+       "predicted": 0.7548,
+       "observed": 0.6496
+      },
+      {
+       "from": 0.8,
+       "students": 1279,
+       "predicted": 0.8524,
+       "observed": 0.656
+      },
+      {
+       "from": 0.9,
+       "students": 1556,
+       "predicted": 0.962,
+       "observed": 0.9248
+      }
+     ],
+     "top_10_percent": {
+      "students": 1492,
+      "precision": 0.9383,
+      "recall": 0.2309,
       "best_possible_recall": 0.2461
      }
     }
@@ -2779,74 +2721,56 @@
      "tp": 1890
     }
    },
-   "logistic_coefficients": {
-    "missing_count": 1.033,
-    "score_vs_class": -0.7,
-    "materials_vs_class": -0.312,
-    "active_days_last_week": -0.273,
-    "late_rate": 0.178,
-    "clicks_vs_class": -0.173,
-    "days_since_active": 0.162,
-    "days_early": -0.129,
-    "active_days_recent": 0.122,
-    "missingindicator_late_rate": 0.107,
-    "missingindicator_days_early": 0.107,
-    "own_trend": 0.105,
-    "missing_rate": -0.05,
-    "activity_rank": 0.04,
-    "missingindicator_score_vs_class": 0.023,
-    "active_days_average": -0.011
-   },
    "by_module": {
     "logistic_regression": {
      "AAA": {
       "students": 340,
       "at_risk_share": 0.2559,
-      "false_alarm_rate": 0.2134,
+      "false_alarm_rate": 0.2174,
       "missed_rate": 0.3908,
-      "roc_auc": 0.762
+      "roc_auc": 0.7623
      },
      "BBB": {
       "students": 2971,
       "at_risk_share": 0.3676,
-      "false_alarm_rate": 0.2837,
-      "missed_rate": 0.4634,
-      "roc_auc": 0.6847
+      "false_alarm_rate": 0.2767,
+      "missed_rate": 0.478,
+      "roc_auc": 0.6812
      },
      "CCC": {
       "students": 3171,
       "at_risk_share": 0.4708,
-      "false_alarm_rate": 0.211,
-      "missed_rate": 0.3014,
-      "roc_auc": 0.8274
+      "false_alarm_rate": 0.2139,
+      "missed_rate": 0.294,
+      "roc_auc": 0.8292
      },
      "DDD": {
       "students": 2349,
       "at_risk_share": 0.4593,
-      "false_alarm_rate": 0.1055,
-      "missed_rate": 0.4365,
-      "roc_auc": 0.8237
+      "false_alarm_rate": 0.0969,
+      "missed_rate": 0.4393,
+      "roc_auc": 0.8271
      },
      "EEE": {
       "students": 1573,
       "at_risk_share": 0.3382,
-      "false_alarm_rate": 0.0788,
-      "missed_rate": 0.4135,
-      "roc_auc": 0.8469
+      "false_alarm_rate": 0.0903,
+      "missed_rate": 0.391,
+      "roc_auc": 0.8494
      },
      "FFF": {
       "students": 2993,
       "at_risk_share": 0.4083,
-      "false_alarm_rate": 0.0887,
-      "missed_rate": 0.4845,
-      "roc_auc": 0.8026
+      "false_alarm_rate": 0.0824,
+      "missed_rate": 0.4861,
+      "roc_auc": 0.8198
      },
      "GGG": {
       "students": 1479,
       "at_risk_share": 0.3766,
-      "false_alarm_rate": 0.0889,
-      "missed_rate": 0.4991,
-      "roc_auc": 0.7521
+      "false_alarm_rate": 0.1139,
+      "missed_rate": 0.5081,
+      "roc_auc": 0.7583
      }
     },
     "gradient_boosting": {
@@ -2854,50 +2778,50 @@
       "students": 340,
       "at_risk_share": 0.2559,
       "false_alarm_rate": 0.2411,
-      "missed_rate": 0.3448,
+      "missed_rate": 0.3333,
       "roc_auc": 0.7817
      },
      "BBB": {
       "students": 2971,
       "at_risk_share": 0.3676,
-      "false_alarm_rate": 0.2916,
-      "missed_rate": 0.402,
-      "roc_auc": 0.716
+      "false_alarm_rate": 0.29,
+      "missed_rate": 0.4194,
+      "roc_auc": 0.7207
      },
      "CCC": {
       "students": 3171,
       "at_risk_share": 0.4708,
-      "false_alarm_rate": 0.2706,
-      "missed_rate": 0.2498,
-      "roc_auc": 0.8329
+      "false_alarm_rate": 0.3123,
+      "missed_rate": 0.2358,
+      "roc_auc": 0.8232
      },
      "DDD": {
       "students": 2349,
       "at_risk_share": 0.4593,
-      "false_alarm_rate": 0.1236,
-      "missed_rate": 0.4022,
-      "roc_auc": 0.8286
+      "false_alarm_rate": 0.1102,
+      "missed_rate": 0.4096,
+      "roc_auc": 0.8335
      },
      "EEE": {
       "students": 1573,
       "at_risk_share": 0.3382,
-      "false_alarm_rate": 0.0999,
-      "missed_rate": 0.3985,
-      "roc_auc": 0.8457
+      "false_alarm_rate": 0.0932,
+      "missed_rate": 0.391,
+      "roc_auc": 0.8477
      },
      "FFF": {
       "students": 2993,
       "at_risk_share": 0.4083,
-      "false_alarm_rate": 0.0988,
-      "missed_rate": 0.4681,
-      "roc_auc": 0.8065
+      "false_alarm_rate": 0.0892,
+      "missed_rate": 0.4697,
+      "roc_auc": 0.8164
      },
      "GGG": {
       "students": 1479,
       "at_risk_share": 0.3766,
-      "false_alarm_rate": 0.0792,
-      "missed_rate": 0.5189,
-      "roc_auc": 0.7545
+      "false_alarm_rate": 0.0857,
+      "missed_rate": 0.5206,
+      "roc_auc": 0.7612
      }
     }
    },
@@ -2907,55 +2831,55 @@
       "F": {
        "students": 6382,
        "at_risk_share": 0.3862,
-       "false_alarm_rate": 0.1938,
-       "missed_rate": 0.4564,
-       "roc_auc": 0.7274
+       "false_alarm_rate": 0.1968,
+       "missed_rate": 0.4637,
+       "roc_auc": 0.7279
       },
       "M": {
        "students": 8494,
        "at_risk_share": 0.4235,
-       "false_alarm_rate": 0.1301,
-       "missed_rate": 0.3964,
-       "roc_auc": 0.8178
+       "false_alarm_rate": 0.1289,
+       "missed_rate": 0.3923,
+       "roc_auc": 0.8229
       }
      },
      "age_band": {
       "0-35": {
        "students": 10382,
        "at_risk_share": 0.4264,
-       "false_alarm_rate": 0.1584,
-       "missed_rate": 0.412,
-       "roc_auc": 0.7825
+       "false_alarm_rate": 0.1599,
+       "missed_rate": 0.4082,
+       "roc_auc": 0.7862
       },
       "35-55": {
        "students": 4386,
        "at_risk_share": 0.365,
-       "false_alarm_rate": 0.158,
-       "missed_rate": 0.4447,
-       "roc_auc": 0.7618
+       "false_alarm_rate": 0.1569,
+       "missed_rate": 0.4572,
+       "roc_auc": 0.7646
       },
       "55<=": {
        "students": 108,
        "at_risk_share": 0.3148,
        "false_alarm_rate": 0.1757,
        "missed_rate": 0.4412,
-       "roc_auc": 0.8029
+       "roc_auc": 0.8064
       }
      },
      "disability": {
       "no": {
        "students": 13498,
        "at_risk_share": 0.3978,
-       "false_alarm_rate": 0.1565,
-       "missed_rate": 0.4267,
-       "roc_auc": 0.777
+       "false_alarm_rate": 0.1581,
+       "missed_rate": 0.4254,
+       "roc_auc": 0.7808
       },
       "yes": {
        "students": 1378,
        "at_risk_share": 0.5029,
-       "false_alarm_rate": 0.181,
-       "missed_rate": 0.3752,
-       "roc_auc": 0.7774
+       "false_alarm_rate": 0.1708,
+       "missed_rate": 0.3896,
+       "roc_auc": 0.7783
       }
      }
     },
@@ -2964,233 +2888,233 @@
       "F": {
        "students": 6382,
        "at_risk_share": 0.3862,
-       "false_alarm_rate": 0.2055,
-       "missed_rate": 0.4195,
-       "roc_auc": 0.7511
+       "false_alarm_rate": 0.2111,
+       "missed_rate": 0.4296,
+       "roc_auc": 0.749
       },
       "M": {
        "students": 8494,
        "at_risk_share": 0.4235,
-       "false_alarm_rate": 0.1566,
-       "missed_rate": 0.3656,
-       "roc_auc": 0.8246
+       "false_alarm_rate": 0.1587,
+       "missed_rate": 0.3597,
+       "roc_auc": 0.8256
       }
      },
      "age_band": {
       "0-35": {
        "students": 10382,
        "at_risk_share": 0.4264,
-       "false_alarm_rate": 0.1802,
-       "missed_rate": 0.3772,
-       "roc_auc": 0.7968
+       "false_alarm_rate": 0.1837,
+       "missed_rate": 0.3799,
+       "roc_auc": 0.7969
       },
       "35-55": {
        "students": 4386,
        "at_risk_share": 0.365,
-       "false_alarm_rate": 0.1741,
-       "missed_rate": 0.4166,
-       "roc_auc": 0.7807
+       "false_alarm_rate": 0.1777,
+       "missed_rate": 0.411,
+       "roc_auc": 0.7803
       },
       "55<=": {
        "students": 108,
        "at_risk_share": 0.3148,
-       "false_alarm_rate": 0.1892,
-       "missed_rate": 0.3529,
-       "roc_auc": 0.8184
+       "false_alarm_rate": 0.2027,
+       "missed_rate": 0.3824,
+       "roc_auc": 0.8009
       }
      },
      "disability": {
       "no": {
        "students": 13498,
        "at_risk_share": 0.3978,
-       "false_alarm_rate": 0.1773,
-       "missed_rate": 0.3919,
-       "roc_auc": 0.7931
+       "false_alarm_rate": 0.1805,
+       "missed_rate": 0.3911,
+       "roc_auc": 0.7933
       },
       "yes": {
        "students": 1378,
        "at_risk_share": 0.5029,
-       "false_alarm_rate": 0.1912,
-       "missed_rate": 0.3535,
-       "roc_auc": 0.7888
+       "false_alarm_rate": 0.2,
+       "missed_rate": 0.3651,
+       "roc_auc": 0.7852
       }
      }
     }
    }
   },
   "10": {
-   "train_students": 10085,
+   "train_students": 9938,
    "test_students": 14723,
-   "train_at_risk_share": 0.4122,
+   "train_at_risk_share": 0.4131,
    "test_at_risk_share": 0.4013,
    "cv_pr_auc_2013": {
-    "logistic_regression": 0.8129,
-    "gradient_boosting": 0.8148
+    "logistic_regression": 0.8139,
+    "gradient_boosting": 0.8195
    },
    "models": {
     "logistic_regression": {
-     "precision": 0.739,
-     "recall": 0.5864,
-     "f1": 0.6539,
+     "precision": 0.7371,
+     "recall": 0.5996,
+     "f1": 0.6613,
      "confusion": {
-      "tn": 7590,
-      "fp": 1224,
-      "fn": 2444,
-      "tp": 3465
+      "tn": 7550,
+      "fp": 1264,
+      "fn": 2366,
+      "tp": 3543
      },
-     "pr_auc": 0.7777,
-     "roc_auc": 0.8046,
-     "brier": 0.1705,
-     "calibration_error": 0.0415,
+     "pr_auc": 0.7786,
+     "roc_auc": 0.8079,
+     "brier": 0.1686,
+     "calibration_error": 0.0235,
      "calibration": [
       {
        "from": 0.0,
-       "students": 1851,
-       "predicted": 0.0707,
-       "observed": 0.1064
+       "students": 1412,
+       "predicted": 0.0669,
+       "observed": 0.1041
       },
       {
        "from": 0.1,
-       "students": 3485,
-       "predicted": 0.1478,
-       "observed": 0.19
+       "students": 3172,
+       "predicted": 0.1503,
+       "observed": 0.163
       },
       {
        "from": 0.2,
-       "students": 2259,
-       "predicted": 0.246,
-       "observed": 0.2842
+       "students": 2428,
+       "predicted": 0.2466,
+       "observed": 0.2496
       },
       {
        "from": 0.3,
-       "students": 1402,
-       "predicted": 0.3464,
-       "observed": 0.3595
+       "students": 1684,
+       "predicted": 0.348,
+       "observed": 0.345
       },
       {
        "from": 0.4,
-       "students": 1037,
-       "predicted": 0.4478,
-       "observed": 0.4233
+       "students": 1220,
+       "predicted": 0.4481,
+       "observed": 0.4221
       },
       {
        "from": 0.5,
-       "students": 833,
-       "predicted": 0.5481,
-       "observed": 0.4718
+       "students": 928,
+       "predicted": 0.5479,
+       "observed": 0.5043
       },
       {
        "from": 0.6,
-       "students": 681,
-       "predicted": 0.6476,
-       "observed": 0.5712
+       "students": 796,
+       "predicted": 0.6485,
+       "observed": 0.5666
       },
       {
        "from": 0.7,
-       "students": 706,
-       "predicted": 0.7485,
-       "observed": 0.6586
+       "students": 743,
+       "predicted": 0.7502,
+       "observed": 0.681
       },
       {
        "from": 0.8,
-       "students": 722,
-       "predicted": 0.8524,
-       "observed": 0.7673
+       "students": 808,
+       "predicted": 0.8525,
+       "observed": 0.8168
       },
       {
        "from": 0.9,
-       "students": 1747,
-       "predicted": 0.968,
-       "observed": 0.9525
+       "students": 1532,
+       "predicted": 0.9665,
+       "observed": 0.9517
       }
      ],
      "top_10_percent": {
       "students": 1476,
-      "precision": 0.9519,
-      "recall": 0.2378,
+      "precision": 0.9458,
+      "recall": 0.2362,
       "best_possible_recall": 0.2498
      }
     },
     "gradient_boosting": {
-     "precision": 0.733,
-     "recall": 0.6119,
-     "f1": 0.667,
+     "precision": 0.7212,
+     "recall": 0.6346,
+     "f1": 0.6751,
      "confusion": {
-      "tn": 7497,
-      "fp": 1317,
-      "fn": 2293,
-      "tp": 3616
+      "tn": 7364,
+      "fp": 1450,
+      "fn": 2159,
+      "tp": 3750
      },
-     "pr_auc": 0.7818,
-     "roc_auc": 0.8125,
-     "brier": 0.1681,
-     "calibration_error": 0.0337,
+     "pr_auc": 0.7904,
+     "roc_auc": 0.8174,
+     "brier": 0.1653,
+     "calibration_error": 0.0301,
      "calibration": [
       {
        "from": 0.0,
-       "students": 1691,
-       "predicted": 0.0763,
-       "observed": 0.0852
+       "students": 1191,
+       "predicted": 0.0766,
+       "observed": 0.0638
       },
       {
        "from": 0.1,
-       "students": 3157,
-       "predicted": 0.1455,
-       "observed": 0.1729
+       "students": 3041,
+       "predicted": 0.1499,
+       "observed": 0.1539
       },
       {
        "from": 0.2,
-       "students": 2395,
-       "predicted": 0.2455,
-       "observed": 0.2735
+       "students": 2439,
+       "predicted": 0.2472,
+       "observed": 0.2399
       },
       {
        "from": 0.3,
-       "students": 1406,
-       "predicted": 0.3496,
-       "observed": 0.3314
+       "students": 1573,
+       "predicted": 0.3468,
+       "observed": 0.3299
       },
       {
        "from": 0.4,
-       "students": 1141,
-       "predicted": 0.445,
-       "observed": 0.4224
+       "students": 1279,
+       "predicted": 0.4478,
+       "observed": 0.3995
       },
       {
        "from": 0.5,
-       "students": 884,
-       "predicted": 0.5534,
-       "observed": 0.5045
+       "students": 968,
+       "predicted": 0.5488,
+       "observed": 0.4628
       },
       {
        "from": 0.6,
-       "students": 804,
-       "predicted": 0.6485,
-       "observed": 0.5784
+       "students": 875,
+       "predicted": 0.6515,
+       "observed": 0.544
       },
       {
        "from": 0.7,
-       "students": 753,
-       "predicted": 0.7507,
-       "observed": 0.6534
+       "students": 887,
+       "predicted": 0.7497,
+       "observed": 0.6347
       },
       {
        "from": 0.8,
-       "students": 749,
-       "predicted": 0.849,
-       "observed": 0.729
+       "students": 763,
+       "predicted": 0.8489,
+       "observed": 0.8139
       },
       {
        "from": 0.9,
-       "students": 1743,
-       "predicted": 0.9642,
-       "observed": 0.9564
+       "students": 1707,
+       "predicted": 0.9637,
+       "observed": 0.9619
       }
      ],
      "top_10_percent": {
       "students": 1476,
-      "precision": 0.9444,
-      "recall": 0.2359,
+      "precision": 0.9553,
+      "recall": 0.2386,
       "best_possible_recall": 0.2498
      }
     }
@@ -3206,74 +3130,56 @@
      "tp": 2037
     }
    },
-   "logistic_coefficients": {
-    "missing_count": 1.188,
-    "score_vs_class": -0.777,
-    "days_since_active": 0.26,
-    "materials_vs_class": -0.219,
-    "own_trend": -0.197,
-    "late_rate": 0.182,
-    "missingindicator_late_rate": 0.153,
-    "missingindicator_days_early": 0.153,
-    "activity_rank": -0.126,
-    "missing_rate": -0.117,
-    "clicks_vs_class": 0.114,
-    "days_early": -0.113,
-    "active_days_recent": -0.102,
-    "active_days_average": 0.101,
-    "active_days_last_week": -0.069,
-    "missingindicator_score_vs_class": 0.05
-   },
    "by_module": {
     "logistic_regression": {
      "AAA": {
       "students": 338,
       "at_risk_share": 0.2515,
-      "false_alarm_rate": 0.1937,
-      "missed_rate": 0.4,
-      "roc_auc": 0.7809
+      "false_alarm_rate": 0.2134,
+      "missed_rate": 0.4118,
+      "roc_auc": 0.7741
      },
      "BBB": {
       "students": 2958,
       "at_risk_share": 0.3648,
-      "false_alarm_rate": 0.24,
-      "missed_rate": 0.4541,
-      "roc_auc": 0.7186
+      "false_alarm_rate": 0.1895,
+      "missed_rate": 0.5014,
+      "roc_auc": 0.7245
      },
      "CCC": {
       "students": 3111,
       "at_risk_share": 0.4606,
-      "false_alarm_rate": 0.1883,
-      "missed_rate": 0.3015,
-      "roc_auc": 0.8412
+      "false_alarm_rate": 0.2223,
+      "missed_rate": 0.2547,
+      "roc_auc": 0.8435
      },
      "DDD": {
       "students": 2319,
       "at_risk_share": 0.4524,
-      "false_alarm_rate": 0.0772,
-      "missed_rate": 0.4795,
-      "roc_auc": 0.8277
+      "false_alarm_rate": 0.0921,
+      "missed_rate": 0.4528,
+      "roc_auc": 0.8317
      },
      "EEE": {
       "students": 1558,
       "at_risk_share": 0.3318,
-      "false_alarm_rate": 0.0893,
-      "missed_rate": 0.3462,
-      "roc_auc": 0.8476
+      "false_alarm_rate": 0.1057,
+      "missed_rate": 0.3269,
+      "roc_auc": 0.8544
      },
      "FFF": {
       "students": 2967,
       "at_risk_share": 0.4031,
-      "false_alarm_rate": 0.0954,
-      "missed_rate": 0.4147,
-      "roc_auc": 0.8402
+      "false_alarm_rate": 0.0926,
+      "missed_rate": 0.4114,
+      "roc_auc": 0.8477
      },
      "GGG": {
       "students": 1472,
       "at_risk_share": 0.3736,
-      "false_alarm_rate": 0.0521,
-      "missed_rate": 0.5636,
-      "roc_auc": 0.7559
+      "false_alarm_rate": 0.0976,
+      "missed_rate": 0.5255,
+      "roc_auc": 0.7659
      }
     },
     "gradient_boosting": {
@@ -3281,50 +3187,50 @@
       "students": 338,
       "at_risk_share": 0.2515,
       "false_alarm_rate": 0.2134,
-      "missed_rate": 0.3412,
-      "roc_auc": 0.7862
+      "missed_rate": 0.3176,
+      "roc_auc": 0.797
      },
      "BBB": {
       "students": 2958,
       "at_risk_share": 0.3648,
-      "false_alarm_rate": 0.2656,
-      "missed_rate": 0.4208,
-      "roc_auc": 0.7447
+      "false_alarm_rate": 0.2304,
+      "missed_rate": 0.4347,
+      "roc_auc": 0.7544
      },
      "CCC": {
       "students": 3111,
       "at_risk_share": 0.4606,
-      "false_alarm_rate": 0.2062,
-      "missed_rate": 0.2498,
-      "roc_auc": 0.8524
+      "false_alarm_rate": 0.2646,
+      "missed_rate": 0.2052,
+      "roc_auc": 0.8562
      },
      "DDD": {
       "students": 2319,
       "at_risk_share": 0.4524,
-      "false_alarm_rate": 0.0819,
-      "missed_rate": 0.4604,
-      "roc_auc": 0.8308
+      "false_alarm_rate": 0.1008,
+      "missed_rate": 0.4299,
+      "roc_auc": 0.8359
      },
      "EEE": {
       "students": 1558,
       "at_risk_share": 0.3318,
-      "false_alarm_rate": 0.1037,
-      "missed_rate": 0.323,
-      "roc_auc": 0.8492
+      "false_alarm_rate": 0.1335,
+      "missed_rate": 0.2921,
+      "roc_auc": 0.8561
      },
      "FFF": {
       "students": 2967,
       "at_risk_share": 0.4031,
-      "false_alarm_rate": 0.0915,
-      "missed_rate": 0.4089,
-      "roc_auc": 0.8425
+      "false_alarm_rate": 0.1028,
+      "missed_rate": 0.398,
+      "roc_auc": 0.8477
      },
      "GGG": {
       "students": 1472,
       "at_risk_share": 0.3736,
-      "false_alarm_rate": 0.0477,
-      "missed_rate": 0.5691,
-      "roc_auc": 0.755
+      "false_alarm_rate": 0.0759,
+      "missed_rate": 0.5291,
+      "roc_auc": 0.7718
      }
     }
    },
@@ -3334,55 +3240,55 @@
       "F": {
        "students": 6328,
        "at_risk_share": 0.381,
-       "false_alarm_rate": 0.1598,
-       "missed_rate": 0.467,
-       "roc_auc": 0.7582
+       "false_alarm_rate": 0.1555,
+       "missed_rate": 0.4691,
+       "roc_auc": 0.7625
       },
       "M": {
        "students": 8395,
        "at_risk_share": 0.4167,
-       "false_alarm_rate": 0.1221,
-       "missed_rate": 0.3768,
-       "roc_auc": 0.8373
+       "false_alarm_rate": 0.1338,
+       "missed_rate": 0.3531,
+       "roc_auc": 0.8402
       }
      },
      "age_band": {
       "0-35": {
        "students": 10275,
        "at_risk_share": 0.4204,
-       "false_alarm_rate": 0.1419,
-       "missed_rate": 0.3981,
-       "roc_auc": 0.8101
+       "false_alarm_rate": 0.1486,
+       "missed_rate": 0.3843,
+       "roc_auc": 0.8127
       },
       "35-55": {
        "students": 4341,
        "at_risk_share": 0.3584,
-       "false_alarm_rate": 0.1329,
-       "missed_rate": 0.4569,
-       "roc_auc": 0.7871
+       "false_alarm_rate": 0.1325,
+       "missed_rate": 0.4454,
+       "roc_auc": 0.7922
       },
       "55<=": {
        "students": 107,
        "at_risk_share": 0.3084,
-       "false_alarm_rate": 0.1216,
+       "false_alarm_rate": 0.1351,
        "missed_rate": 0.3939,
-       "roc_auc": 0.8501
+       "roc_auc": 0.8432
       }
      },
      "disability": {
       "no": {
        "students": 13366,
        "at_risk_share": 0.3918,
-       "false_alarm_rate": 0.1365,
-       "missed_rate": 0.4189,
-       "roc_auc": 0.8046
+       "false_alarm_rate": 0.1415,
+       "missed_rate": 0.4018,
+       "roc_auc": 0.8083
       },
       "yes": {
        "students": 1357,
        "at_risk_share": 0.4952,
        "false_alarm_rate": 0.1664,
-       "missed_rate": 0.372,
-       "roc_auc": 0.7984
+       "missed_rate": 0.3899,
+       "roc_auc": 0.7994
       }
      }
     },
@@ -3391,233 +3297,233 @@
       "F": {
        "students": 6328,
        "at_risk_share": 0.381,
-       "false_alarm_rate": 0.1726,
-       "missed_rate": 0.4471,
-       "roc_auc": 0.7681
+       "false_alarm_rate": 0.1764,
+       "missed_rate": 0.433,
+       "roc_auc": 0.7764
       },
       "M": {
        "students": 8395,
        "at_risk_share": 0.4167,
-       "false_alarm_rate": 0.1309,
-       "missed_rate": 0.3473,
-       "roc_auc": 0.844
+       "false_alarm_rate": 0.155,
+       "missed_rate": 0.3188,
+       "roc_auc": 0.8454
       }
      },
      "age_band": {
       "0-35": {
        "students": 10275,
        "at_risk_share": 0.4204,
-       "false_alarm_rate": 0.1513,
-       "missed_rate": 0.3766,
-       "roc_auc": 0.8172
+       "false_alarm_rate": 0.1706,
+       "missed_rate": 0.3495,
+       "roc_auc": 0.8218
       },
       "35-55": {
        "students": 4341,
        "at_risk_share": 0.3584,
-       "false_alarm_rate": 0.1461,
-       "missed_rate": 0.4197,
-       "roc_auc": 0.797
+       "false_alarm_rate": 0.1526,
+       "missed_rate": 0.4081,
+       "roc_auc": 0.8029
       },
       "55<=": {
        "students": 107,
        "at_risk_share": 0.3084,
        "false_alarm_rate": 0.1216,
-       "missed_rate": 0.3939,
-       "roc_auc": 0.8608
+       "missed_rate": 0.4242,
+       "roc_auc": 0.8493
       }
      },
      "disability": {
       "no": {
        "students": 13366,
        "at_risk_share": 0.3918,
-       "false_alarm_rate": 0.1471,
-       "missed_rate": 0.3924,
-       "roc_auc": 0.8124
+       "false_alarm_rate": 0.1639,
+       "missed_rate": 0.3678,
+       "roc_auc": 0.8176
       },
       "yes": {
        "students": 1357,
        "at_risk_share": 0.4952,
-       "false_alarm_rate": 0.1766,
-       "missed_rate": 0.3542,
-       "roc_auc": 0.8066
+       "false_alarm_rate": 0.1723,
+       "missed_rate": 0.3467,
+       "roc_auc": 0.8109
       }
      }
     }
    }
   },
   "11": {
-   "train_students": 10047,
+   "train_students": 9886,
    "test_students": 14587,
-   "train_at_risk_share": 0.4091,
+   "train_at_risk_share": 0.41,
    "test_at_risk_share": 0.3958,
    "cv_pr_auc_2013": {
-    "logistic_regression": 0.8145,
-    "gradient_boosting": 0.8202
+    "logistic_regression": 0.815,
+    "gradient_boosting": 0.8214
    },
    "models": {
     "logistic_regression": {
-     "precision": 0.7311,
-     "recall": 0.6194,
-     "f1": 0.6707,
+     "precision": 0.7348,
+     "recall": 0.6075,
+     "f1": 0.6651,
      "confusion": {
-      "tn": 7499,
-      "fp": 1315,
-      "fn": 2197,
-      "tp": 3576
+      "tn": 7548,
+      "fp": 1266,
+      "fn": 2266,
+      "tp": 3507
      },
-     "pr_auc": 0.7854,
-     "roc_auc": 0.8134,
-     "brier": 0.1655,
-     "calibration_error": 0.0338,
+     "pr_auc": 0.784,
+     "roc_auc": 0.8155,
+     "brier": 0.1643,
+     "calibration_error": 0.0234,
      "calibration": [
       {
        "from": 0.0,
-       "students": 1656,
-       "predicted": 0.0703,
-       "observed": 0.0918
+       "students": 1731,
+       "predicted": 0.0676,
+       "observed": 0.0884
       },
       {
        "from": 0.1,
-       "students": 3378,
-       "predicted": 0.1484,
-       "observed": 0.1729
+       "students": 3137,
+       "predicted": 0.1485,
+       "observed": 0.1686
       },
       {
        "from": 0.2,
-       "students": 2156,
-       "predicted": 0.2456,
-       "observed": 0.2532
+       "students": 2184,
+       "predicted": 0.2461,
+       "observed": 0.2505
       },
       {
        "from": 0.3,
-       "students": 1414,
-       "predicted": 0.3482,
-       "observed": 0.3437
+       "students": 1569,
+       "predicted": 0.3476,
+       "observed": 0.327
       },
       {
        "from": 0.4,
-       "students": 1092,
-       "predicted": 0.4478,
-       "observed": 0.3929
+       "students": 1193,
+       "predicted": 0.4481,
+       "observed": 0.4392
       },
       {
        "from": 0.5,
-       "students": 933,
-       "predicted": 0.5489,
-       "observed": 0.4973
+       "students": 965,
+       "predicted": 0.5483,
+       "observed": 0.4798
       },
       {
        "from": 0.6,
-       "students": 767,
-       "predicted": 0.6483,
-       "observed": 0.5306
+       "students": 834,
+       "predicted": 0.6498,
+       "observed": 0.5779
       },
       {
        "from": 0.7,
-       "students": 693,
-       "predicted": 0.7508,
-       "observed": 0.6392
+       "students": 747,
+       "predicted": 0.7503,
+       "observed": 0.6827
       },
       {
        "from": 0.8,
-       "students": 661,
-       "predicted": 0.8491,
-       "observed": 0.764
+       "students": 760,
+       "predicted": 0.8526,
+       "observed": 0.8395
       },
       {
        "from": 0.9,
-       "students": 1837,
-       "predicted": 0.9677,
-       "observed": 0.9565
+       "students": 1467,
+       "predicted": 0.9661,
+       "observed": 0.9639
       }
      ],
      "top_10_percent": {
       "students": 1466,
-      "precision": 0.9529,
-      "recall": 0.242,
+      "precision": 0.9488,
+      "recall": 0.2409,
       "best_possible_recall": 0.2539
      }
     },
     "gradient_boosting": {
-     "precision": 0.719,
-     "recall": 0.6378,
-     "f1": 0.676,
+     "precision": 0.7184,
+     "recall": 0.6496,
+     "f1": 0.6823,
      "confusion": {
-      "tn": 7375,
-      "fp": 1439,
-      "fn": 2091,
-      "tp": 3682
+      "tn": 7344,
+      "fp": 1470,
+      "fn": 2023,
+      "tp": 3750
      },
-     "pr_auc": 0.7879,
-     "roc_auc": 0.8189,
-     "brier": 0.1641,
-     "calibration_error": 0.0294,
+     "pr_auc": 0.7957,
+     "roc_auc": 0.8251,
+     "brier": 0.1616,
+     "calibration_error": 0.0322,
      "calibration": [
       {
        "from": 0.0,
-       "students": 1595,
-       "predicted": 0.0772,
-       "observed": 0.0759
+       "students": 1365,
+       "predicted": 0.0778,
+       "observed": 0.0564
       },
       {
        "from": 0.1,
-       "students": 3407,
-       "predicted": 0.1459,
-       "observed": 0.1638
+       "students": 3177,
+       "predicted": 0.1475,
+       "observed": 0.1486
       },
       {
        "from": 0.2,
-       "students": 1951,
-       "predicted": 0.2453,
-       "observed": 0.2506
+       "students": 2069,
+       "predicted": 0.2459,
+       "observed": 0.2426
       },
       {
        "from": 0.3,
-       "students": 1375,
-       "predicted": 0.3488,
-       "observed": 0.328
+       "students": 1465,
+       "predicted": 0.3484,
+       "observed": 0.3058
       },
       {
        "from": 0.4,
-       "students": 1138,
-       "predicted": 0.4462,
-       "observed": 0.4148
+       "students": 1291,
+       "predicted": 0.4498,
+       "observed": 0.4059
       },
       {
        "from": 0.5,
-       "students": 1044,
-       "predicted": 0.5501,
-       "observed": 0.5038
+       "students": 1006,
+       "predicted": 0.5479,
+       "observed": 0.4722
       },
       {
        "from": 0.6,
-       "students": 898,
-       "predicted": 0.6506,
-       "observed": 0.5122
+       "students": 915,
+       "predicted": 0.6502,
+       "observed": 0.5388
       },
       {
        "from": 0.7,
-       "students": 884,
-       "predicted": 0.749,
-       "observed": 0.6867
+       "students": 896,
+       "predicted": 0.7482,
+       "observed": 0.6328
       },
       {
        "from": 0.8,
-       "students": 614,
-       "predicted": 0.8447,
-       "observed": 0.759
+       "students": 838,
+       "predicted": 0.8521,
+       "observed": 0.8258
       },
       {
        "from": 0.9,
-       "students": 1681,
-       "predicted": 0.9718,
-       "observed": 0.9655
+       "students": 1565,
+       "predicted": 0.968,
+       "observed": 0.9732
       }
      ],
      "top_10_percent": {
       "students": 1466,
-      "precision": 0.9407,
-      "recall": 0.2389,
+      "precision": 0.9638,
+      "recall": 0.2448,
       "best_possible_recall": 0.2539
      }
     }
@@ -3633,125 +3539,107 @@
      "tp": 2335
     }
    },
-   "logistic_coefficients": {
-    "missing_count": 0.876,
-    "score_vs_class": -0.762,
-    "missing_rate": 0.282,
-    "days_since_active": 0.207,
-    "late_rate": 0.198,
-    "clicks_vs_class": -0.188,
-    "materials_vs_class": -0.184,
-    "active_days_recent": -0.175,
-    "missingindicator_late_rate": 0.166,
-    "missingindicator_days_early": 0.166,
-    "missingindicator_score_vs_class": -0.163,
-    "active_days_average": 0.111,
-    "days_early": -0.098,
-    "own_trend": -0.034,
-    "activity_rank": -0.013,
-    "active_days_last_week": 0.009
-   },
    "by_module": {
     "logistic_regression": {
      "AAA": {
       "students": 336,
       "at_risk_share": 0.247,
-      "false_alarm_rate": 0.2174,
+      "false_alarm_rate": 0.2213,
       "missed_rate": 0.3976,
-      "roc_auc": 0.7753
+      "roc_auc": 0.7655
      },
      "BBB": {
       "students": 2944,
       "at_risk_share": 0.3618,
-      "false_alarm_rate": 0.2139,
-      "missed_rate": 0.4516,
-      "roc_auc": 0.7331
+      "false_alarm_rate": 0.1911,
+      "missed_rate": 0.5033,
+      "roc_auc": 0.7301
      },
      "CCC": {
       "students": 3069,
       "at_risk_share": 0.4532,
-      "false_alarm_rate": 0.236,
-      "missed_rate": 0.2638,
-      "roc_auc": 0.8337
+      "false_alarm_rate": 0.2324,
+      "missed_rate": 0.2631,
+      "roc_auc": 0.8426
      },
      "DDD": {
       "students": 2294,
       "at_risk_share": 0.4464,
-      "false_alarm_rate": 0.0976,
-      "missed_rate": 0.3828,
-      "roc_auc": 0.8522
+      "false_alarm_rate": 0.0858,
+      "missed_rate": 0.4189,
+      "roc_auc": 0.8552
      },
      "EEE": {
       "students": 1536,
       "at_risk_share": 0.3223,
-      "false_alarm_rate": 0.0826,
-      "missed_rate": 0.3758,
-      "roc_auc": 0.8368
+      "false_alarm_rate": 0.0855,
+      "missed_rate": 0.3616,
+      "roc_auc": 0.8455
      },
      "FFF": {
       "students": 2946,
       "at_risk_share": 0.3988,
-      "false_alarm_rate": 0.0909,
-      "missed_rate": 0.3991,
-      "roc_auc": 0.8501
+      "false_alarm_rate": 0.0898,
+      "missed_rate": 0.4043,
+      "roc_auc": 0.855
      },
      "GGG": {
       "students": 1462,
       "at_risk_share": 0.3694,
-      "false_alarm_rate": 0.0987,
-      "missed_rate": 0.4981,
-      "roc_auc": 0.7847
+      "false_alarm_rate": 0.1128,
+      "missed_rate": 0.4593,
+      "roc_auc": 0.798
      }
     },
     "gradient_boosting": {
      "AAA": {
       "students": 336,
       "at_risk_share": 0.247,
-      "false_alarm_rate": 0.2292,
+      "false_alarm_rate": 0.2213,
       "missed_rate": 0.3855,
-      "roc_auc": 0.7915
+      "roc_auc": 0.7877
      },
      "BBB": {
       "students": 2944,
       "at_risk_share": 0.3618,
-      "false_alarm_rate": 0.2645,
-      "missed_rate": 0.3972,
-      "roc_auc": 0.7528
+      "false_alarm_rate": 0.2342,
+      "missed_rate": 0.4103,
+      "roc_auc": 0.7604
      },
      "CCC": {
       "students": 3069,
       "at_risk_share": 0.4532,
-      "false_alarm_rate": 0.2271,
-      "missed_rate": 0.243,
-      "roc_auc": 0.8414
+      "false_alarm_rate": 0.2765,
+      "missed_rate": 0.197,
+      "roc_auc": 0.8529
      },
      "DDD": {
       "students": 2294,
       "at_risk_share": 0.4464,
-      "false_alarm_rate": 0.0898,
-      "missed_rate": 0.4141,
-      "roc_auc": 0.8479
+      "false_alarm_rate": 0.0913,
+      "missed_rate": 0.3936,
+      "roc_auc": 0.8573
      },
      "EEE": {
       "students": 1536,
       "at_risk_share": 0.3223,
-      "false_alarm_rate": 0.097,
-      "missed_rate": 0.3434,
-      "roc_auc": 0.8429
+      "false_alarm_rate": 0.1037,
+      "missed_rate": 0.3232,
+      "roc_auc": 0.8527
      },
      "FFF": {
       "students": 2946,
       "at_risk_share": 0.3988,
-      "false_alarm_rate": 0.109,
-      "missed_rate": 0.383,
-      "roc_auc": 0.849
+      "false_alarm_rate": 0.1073,
+      "missed_rate": 0.3915,
+      "roc_auc": 0.8535
      },
      "GGG": {
       "students": 1462,
       "at_risk_share": 0.3694,
-      "false_alarm_rate": 0.103,
-      "missed_rate": 0.4704,
-      "roc_auc": 0.7901
+      "false_alarm_rate": 0.1041,
+      "missed_rate": 0.4759,
+      "roc_auc": 0.7985
      }
     }
    },
@@ -3761,55 +3649,55 @@
       "F": {
        "students": 6273,
        "at_risk_share": 0.3756,
-       "false_alarm_rate": 0.1682,
-       "missed_rate": 0.4338,
-       "roc_auc": 0.7734
+       "false_alarm_rate": 0.1603,
+       "missed_rate": 0.4529,
+       "roc_auc": 0.7743
       },
       "M": {
        "students": 8314,
        "at_risk_share": 0.411,
-       "false_alarm_rate": 0.134,
-       "missed_rate": 0.3439,
-       "roc_auc": 0.8426
+       "false_alarm_rate": 0.1303,
+       "missed_rate": 0.3509,
+       "roc_auc": 0.8457
       }
      },
      "age_band": {
       "0-35": {
        "students": 10174,
        "at_risk_share": 0.4147,
-       "false_alarm_rate": 0.1501,
-       "missed_rate": 0.3605,
-       "roc_auc": 0.82
+       "false_alarm_rate": 0.1491,
+       "missed_rate": 0.3757,
+       "roc_auc": 0.8219
       },
       "35-55": {
        "students": 4307,
        "at_risk_share": 0.3534,
-       "false_alarm_rate": 0.1479,
-       "missed_rate": 0.4356,
-       "roc_auc": 0.794
+       "false_alarm_rate": 0.1325,
+       "missed_rate": 0.4389,
+       "roc_auc": 0.7971
       },
       "55<=": {
        "students": 106,
        "at_risk_share": 0.3019,
        "false_alarm_rate": 0.1216,
        "missed_rate": 0.4062,
-       "roc_auc": 0.8311
+       "roc_auc": 0.8243
       }
      },
      "disability": {
       "no": {
        "students": 13244,
        "at_risk_share": 0.3862,
-       "false_alarm_rate": 0.1457,
-       "missed_rate": 0.3849,
-       "roc_auc": 0.8131
+       "false_alarm_rate": 0.1401,
+       "missed_rate": 0.3943,
+       "roc_auc": 0.8157
       },
       "yes": {
        "students": 1343,
        "at_risk_share": 0.4899,
-       "false_alarm_rate": 0.1912,
-       "missed_rate": 0.3465,
-       "roc_auc": 0.8096
+       "false_alarm_rate": 0.1854,
+       "missed_rate": 0.3784,
+       "roc_auc": 0.8099
       }
      }
     },
@@ -3818,233 +3706,233 @@
       "F": {
        "students": 6273,
        "at_risk_share": 0.3756,
-       "false_alarm_rate": 0.1915,
-       "missed_rate": 0.4075,
-       "roc_auc": 0.78
+       "false_alarm_rate": 0.1871,
+       "missed_rate": 0.4066,
+       "roc_auc": 0.7881
       },
       "M": {
        "students": 8314,
        "at_risk_share": 0.411,
-       "false_alarm_rate": 0.1407,
-       "missed_rate": 0.331,
-       "roc_auc": 0.8469
+       "false_alarm_rate": 0.1505,
+       "missed_rate": 0.3117,
+       "roc_auc": 0.8509
       }
      },
      "age_band": {
       "0-35": {
        "students": 10174,
        "at_risk_share": 0.4147,
-       "false_alarm_rate": 0.1634,
-       "missed_rate": 0.3456,
-       "roc_auc": 0.8257
+       "false_alarm_rate": 0.1706,
+       "missed_rate": 0.3335,
+       "roc_auc": 0.8311
       },
       "35-55": {
        "students": 4307,
        "at_risk_share": 0.3534,
-       "false_alarm_rate": 0.1641,
-       "missed_rate": 0.4074,
-       "roc_auc": 0.7996
+       "false_alarm_rate": 0.1594,
+       "missed_rate": 0.3968,
+       "roc_auc": 0.8077
       },
       "55<=": {
        "students": 106,
        "at_risk_share": 0.3019,
-       "false_alarm_rate": 0.1216,
-       "missed_rate": 0.4062,
-       "roc_auc": 0.8421
+       "false_alarm_rate": 0.1351,
+       "missed_rate": 0.375,
+       "roc_auc": 0.8404
       }
      },
      "disability": {
       "no": {
        "students": 13244,
        "at_risk_share": 0.3862,
-       "false_alarm_rate": 0.1598,
-       "missed_rate": 0.3675,
-       "roc_auc": 0.8186
+       "false_alarm_rate": 0.1643,
+       "missed_rate": 0.3543,
+       "roc_auc": 0.8249
       },
       "yes": {
        "students": 1343,
        "at_risk_share": 0.4899,
-       "false_alarm_rate": 0.2044,
+       "false_alarm_rate": 0.1956,
        "missed_rate": 0.3207,
-       "roc_auc": 0.815
+       "roc_auc": 0.822
       }
      }
     }
    }
   },
   "12": {
-   "train_students": 10002,
+   "train_students": 9837,
    "test_students": 14504,
-   "train_at_risk_share": 0.406,
+   "train_at_risk_share": 0.407,
    "test_at_risk_share": 0.3922,
    "cv_pr_auc_2013": {
-    "logistic_regression": 0.8211,
-    "gradient_boosting": 0.8262
+    "logistic_regression": 0.8209,
+    "gradient_boosting": 0.8278
    },
    "models": {
     "logistic_regression": {
-     "precision": 0.7084,
-     "recall": 0.6312,
-     "f1": 0.6676,
+     "precision": 0.7523,
+     "recall": 0.6012,
+     "f1": 0.6683,
      "confusion": {
-      "tn": 7337,
-      "fp": 1478,
-      "fn": 2098,
-      "tp": 3591
+      "tn": 7689,
+      "fp": 1126,
+      "fn": 2269,
+      "tp": 3420
      },
-     "pr_auc": 0.7799,
-     "roc_auc": 0.8083,
-     "brier": 0.1687,
-     "calibration_error": 0.0534,
+     "pr_auc": 0.7905,
+     "roc_auc": 0.8214,
+     "brier": 0.1604,
+     "calibration_error": 0.0208,
      "calibration": [
       {
        "from": 0.0,
-       "students": 2086,
-       "predicted": 0.0653,
-       "observed": 0.0992
+       "students": 2087,
+       "predicted": 0.0651,
+       "observed": 0.0958
       },
       {
        "from": 0.1,
-       "students": 2977,
-       "predicted": 0.1471,
-       "observed": 0.1861
+       "students": 3112,
+       "predicted": 0.1476,
+       "observed": 0.1684
       },
       {
        "from": 0.2,
-       "students": 1867,
-       "predicted": 0.2476,
-       "observed": 0.2651
+       "students": 2051,
+       "predicted": 0.2457,
+       "observed": 0.2516
       },
       {
        "from": 0.3,
-       "students": 1419,
+       "students": 1556,
        "predicted": 0.3471,
-       "observed": 0.3058
+       "observed": 0.3464
       },
       {
        "from": 0.4,
-       "students": 1086,
-       "predicted": 0.4485,
-       "observed": 0.3757
+       "students": 1152,
+       "predicted": 0.4484,
+       "observed": 0.4253
       },
       {
        "from": 0.5,
-       "students": 968,
-       "predicted": 0.548,
-       "observed": 0.4556
+       "students": 893,
+       "predicted": 0.5471,
+       "observed": 0.5006
       },
       {
        "from": 0.6,
-       "students": 782,
-       "predicted": 0.6491,
-       "observed": 0.5026
+       "students": 783,
+       "predicted": 0.6503,
+       "observed": 0.5964
       },
       {
        "from": 0.7,
-       "students": 736,
-       "predicted": 0.7497,
-       "observed": 0.6019
+       "students": 724,
+       "predicted": 0.7482,
+       "observed": 0.7113
       },
       {
        "from": 0.8,
-       "students": 675,
-       "predicted": 0.8508,
-       "observed": 0.7333
+       "students": 737,
+       "predicted": 0.8524,
+       "observed": 0.8399
       },
       {
        "from": 0.9,
-       "students": 1908,
-       "predicted": 0.9664,
-       "observed": 0.9534
+       "students": 1409,
+       "predicted": 0.9645,
+       "observed": 0.9737
       }
      ],
      "top_10_percent": {
       "students": 1456,
-      "precision": 0.9519,
-      "recall": 0.2436,
+      "precision": 0.9499,
+      "recall": 0.2431,
       "best_possible_recall": 0.2559
      }
     },
     "gradient_boosting": {
-     "precision": 0.715,
-     "recall": 0.6535,
-     "f1": 0.6829,
+     "precision": 0.7231,
+     "recall": 0.6558,
+     "f1": 0.6878,
      "confusion": {
-      "tn": 7333,
-      "fp": 1482,
-      "fn": 1971,
-      "tp": 3718
+      "tn": 7386,
+      "fp": 1429,
+      "fn": 1958,
+      "tp": 3731
      },
-     "pr_auc": 0.7974,
-     "roc_auc": 0.8239,
-     "brier": 0.1607,
-     "calibration_error": 0.0364,
+     "pr_auc": 0.8022,
+     "roc_auc": 0.8319,
+     "brier": 0.1576,
+     "calibration_error": 0.0313,
      "calibration": [
       {
        "from": 0.0,
-       "students": 1614,
+       "students": 1511,
        "predicted": 0.0766,
-       "observed": 0.0787
+       "observed": 0.0622
       },
       {
        "from": 0.1,
-       "students": 3490,
-       "predicted": 0.1469,
-       "observed": 0.1607
+       "students": 3222,
+       "predicted": 0.1466,
+       "observed": 0.1437
       },
       {
        "from": 0.2,
-       "students": 1823,
-       "predicted": 0.2453,
-       "observed": 0.2551
+       "students": 1980,
+       "predicted": 0.2465,
+       "observed": 0.2384
       },
       {
        "from": 0.3,
-       "students": 1212,
-       "predicted": 0.3475,
-       "observed": 0.3152
+       "students": 1448,
+       "predicted": 0.3481,
+       "observed": 0.3128
       },
       {
        "from": 0.4,
-       "students": 1165,
-       "predicted": 0.4502,
-       "observed": 0.3742
+       "students": 1183,
+       "predicted": 0.4484,
+       "observed": 0.4024
       },
       {
        "from": 0.5,
-       "students": 996,
-       "predicted": 0.5508,
-       "observed": 0.4367
+       "students": 976,
+       "predicted": 0.5477,
+       "observed": 0.4559
       },
       {
        "from": 0.6,
-       "students": 960,
-       "predicted": 0.6461,
-       "observed": 0.5167
+       "students": 942,
+       "predicted": 0.6502,
+       "observed": 0.5594
       },
       {
        "from": 0.7,
-       "students": 840,
-       "predicted": 0.7483,
-       "observed": 0.656
+       "students": 842,
+       "predicted": 0.7493,
+       "observed": 0.6283
       },
       {
        "from": 0.8,
-       "students": 648,
-       "predicted": 0.8497,
-       "observed": 0.8318
+       "students": 867,
+       "predicted": 0.8516,
+       "observed": 0.8443
       },
       {
        "from": 0.9,
-       "students": 1756,
-       "predicted": 0.9645,
-       "observed": 0.9664
+       "students": 1533,
+       "predicted": 0.9655,
+       "observed": 0.9772
       }
      ],
      "top_10_percent": {
       "students": 1456,
-      "precision": 0.9554,
-      "recall": 0.2445,
+      "precision": 0.9609,
+      "recall": 0.2459,
       "best_possible_recall": 0.2559
      }
     }
@@ -4060,125 +3948,107 @@
      "tp": 2840
     }
    },
-   "logistic_coefficients": {
-    "score_vs_class": -0.758,
-    "missing_count": 0.709,
-    "missing_rate": 0.571,
-    "clicks_vs_class": -0.537,
-    "missingindicator_score_vs_class": -0.219,
-    "own_trend": 0.217,
-    "active_days_recent": -0.199,
-    "days_since_active": 0.19,
-    "materials_vs_class": -0.184,
-    "activity_rank": 0.183,
-    "late_rate": 0.156,
-    "missingindicator_late_rate": 0.139,
-    "missingindicator_days_early": 0.139,
-    "days_early": -0.087,
-    "active_days_last_week": 0.066,
-    "active_days_average": -0.012
-   },
    "by_module": {
     "logistic_regression": {
      "AAA": {
       "students": 335,
       "at_risk_share": 0.2448,
-      "false_alarm_rate": 0.1739,
-      "missed_rate": 0.4268,
-      "roc_auc": 0.7651
+      "false_alarm_rate": 0.17,
+      "missed_rate": 0.4878,
+      "roc_auc": 0.7622
      },
      "BBB": {
       "students": 2927,
       "at_risk_share": 0.358,
-      "false_alarm_rate": 0.3917,
-      "missed_rate": 0.3187,
-      "roc_auc": 0.7288
+      "false_alarm_rate": 0.2241,
+      "missed_rate": 0.4179,
+      "roc_auc": 0.7449
      },
      "CCC": {
       "students": 3054,
       "at_risk_share": 0.4506,
-      "false_alarm_rate": 0.1657,
-      "missed_rate": 0.3074,
-      "roc_auc": 0.8477
+      "false_alarm_rate": 0.1776,
+      "missed_rate": 0.2972,
+      "roc_auc": 0.8485
      },
      "DDD": {
       "students": 2281,
       "at_risk_share": 0.4428,
-      "false_alarm_rate": 0.0661,
-      "missed_rate": 0.4317,
-      "roc_auc": 0.8556
+      "false_alarm_rate": 0.0645,
+      "missed_rate": 0.4554,
+      "roc_auc": 0.8554
      },
      "EEE": {
       "students": 1530,
       "at_risk_share": 0.3196,
-      "false_alarm_rate": 0.0663,
-      "missed_rate": 0.3579,
-      "roc_auc": 0.8575
+      "false_alarm_rate": 0.0644,
+      "missed_rate": 0.3701,
+      "roc_auc": 0.8581
      },
      "FFF": {
       "students": 2920,
       "at_risk_share": 0.3935,
-      "false_alarm_rate": 0.0841,
-      "missed_rate": 0.4012,
-      "roc_auc": 0.8529
+      "false_alarm_rate": 0.0678,
+      "missed_rate": 0.4317,
+      "roc_auc": 0.8589
      },
      "GGG": {
       "students": 1457,
       "at_risk_share": 0.3672,
-      "false_alarm_rate": 0.128,
-      "missed_rate": 0.4374,
-      "roc_auc": 0.7899
+      "false_alarm_rate": 0.103,
+      "missed_rate": 0.4579,
+      "roc_auc": 0.8028
      }
     },
     "gradient_boosting": {
      "AAA": {
       "students": 335,
       "at_risk_share": 0.2448,
-      "false_alarm_rate": 0.17,
-      "missed_rate": 0.4512,
-      "roc_auc": 0.7936
+      "false_alarm_rate": 0.1621,
+      "missed_rate": 0.4024,
+      "roc_auc": 0.7848
      },
      "BBB": {
       "students": 2927,
       "at_risk_share": 0.358,
-      "false_alarm_rate": 0.3252,
-      "missed_rate": 0.3082,
-      "roc_auc": 0.762
+      "false_alarm_rate": 0.2586,
+      "missed_rate": 0.3511,
+      "roc_auc": 0.7767
      },
      "CCC": {
       "students": 3054,
       "at_risk_share": 0.4506,
-      "false_alarm_rate": 0.2056,
-      "missed_rate": 0.2493,
-      "roc_auc": 0.8519
+      "false_alarm_rate": 0.2628,
+      "missed_rate": 0.2057,
+      "roc_auc": 0.8572
      },
      "DDD": {
       "students": 2281,
       "at_risk_share": 0.4428,
-      "false_alarm_rate": 0.0724,
-      "missed_rate": 0.4257,
-      "roc_auc": 0.8533
+      "false_alarm_rate": 0.0858,
+      "missed_rate": 0.4069,
+      "roc_auc": 0.8582
      },
      "EEE": {
       "students": 1530,
       "at_risk_share": 0.3196,
-      "false_alarm_rate": 0.0788,
-      "missed_rate": 0.3415,
-      "roc_auc": 0.8644
+      "false_alarm_rate": 0.098,
+      "missed_rate": 0.317,
+      "roc_auc": 0.8695
      },
      "FFF": {
       "students": 2920,
       "at_risk_share": 0.3935,
-      "false_alarm_rate": 0.118,
-      "missed_rate": 0.369,
-      "roc_auc": 0.8484
+      "false_alarm_rate": 0.0875,
+      "missed_rate": 0.4003,
+      "roc_auc": 0.8581
      },
      "GGG": {
       "students": 1457,
       "at_risk_share": 0.3672,
-      "false_alarm_rate": 0.1085,
-      "missed_rate": 0.4617,
-      "roc_auc": 0.7992
+      "false_alarm_rate": 0.103,
+      "missed_rate": 0.4636,
+      "roc_auc": 0.7998
      }
     }
    },
@@ -4188,55 +4058,55 @@
       "F": {
        "students": 6241,
        "at_risk_share": 0.3724,
-       "false_alarm_rate": 0.2369,
-       "missed_rate": 0.3787,
-       "roc_auc": 0.7621
+       "false_alarm_rate": 0.1583,
+       "missed_rate": 0.4277,
+       "roc_auc": 0.7827
       },
       "M": {
        "students": 8263,
        "at_risk_share": 0.4072,
-       "false_alarm_rate": 0.1123,
-       "missed_rate": 0.362,
-       "roc_auc": 0.8463
+       "false_alarm_rate": 0.1033,
+       "missed_rate": 0.3789,
+       "roc_auc": 0.8503
       }
      },
      "age_band": {
       "0-35": {
        "students": 10118,
        "at_risk_share": 0.4114,
-       "false_alarm_rate": 0.1701,
-       "missed_rate": 0.3502,
-       "roc_auc": 0.8177
+       "false_alarm_rate": 0.134,
+       "missed_rate": 0.3807,
+       "roc_auc": 0.8284
       },
       "35-55": {
        "students": 4281,
        "at_risk_share": 0.3492,
-       "false_alarm_rate": 0.1637,
-       "missed_rate": 0.4201,
-       "roc_auc": 0.7822
+       "false_alarm_rate": 0.1141,
+       "missed_rate": 0.4468,
+       "roc_auc": 0.8014
       },
       "55<=": {
        "students": 105,
        "at_risk_share": 0.2952,
-       "false_alarm_rate": 0.1216,
-       "missed_rate": 0.3871,
-       "roc_auc": 0.8348
+       "false_alarm_rate": 0.1351,
+       "missed_rate": 0.5161,
+       "roc_auc": 0.8187
       }
      },
      "disability": {
       "no": {
        "students": 13170,
        "at_risk_share": 0.3827,
-       "false_alarm_rate": 0.1649,
-       "missed_rate": 0.3724,
-       "roc_auc": 0.807
+       "false_alarm_rate": 0.1255,
+       "missed_rate": 0.4016,
+       "roc_auc": 0.8211
       },
       "yes": {
        "students": 1334,
        "at_risk_share": 0.4865,
-       "false_alarm_rate": 0.2,
-       "missed_rate": 0.3405,
-       "roc_auc": 0.8134
+       "false_alarm_rate": 0.1547,
+       "missed_rate": 0.3775,
+       "roc_auc": 0.8199
       }
      }
     },
@@ -4245,233 +4115,233 @@
       "F": {
        "students": 6241,
        "at_risk_share": 0.3724,
-       "false_alarm_rate": 0.2111,
-       "missed_rate": 0.3709,
-       "roc_auc": 0.7856
+       "false_alarm_rate": 0.1902,
+       "missed_rate": 0.3778,
+       "roc_auc": 0.7965
       },
       "M": {
        "students": 8263,
        "at_risk_share": 0.4072,
-       "false_alarm_rate": 0.1337,
-       "missed_rate": 0.3296,
-       "roc_auc": 0.8521
+       "false_alarm_rate": 0.1396,
+       "missed_rate": 0.321,
+       "roc_auc": 0.857
       }
      },
      "age_band": {
       "0-35": {
        "students": 10118,
        "at_risk_share": 0.4114,
-       "false_alarm_rate": 0.1708,
-       "missed_rate": 0.3315,
-       "roc_auc": 0.8301
+       "false_alarm_rate": 0.1657,
+       "missed_rate": 0.325,
+       "roc_auc": 0.8378
       },
       "35-55": {
        "students": 4281,
        "at_risk_share": 0.3492,
-       "false_alarm_rate": 0.163,
-       "missed_rate": 0.3873,
-       "roc_auc": 0.8055
+       "false_alarm_rate": 0.1547,
+       "missed_rate": 0.3973,
+       "roc_auc": 0.8145
       },
       "55<=": {
        "students": 105,
        "at_risk_share": 0.2952,
        "false_alarm_rate": 0.1486,
-       "missed_rate": 0.3871,
-       "roc_auc": 0.8357
+       "missed_rate": 0.3548,
+       "roc_auc": 0.8418
       }
      },
      "disability": {
       "no": {
        "students": 13170,
        "at_risk_share": 0.3827,
-       "false_alarm_rate": 0.164,
-       "missed_rate": 0.3504,
-       "roc_auc": 0.8237
+       "false_alarm_rate": 0.1588,
+       "missed_rate": 0.3478,
+       "roc_auc": 0.8316
       },
       "yes": {
        "students": 1334,
        "at_risk_share": 0.4865,
-       "false_alarm_rate": 0.2175,
+       "false_alarm_rate": 0.2015,
        "missed_rate": 0.3159,
-       "roc_auc": 0.8182
+       "roc_auc": 0.83
       }
      }
     }
    }
   },
   "13": {
-   "train_students": 9955,
+   "train_students": 9785,
    "test_students": 14416,
-   "train_at_risk_share": 0.4028,
+   "train_at_risk_share": 0.4039,
    "test_at_risk_share": 0.3885,
    "cv_pr_auc_2013": {
-    "logistic_regression": 0.8251,
-    "gradient_boosting": 0.839
+    "logistic_regression": 0.8323,
+    "gradient_boosting": 0.8397
    },
    "models": {
     "logistic_regression": {
-     "precision": 0.7836,
-     "recall": 0.5888,
-     "f1": 0.6724,
+     "precision": 0.7704,
+     "recall": 0.6026,
+     "f1": 0.6762,
      "confusion": {
-      "tn": 7904,
-      "fp": 911,
-      "fn": 2303,
-      "tp": 3298
+      "tn": 7809,
+      "fp": 1006,
+      "fn": 2226,
+      "tp": 3375
      },
-     "pr_auc": 0.8023,
+     "pr_auc": 0.8013,
      "roc_auc": 0.8329,
-     "brier": 0.1543,
-     "calibration_error": 0.0229,
+     "brier": 0.1544,
+     "calibration_error": 0.0172,
      "calibration": [
       {
        "from": 0.0,
-       "students": 2721,
-       "predicted": 0.065,
-       "observed": 0.0926
+       "students": 2366,
+       "predicted": 0.0641,
+       "observed": 0.0879
       },
       {
        "from": 0.1,
-       "students": 3084,
-       "predicted": 0.146,
-       "observed": 0.1735
+       "students": 3066,
+       "predicted": 0.1461,
+       "observed": 0.1592
       },
       {
        "from": 0.2,
-       "students": 1972,
-       "predicted": 0.2467,
-       "observed": 0.2784
+       "students": 1994,
+       "predicted": 0.2464,
+       "observed": 0.2528
       },
       {
        "from": 0.3,
-       "students": 1422,
-       "predicted": 0.3479,
-       "observed": 0.3636
+       "students": 1467,
+       "predicted": 0.3469,
+       "observed": 0.3647
       },
       {
        "from": 0.4,
-       "students": 1008,
-       "predicted": 0.4475,
-       "observed": 0.4464
+       "students": 1142,
+       "predicted": 0.4479,
+       "observed": 0.4299
       },
       {
        "from": 0.5,
-       "students": 774,
-       "predicted": 0.5492,
-       "observed": 0.5142
+       "students": 828,
+       "predicted": 0.5493,
+       "observed": 0.4952
       },
       {
        "from": 0.6,
-       "students": 576,
-       "predicted": 0.6473,
-       "observed": 0.6372
+       "students": 694,
+       "predicted": 0.6486,
+       "observed": 0.6153
       },
       {
        "from": 0.7,
-       "students": 591,
-       "predicted": 0.75,
-       "observed": 0.714
+       "students": 669,
+       "predicted": 0.7509,
+       "observed": 0.7519
       },
       {
        "from": 0.8,
-       "students": 660,
-       "predicted": 0.8504,
-       "observed": 0.8318
+       "students": 761,
+       "predicted": 0.8531,
+       "observed": 0.841
       },
       {
        "from": 0.9,
-       "students": 1608,
-       "predicted": 0.9605,
-       "observed": 0.9714
+       "students": 1429,
+       "predicted": 0.9661,
+       "observed": 0.9762
       }
      ],
      "top_10_percent": {
       "students": 1449,
-      "precision": 0.951,
-      "recall": 0.246,
+      "precision": 0.9482,
+      "recall": 0.2453,
       "best_possible_recall": 0.2587
      }
     },
     "gradient_boosting": {
-     "precision": 0.7712,
-     "recall": 0.6145,
-     "f1": 0.684,
+     "precision": 0.7439,
+     "recall": 0.6508,
+     "f1": 0.6942,
      "confusion": {
-      "tn": 7794,
-      "fp": 1021,
-      "fn": 2159,
-      "tp": 3442
+      "tn": 7560,
+      "fp": 1255,
+      "fn": 1956,
+      "tp": 3645
      },
-     "pr_auc": 0.8093,
-     "roc_auc": 0.8379,
-     "brier": 0.1519,
-     "calibration_error": 0.0197,
+     "pr_auc": 0.8105,
+     "roc_auc": 0.8405,
+     "brier": 0.1521,
+     "calibration_error": 0.0252,
      "calibration": [
       {
        "from": 0.0,
-       "students": 2062,
-       "predicted": 0.0754,
-       "observed": 0.0703
+       "students": 2014,
+       "predicted": 0.0738,
+       "observed": 0.0665
       },
       {
        "from": 0.1,
-       "students": 3595,
-       "predicted": 0.1469,
-       "observed": 0.1627
+       "students": 3123,
+       "predicted": 0.1452,
+       "observed": 0.1521
       },
       {
        "from": 0.2,
-       "students": 1946,
-       "predicted": 0.2446,
-       "observed": 0.2657
+       "students": 1880,
+       "predicted": 0.2459,
+       "observed": 0.2356
       },
       {
        "from": 0.3,
-       "students": 1349,
-       "predicted": 0.347,
-       "observed": 0.3588
+       "students": 1425,
+       "predicted": 0.3491,
+       "observed": 0.3368
       },
       {
        "from": 0.4,
-       "students": 1001,
-       "predicted": 0.4472,
-       "observed": 0.4276
+       "students": 1074,
+       "predicted": 0.4479,
+       "observed": 0.3948
       },
       {
        "from": 0.5,
-       "students": 819,
-       "predicted": 0.5497,
-       "observed": 0.4982
+       "students": 958,
+       "predicted": 0.5494,
+       "observed": 0.4885
       },
       {
        "from": 0.6,
-       "students": 702,
-       "predicted": 0.6499,
-       "observed": 0.5969
+       "students": 819,
+       "predicted": 0.6507,
+       "observed": 0.5653
       },
       {
        "from": 0.7,
-       "students": 665,
-       "predicted": 0.7525,
-       "observed": 0.7068
+       "students": 738,
+       "predicted": 0.75,
+       "observed": 0.645
       },
       {
        "from": 0.8,
-       "students": 676,
-       "predicted": 0.853,
-       "observed": 0.8536
+       "students": 838,
+       "predicted": 0.8477,
+       "observed": 0.8604
       },
       {
        "from": 0.9,
-       "students": 1601,
-       "predicted": 0.9609,
-       "observed": 0.9794
+       "students": 1547,
+       "predicted": 0.9694,
+       "observed": 0.9806
       }
      ],
      "top_10_percent": {
       "students": 1449,
-      "precision": 0.9731,
-      "recall": 0.2517,
+      "precision": 0.9717,
+      "recall": 0.2514,
       "best_possible_recall": 0.2587
      }
     }
@@ -4487,125 +4357,107 @@
      "tp": 2774
     }
    },
-   "logistic_coefficients": {
-    "missing_rate": 0.977,
-    "score_vs_class": -0.758,
-    "clicks_vs_class": -0.369,
-    "days_since_active": 0.326,
-    "materials_vs_class": -0.237,
-    "missingindicator_score_vs_class": -0.2,
-    "late_rate": 0.165,
-    "missingindicator_late_rate": 0.12,
-    "missingindicator_days_early": 0.12,
-    "own_trend": 0.08,
-    "days_early": -0.063,
-    "missing_count": -0.062,
-    "active_days_average": -0.019,
-    "active_days_recent": -0.016,
-    "activity_rank": 0.012,
-    "active_days_last_week": -0.007
-   },
    "by_module": {
     "logistic_regression": {
      "AAA": {
       "students": 335,
       "at_risk_share": 0.2448,
-      "false_alarm_rate": 0.1186,
-      "missed_rate": 0.439,
-      "roc_auc": 0.8043
+      "false_alarm_rate": 0.1304,
+      "missed_rate": 0.4512,
+      "roc_auc": 0.8013
      },
      "BBB": {
       "students": 2918,
       "at_risk_share": 0.3561,
-      "false_alarm_rate": 0.1831,
-      "missed_rate": 0.4572,
-      "roc_auc": 0.7596
+      "false_alarm_rate": 0.1847,
+      "missed_rate": 0.4331,
+      "roc_auc": 0.759
      },
      "CCC": {
       "students": 3026,
       "at_risk_share": 0.4455,
-      "false_alarm_rate": 0.1126,
-      "missed_rate": 0.3435,
-      "roc_auc": 0.8598
+      "false_alarm_rate": 0.1609,
+      "missed_rate": 0.3123,
+      "roc_auc": 0.8524
      },
      "DDD": {
       "students": 2276,
       "at_risk_share": 0.4416,
-      "false_alarm_rate": 0.0598,
-      "missed_rate": 0.4657,
-      "roc_auc": 0.8566
+      "false_alarm_rate": 0.0677,
+      "missed_rate": 0.4488,
+      "roc_auc": 0.8573
      },
      "EEE": {
       "students": 1523,
       "at_risk_share": 0.3165,
-      "false_alarm_rate": 0.0442,
-      "missed_rate": 0.3983,
-      "roc_auc": 0.8603
+      "false_alarm_rate": 0.0576,
+      "missed_rate": 0.4025,
+      "roc_auc": 0.864
      },
      "FFF": {
       "students": 2885,
       "at_risk_share": 0.3861,
-      "false_alarm_rate": 0.083,
-      "missed_rate": 0.3743,
-      "roc_auc": 0.863
+      "false_alarm_rate": 0.0695,
+      "missed_rate": 0.3887,
+      "roc_auc": 0.8728
      },
      "GGG": {
       "students": 1453,
       "at_risk_share": 0.3655,
-      "false_alarm_rate": 0.0857,
-      "missed_rate": 0.4746,
-      "roc_auc": 0.8034
+      "false_alarm_rate": 0.0944,
+      "missed_rate": 0.452,
+      "roc_auc": 0.8088
      }
     },
     "gradient_boosting": {
      "AAA": {
       "students": 335,
       "at_risk_share": 0.2448,
-      "false_alarm_rate": 0.1344,
-      "missed_rate": 0.4512,
-      "roc_auc": 0.8188
+      "false_alarm_rate": 0.1462,
+      "missed_rate": 0.4146,
+      "roc_auc": 0.8116
      },
      "BBB": {
       "students": 2918,
       "at_risk_share": 0.3561,
-      "false_alarm_rate": 0.1921,
-      "missed_rate": 0.4235,
-      "roc_auc": 0.774
+      "false_alarm_rate": 0.2448,
+      "missed_rate": 0.3446,
+      "roc_auc": 0.7859
      },
      "CCC": {
       "students": 3026,
       "at_risk_share": 0.4455,
-      "false_alarm_rate": 0.1424,
-      "missed_rate": 0.3049,
-      "roc_auc": 0.8612
+      "false_alarm_rate": 0.2229,
+      "missed_rate": 0.2389,
+      "roc_auc": 0.8591
      },
      "DDD": {
       "students": 2276,
       "at_risk_share": 0.4416,
-      "false_alarm_rate": 0.0645,
-      "missed_rate": 0.4388,
-      "roc_auc": 0.8555
+      "false_alarm_rate": 0.0747,
+      "missed_rate": 0.4159,
+      "roc_auc": 0.861
      },
      "EEE": {
       "students": 1523,
       "at_risk_share": 0.3165,
-      "false_alarm_rate": 0.0615,
-      "missed_rate": 0.3838,
-      "roc_auc": 0.8677
+      "false_alarm_rate": 0.0788,
+      "missed_rate": 0.3444,
+      "roc_auc": 0.8712
      },
      "FFF": {
       "students": 2885,
       "at_risk_share": 0.3861,
-      "false_alarm_rate": 0.0932,
-      "missed_rate": 0.3555,
-      "roc_auc": 0.8642
+      "false_alarm_rate": 0.0796,
+      "missed_rate": 0.3609,
+      "roc_auc": 0.8714
      },
      "GGG": {
       "students": 1453,
       "at_risk_share": 0.3655,
-      "false_alarm_rate": 0.0824,
-      "missed_rate": 0.4689,
-      "roc_auc": 0.8052
+      "false_alarm_rate": 0.0716,
+      "missed_rate": 0.4821,
+      "roc_auc": 0.803
      }
     }
    },
@@ -4615,55 +4467,55 @@
       "F": {
        "students": 6215,
        "at_risk_share": 0.3698,
-       "false_alarm_rate": 0.1233,
-       "missed_rate": 0.4565,
-       "roc_auc": 0.796
+       "false_alarm_rate": 0.1348,
+       "missed_rate": 0.4339,
+       "roc_auc": 0.7951
       },
       "M": {
        "students": 8201,
        "at_risk_share": 0.4028,
-       "false_alarm_rate": 0.0874,
-       "missed_rate": 0.3797,
-       "roc_auc": 0.8596
+       "false_alarm_rate": 0.0976,
+       "missed_rate": 0.3721,
+       "roc_auc": 0.8604
       }
      },
      "age_band": {
       "0-35": {
        "students": 10057,
        "at_risk_share": 0.4079,
-       "false_alarm_rate": 0.1073,
-       "missed_rate": 0.3888,
-       "roc_auc": 0.8399
+       "false_alarm_rate": 0.1182,
+       "missed_rate": 0.3784,
+       "roc_auc": 0.8391
       },
       "35-55": {
        "students": 4254,
        "at_risk_share": 0.3451,
-       "false_alarm_rate": 0.0951,
-       "missed_rate": 0.4714,
-       "roc_auc": 0.8124
+       "false_alarm_rate": 0.1059,
+       "missed_rate": 0.4496,
+       "roc_auc": 0.8148
       },
       "55<=": {
        "students": 105,
        "at_risk_share": 0.2952,
        "false_alarm_rate": 0.0946,
-       "missed_rate": 0.5161,
-       "roc_auc": 0.8609
+       "missed_rate": 0.4516,
+       "roc_auc": 0.8335
       }
      },
      "disability": {
       "no": {
        "students": 13097,
        "at_risk_share": 0.3792,
-       "false_alarm_rate": 0.1025,
-       "missed_rate": 0.4178,
-       "roc_auc": 0.8313
+       "false_alarm_rate": 0.1125,
+       "missed_rate": 0.4027,
+       "roc_auc": 0.8316
       },
       "yes": {
        "students": 1319,
        "at_risk_share": 0.4807,
-       "false_alarm_rate": 0.1139,
-       "missed_rate": 0.3596,
-       "roc_auc": 0.8426
+       "false_alarm_rate": 0.1328,
+       "missed_rate": 0.3565,
+       "roc_auc": 0.84
       }
      }
     },
@@ -4672,233 +4524,233 @@
       "F": {
        "students": 6215,
        "at_risk_share": 0.3698,
-       "false_alarm_rate": 0.133,
-       "missed_rate": 0.4304,
-       "roc_auc": 0.8017
+       "false_alarm_rate": 0.167,
+       "missed_rate": 0.3873,
+       "roc_auc": 0.8041
       },
       "M": {
        "students": 8201,
        "at_risk_share": 0.4028,
-       "false_alarm_rate": 0.1021,
-       "missed_rate": 0.3542,
-       "roc_auc": 0.8633
+       "false_alarm_rate": 0.1227,
+       "missed_rate": 0.3227,
+       "roc_auc": 0.866
       }
      },
      "age_band": {
       "0-35": {
        "students": 10057,
        "at_risk_share": 0.4079,
-       "false_alarm_rate": 0.1207,
-       "missed_rate": 0.3654,
-       "roc_auc": 0.8441
+       "false_alarm_rate": 0.1461,
+       "missed_rate": 0.3325,
+       "roc_auc": 0.8467
       },
       "35-55": {
        "students": 4254,
        "at_risk_share": 0.3451,
-       "false_alarm_rate": 0.1062,
-       "missed_rate": 0.4435,
-       "roc_auc": 0.8184
+       "false_alarm_rate": 0.1346,
+       "missed_rate": 0.3971,
+       "roc_auc": 0.8225
       },
       "55<=": {
        "students": 105,
        "at_risk_share": 0.2952,
-       "false_alarm_rate": 0.0811,
+       "false_alarm_rate": 0.1351,
        "missed_rate": 0.2903,
-       "roc_auc": 0.8788
+       "roc_auc": 0.8435
       }
      },
      "disability": {
       "no": {
        "students": 13097,
        "at_risk_share": 0.3792,
-       "false_alarm_rate": 0.1144,
-       "missed_rate": 0.3924,
-       "roc_auc": 0.8364
+       "false_alarm_rate": 0.1411,
+       "missed_rate": 0.3549,
+       "roc_auc": 0.8392
       },
       "yes": {
        "students": 1319,
        "at_risk_share": 0.4807,
-       "false_alarm_rate": 0.1328,
-       "missed_rate": 0.3312,
-       "roc_auc": 0.8455
+       "false_alarm_rate": 0.1577,
+       "missed_rate": 0.3044,
+       "roc_auc": 0.8475
       }
      }
     }
    }
   },
   "14": {
-   "train_students": 9892,
+   "train_students": 9713,
    "test_students": 14323,
-   "train_at_risk_share": 0.3981,
+   "train_at_risk_share": 0.3995,
    "test_at_risk_share": 0.3846,
    "cv_pr_auc_2013": {
-    "logistic_regression": 0.8393,
-    "gradient_boosting": 0.8514
+    "logistic_regression": 0.8468,
+    "gradient_boosting": 0.8541
    },
    "models": {
     "logistic_regression": {
-     "precision": 0.7834,
-     "recall": 0.606,
-     "f1": 0.6834,
+     "precision": 0.7706,
+     "recall": 0.6178,
+     "f1": 0.6858,
      "confusion": {
-      "tn": 7892,
-      "fp": 923,
-      "fn": 2170,
-      "tp": 3338
+      "tn": 7802,
+      "fp": 1013,
+      "fn": 2105,
+      "tp": 3403
      },
-     "pr_auc": 0.8106,
-     "roc_auc": 0.8408,
+     "pr_auc": 0.809,
+     "roc_auc": 0.8421,
      "brier": 0.1497,
-     "calibration_error": 0.0231,
+     "calibration_error": 0.0133,
      "calibration": [
       {
        "from": 0.0,
-       "students": 3043,
-       "predicted": 0.062,
-       "observed": 0.0907
+       "students": 2519,
+       "predicted": 0.0652,
+       "observed": 0.0794
       },
       {
        "from": 0.1,
-       "students": 2965,
-       "predicted": 0.1447,
-       "observed": 0.17
+       "students": 3100,
+       "predicted": 0.1455,
+       "observed": 0.1481
       },
       {
        "from": 0.2,
-       "students": 1808,
-       "predicted": 0.246,
-       "observed": 0.266
+       "students": 1891,
+       "predicted": 0.2469,
+       "observed": 0.2671
       },
       {
        "from": 0.3,
-       "students": 1284,
-       "predicted": 0.3476,
-       "observed": 0.359
+       "students": 1313,
+       "predicted": 0.3481,
+       "observed": 0.3496
       },
       {
        "from": 0.4,
-       "students": 962,
-       "predicted": 0.4475,
-       "observed": 0.4657
+       "students": 1084,
+       "predicted": 0.4472,
+       "observed": 0.4446
       },
       {
        "from": 0.5,
-       "students": 756,
-       "predicted": 0.5468,
-       "observed": 0.5251
+       "students": 835,
+       "predicted": 0.5459,
+       "observed": 0.5066
       },
       {
        "from": 0.6,
-       "students": 598,
-       "predicted": 0.6509,
-       "observed": 0.5836
+       "students": 659,
+       "predicted": 0.65,
+       "observed": 0.5979
       },
       {
        "from": 0.7,
-       "students": 574,
-       "predicted": 0.752,
-       "observed": 0.7143
+       "students": 649,
+       "predicted": 0.7497,
+       "observed": 0.7103
       },
       {
        "from": 0.8,
-       "students": 633,
-       "predicted": 0.8529,
-       "observed": 0.8373
+       "students": 683,
+       "predicted": 0.8504,
+       "observed": 0.8536
       },
       {
        "from": 0.9,
-       "students": 1700,
-       "predicted": 0.9644,
-       "observed": 0.9718
+       "students": 1590,
+       "predicted": 0.9641,
+       "observed": 0.9698
       }
      ],
      "top_10_percent": {
       "students": 1439,
-      "precision": 0.9583,
-      "recall": 0.2504,
+      "precision": 0.9514,
+      "recall": 0.2485,
       "best_possible_recall": 0.2613
      }
     },
     "gradient_boosting": {
-     "precision": 0.7699,
-     "recall": 0.6305,
-     "f1": 0.6933,
+     "precision": 0.7603,
+     "recall": 0.6411,
+     "f1": 0.6956,
      "confusion": {
-      "tn": 7777,
-      "fp": 1038,
-      "fn": 2035,
-      "tp": 3473
+      "tn": 7702,
+      "fp": 1113,
+      "fn": 1977,
+      "tp": 3531
      },
-     "pr_auc": 0.8147,
-     "roc_auc": 0.8439,
-     "brier": 0.1488,
-     "calibration_error": 0.0216,
+     "pr_auc": 0.8179,
+     "roc_auc": 0.8472,
+     "brier": 0.1475,
+     "calibration_error": 0.0209,
      "calibration": [
       {
        "from": 0.0,
-       "students": 2472,
-       "predicted": 0.0698,
-       "observed": 0.0756
+       "students": 2575,
+       "predicted": 0.0709,
+       "observed": 0.0734
       },
       {
        "from": 0.1,
-       "students": 3059,
-       "predicted": 0.1455,
-       "observed": 0.1559
+       "students": 2992,
+       "predicted": 0.145,
+       "observed": 0.1561
       },
       {
        "from": 0.2,
-       "students": 2013,
-       "predicted": 0.2461,
-       "observed": 0.2608
+       "students": 1825,
+       "predicted": 0.2472,
+       "observed": 0.2504
       },
       {
        "from": 0.3,
-       "students": 1275,
-       "predicted": 0.3451,
-       "observed": 0.3427
+       "students": 1216,
+       "predicted": 0.347,
+       "observed": 0.3479
       },
       {
        "from": 0.4,
-       "students": 993,
-       "predicted": 0.4488,
-       "observed": 0.4119
+       "students": 1071,
+       "predicted": 0.4483,
+       "observed": 0.4118
       },
       {
        "from": 0.5,
-       "students": 758,
-       "predicted": 0.5456,
-       "observed": 0.4723
+       "students": 869,
+       "predicted": 0.55,
+       "observed": 0.5029
       },
       {
        "from": 0.6,
-       "students": 604,
-       "predicted": 0.6483,
-       "observed": 0.606
+       "students": 748,
+       "predicted": 0.6486,
+       "observed": 0.5668
       },
       {
        "from": 0.7,
-       "students": 560,
-       "predicted": 0.7501,
-       "observed": 0.6786
+       "students": 715,
+       "predicted": 0.7504,
+       "observed": 0.6531
       },
       {
        "from": 0.8,
-       "students": 721,
-       "predicted": 0.8518,
-       "observed": 0.7642
+       "students": 711,
+       "predicted": 0.8474,
+       "observed": 0.8833
       },
       {
        "from": 0.9,
-       "students": 1868,
-       "predicted": 0.9677,
-       "observed": 0.9732
+       "students": 1601,
+       "predicted": 0.9734,
+       "observed": 0.9838
       }
      ],
      "top_10_percent": {
       "students": 1439,
-      "precision": 0.9757,
-      "recall": 0.2549,
+      "precision": 0.9785,
+      "recall": 0.2556,
       "best_possible_recall": 0.2613
      }
     }
@@ -4914,125 +4766,107 @@
      "tp": 2549
     }
    },
-   "logistic_coefficients": {
-    "missing_rate": 1.018,
-    "score_vs_class": -0.76,
-    "active_days_last_week": -0.512,
-    "days_since_active": 0.418,
-    "active_days_recent": 0.293,
-    "clicks_vs_class": -0.24,
-    "missingindicator_score_vs_class": -0.24,
-    "active_days_average": 0.161,
-    "activity_rank": -0.15,
-    "days_early": -0.121,
-    "late_rate": 0.115,
-    "materials_vs_class": -0.107,
-    "missingindicator_late_rate": 0.095,
-    "missingindicator_days_early": 0.095,
-    "own_trend": -0.067,
-    "missing_count": -0.04
-   },
    "by_module": {
     "logistic_regression": {
      "AAA": {
       "students": 335,
       "at_risk_share": 0.2448,
-      "false_alarm_rate": 0.1304,
-      "missed_rate": 0.4146,
-      "roc_auc": 0.8032
+      "false_alarm_rate": 0.1423,
+      "missed_rate": 0.4024,
+      "roc_auc": 0.8055
      },
      "BBB": {
       "students": 2908,
       "at_risk_share": 0.3539,
-      "false_alarm_rate": 0.1554,
-      "missed_rate": 0.4733,
-      "roc_auc": 0.7749
+      "false_alarm_rate": 0.1708,
+      "missed_rate": 0.45,
+      "roc_auc": 0.7717
      },
      "CCC": {
       "students": 3003,
       "at_risk_share": 0.4412,
-      "false_alarm_rate": 0.1365,
-      "missed_rate": 0.3177,
-      "roc_auc": 0.8573
+      "false_alarm_rate": 0.1603,
+      "missed_rate": 0.2989,
+      "roc_auc": 0.8552
      },
      "DDD": {
       "students": 2254,
       "at_risk_share": 0.4361,
-      "false_alarm_rate": 0.0661,
-      "missed_rate": 0.4568,
-      "roc_auc": 0.8608
+      "false_alarm_rate": 0.0763,
+      "missed_rate": 0.4395,
+      "roc_auc": 0.8613
      },
      "EEE": {
       "students": 1519,
       "at_risk_share": 0.3147,
-      "false_alarm_rate": 0.0807,
-      "missed_rate": 0.341,
-      "roc_auc": 0.8728
+      "false_alarm_rate": 0.0692,
+      "missed_rate": 0.3766,
+      "roc_auc": 0.8766
      },
      "FFF": {
       "students": 2858,
       "at_risk_share": 0.3803,
-      "false_alarm_rate": 0.0666,
-      "missed_rate": 0.3477,
-      "roc_auc": 0.8734
+      "false_alarm_rate": 0.0791,
+      "missed_rate": 0.3312,
+      "roc_auc": 0.8827
      },
      "GGG": {
       "students": 1446,
       "at_risk_share": 0.3624,
-      "false_alarm_rate": 0.09,
-      "missed_rate": 0.4542,
-      "roc_auc": 0.8196
+      "false_alarm_rate": 0.0846,
+      "missed_rate": 0.4599,
+      "roc_auc": 0.8238
      }
     },
     "gradient_boosting": {
      "AAA": {
       "students": 335,
       "at_risk_share": 0.2448,
-      "false_alarm_rate": 0.0949,
-      "missed_rate": 0.4756,
-      "roc_auc": 0.8152
+      "false_alarm_rate": 0.1344,
+      "missed_rate": 0.3902,
+      "roc_auc": 0.8089
      },
      "BBB": {
       "students": 2908,
       "at_risk_share": 0.3539,
-      "false_alarm_rate": 0.1644,
-      "missed_rate": 0.4334,
-      "roc_auc": 0.7866
+      "false_alarm_rate": 0.2129,
+      "missed_rate": 0.3712,
+      "roc_auc": 0.7943
      },
      "CCC": {
       "students": 3003,
       "at_risk_share": 0.4412,
-      "false_alarm_rate": 0.1925,
-      "missed_rate": 0.2468,
-      "roc_auc": 0.8566
+      "false_alarm_rate": 0.1824,
+      "missed_rate": 0.2664,
+      "roc_auc": 0.8602
      },
      "DDD": {
       "students": 2254,
       "at_risk_share": 0.4361,
-      "false_alarm_rate": 0.0629,
-      "missed_rate": 0.4507,
-      "roc_auc": 0.8597
+      "false_alarm_rate": 0.0637,
+      "missed_rate": 0.4374,
+      "roc_auc": 0.8646
      },
      "EEE": {
       "students": 1519,
       "at_risk_share": 0.3147,
-      "false_alarm_rate": 0.0711,
-      "missed_rate": 0.3577,
-      "roc_auc": 0.8798
+      "false_alarm_rate": 0.073,
+      "missed_rate": 0.3473,
+      "roc_auc": 0.8781
      },
      "FFF": {
       "students": 2858,
       "at_risk_share": 0.3803,
-      "false_alarm_rate": 0.0813,
-      "missed_rate": 0.3293,
-      "roc_auc": 0.8769
+      "false_alarm_rate": 0.0875,
+      "missed_rate": 0.3229,
+      "roc_auc": 0.8808
      },
      "GGG": {
       "students": 1446,
       "at_risk_share": 0.3624,
-      "false_alarm_rate": 0.0911,
-      "missed_rate": 0.479,
-      "roc_auc": 0.8115
+      "false_alarm_rate": 0.0662,
+      "missed_rate": 0.5019,
+      "roc_auc": 0.8106
      }
     }
    },
@@ -5042,55 +4876,55 @@
       "F": {
        "students": 6173,
        "at_risk_share": 0.3655,
-       "false_alarm_rate": 0.1167,
-       "missed_rate": 0.449,
-       "roc_auc": 0.8084
+       "false_alarm_rate": 0.1307,
+       "missed_rate": 0.4344,
+       "roc_auc": 0.8068
       },
       "M": {
        "students": 8150,
        "at_risk_share": 0.399,
-       "false_alarm_rate": 0.0951,
-       "missed_rate": 0.3558,
-       "roc_auc": 0.864
+       "false_alarm_rate": 0.1023,
+       "missed_rate": 0.3459,
+       "roc_auc": 0.8675
       }
      },
      "age_band": {
       "0-35": {
        "students": 9994,
        "at_risk_share": 0.4041,
-       "false_alarm_rate": 0.1115,
-       "missed_rate": 0.3731,
-       "roc_auc": 0.8456
+       "false_alarm_rate": 0.1207,
+       "missed_rate": 0.3632,
+       "roc_auc": 0.8472
       },
       "35-55": {
        "students": 4224,
        "at_risk_share": 0.3404,
-       "false_alarm_rate": 0.0897,
-       "missed_rate": 0.4541,
-       "roc_auc": 0.8258
+       "false_alarm_rate": 0.1016,
+       "missed_rate": 0.436,
+       "roc_auc": 0.8263
       },
       "55<=": {
        "students": 105,
        "at_risk_share": 0.2952,
-       "false_alarm_rate": 0.1216,
-       "missed_rate": 0.3226,
-       "roc_auc": 0.8631
+       "false_alarm_rate": 0.1486,
+       "missed_rate": 0.3548,
+       "roc_auc": 0.85
       }
      },
      "disability": {
       "no": {
        "students": 13022,
        "at_risk_share": 0.3757,
-       "false_alarm_rate": 0.1032,
-       "missed_rate": 0.3996,
-       "roc_auc": 0.8397
+       "false_alarm_rate": 0.1127,
+       "missed_rate": 0.3878,
+       "roc_auc": 0.8411
       },
       "yes": {
        "students": 1301,
        "at_risk_share": 0.4735,
-       "false_alarm_rate": 0.1226,
-       "missed_rate": 0.349,
-       "roc_auc": 0.8449
+       "false_alarm_rate": 0.1416,
+       "missed_rate": 0.3377,
+       "roc_auc": 0.8458
       }
      }
     },
@@ -5099,55 +4933,55 @@
       "F": {
        "students": 6173,
        "at_risk_share": 0.3655,
-       "false_alarm_rate": 0.1264,
-       "missed_rate": 0.4202,
-       "roc_auc": 0.8103
+       "false_alarm_rate": 0.1445,
+       "missed_rate": 0.4056,
+       "roc_auc": 0.8127
       },
       "M": {
        "students": 8150,
        "at_risk_share": 0.399,
-       "false_alarm_rate": 0.1109,
-       "missed_rate": 0.3343,
-       "roc_auc": 0.8672
+       "false_alarm_rate": 0.1117,
+       "missed_rate": 0.3266,
+       "roc_auc": 0.871
       }
      },
      "age_band": {
       "0-35": {
        "students": 9994,
        "at_risk_share": 0.4041,
-       "false_alarm_rate": 0.1231,
-       "missed_rate": 0.3543,
-       "roc_auc": 0.8478
+       "false_alarm_rate": 0.1317,
+       "missed_rate": 0.3424,
+       "roc_auc": 0.8522
       },
       "35-55": {
        "students": 4224,
        "at_risk_share": 0.3404,
-       "false_alarm_rate": 0.1062,
-       "missed_rate": 0.4145,
-       "roc_auc": 0.8311
+       "false_alarm_rate": 0.1141,
+       "missed_rate": 0.4068,
+       "roc_auc": 0.832
       },
       "55<=": {
        "students": 105,
        "at_risk_share": 0.2952,
-       "false_alarm_rate": 0.1216,
-       "missed_rate": 0.2581,
-       "roc_auc": 0.8553
+       "false_alarm_rate": 0.1486,
+       "missed_rate": 0.2903,
+       "roc_auc": 0.8483
       }
      },
      "disability": {
       "no": {
        "students": 13022,
        "at_risk_share": 0.3757,
-       "false_alarm_rate": 0.1154,
-       "missed_rate": 0.3759,
-       "roc_auc": 0.8432
+       "false_alarm_rate": 0.1252,
+       "missed_rate": 0.3639,
+       "roc_auc": 0.8462
       },
       "yes": {
        "students": 1301,
        "at_risk_share": 0.4735,
-       "false_alarm_rate": 0.146,
-       "missed_rate": 0.3182,
-       "roc_auc": 0.8446
+       "false_alarm_rate": 0.1387,
+       "missed_rate": 0.3198,
+       "roc_auc": 0.8514
       }
      }
     }

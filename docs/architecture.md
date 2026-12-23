@@ -47,7 +47,7 @@ flowchart TD
     X --> Y13[2013 courses<br/>shared students removed]
     X --> Y14[2014 courses]
     Y13 --> TR[Train and calibrate]
-    TR --> MO[One model per week, 3 to 14]
+    TR --> MO[One model for weeks 3 to 14]
     Y14 --> EV[Evaluate]
     MO --> EV
     EV --> RP[reports/model_metrics.json]

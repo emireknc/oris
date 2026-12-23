@@ -69,7 +69,7 @@ def test_support_follows_the_strongest_reason():
 
 
 def test_groups_cover_every_feature_once():
-    assert sorted(sum(GROUPS.values(), [])) == sorted(FEATURES)
+    assert sorted([*sum(GROUPS.values(), []), "week"]) == sorted(FEATURES)
 
 
 @pytest.mark.parametrize(

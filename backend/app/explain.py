@@ -9,14 +9,29 @@ import numpy as np
 import pandas as pd
 
 GROUPS = {
-    "recency": ["active_days_last_week", "active_days_recent", "days_since_active"],
-    "activity": ["clicks_vs_class", "activity_rank", "active_days_average"],
+    "recency": [
+        "active_days_last_week",
+        "active_days_week_before",
+        "active_days_recent",
+        "days_since_active",
+    ],
+    "activity": [
+        "clicks_vs_class",
+        "clicks_last_week_vs_class",
+        "clicks_week_before_vs_class",
+        "total_clicks_vs_class",
+        "activity_rank",
+        "active_days_average",
+        "active_days_rank",
+        "inactive_weeks_share",
+    ],
     "materials": ["materials_vs_class"],
     "trend": ["own_trend"],
-    "missing": ["missing_rate", "missing_count"],
-    "timing": ["late_rate", "days_early"],
-    "scores": ["score_vs_class"],
+    "missing": ["missing_rate", "missing_count", "missing_weight", "last_missing"],
+    "timing": ["late_rate", "days_early", "handed_in_ahead"],
+    "scores": ["score_vs_class", "last_score_vs_class", "lowest_score_vs_class", "score_rank"],
 }
+# "week" is in no group: it is the same for the whole class.
 MAX_REASONS = 3
 MIN_DROP = 0.01
 NOTICEABLE = -0.3  # log ratio: roughly a quarter below the comparison value

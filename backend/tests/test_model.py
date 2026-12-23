@@ -3,7 +3,7 @@ import pandas as pd
 
 from app.evaluate import calibration_bins, flag_metrics, top_share_metrics
 from app.features import FEATURES
-from app.model import Dataset, fit, make_dataset, split
+from app.model import LOWERS_RISK, RAISES_RISK, Dataset, fit, join, make_dataset, split
 from tests.test_features import make_tables
 
 
@@ -11,6 +11,9 @@ def fake_dataset(rows=2000):
     rng = np.random.default_rng(1)
     y = rng.integers(0, 2, rows)
     x = pd.DataFrame(rng.normal(size=(rows, len(FEATURES))) + y[:, None], columns=FEATURES)
+    x["week"] = rng.integers(3, 5, rows).astype(float)
+    x[RAISES_RISK] = x[RAISES_RISK].abs() + y[:, None]
+    x[LOWERS_RISK] *= -1
     x.loc[::3, "score_vs_class"] = np.nan
     info = pd.DataFrame(
         {
@@ -40,7 +43,23 @@ def test_models_only_receive_the_allowed_features():
         assert list(model.feature_names_in_) == FEATURES
         p = model.predict_proba(test.x)[:, 1]
         assert ((p >= 0) & (p <= 1)).all()
-        assert cv_scores[name] > 0.8  # the fake classes are easy to separate
+        assert set(cv_scores[name]) == {3, 4}
+        assert min(cv_scores[name].values()) > 0.8  # the fake classes are easy to separate
+
+
+def test_more_missing_work_never_lowers_the_risk():
+    train, test = split(fake_dataset())
+    model = fit(train)[0]["gradient_boosting"]
+    before = model.predict_proba(test.x)[:, 1]
+    worse = test.x.assign(missing_count=test.x["missing_count"] + 2, score_rank=test.x["score_rank"] - 2)
+    assert (model.predict_proba(worse)[:, 1] >= before - 1e-9).all()
+
+
+def test_a_test_year_student_is_removed_from_training_in_every_week():
+    data = fake_dataset()
+    early, late = (data.where(data.x["week"] == week) for week in (3, 4))
+    train, test = split(join([early, late]))
+    assert not set(train.info["student_id"]) & set(test.info["student_id"])
 
 
 def test_withdrawn_students_without_a_date_are_left_out():

@@ -9,38 +9,50 @@ Numbers come from `reports/model_metrics.json`, produced by `python -m app.cli t
 | Click features | Compared with the course median or the student's own past | Normal activity differs widely between courses |
 | Score feature | Each score minus the class average of the same assessment | 40 points is good in a hard exam with an average of 30. The reason for the change was fairness, not a better test result; the results hardly changed |
 | Returned scores | Tutor-marked work counts 14 days after the later of deadline and submission; computer-marked work from the later of the two | OULAD has no return date, so 14 days is our assumption |
-| Weeks | One model for each of weeks 3 to 14; weeks 3, 5, 8 and 12 are the reported ones | The demo replays every week; earlier weeks have too little history |
+| Weeks | One model for weeks 3 to 14, with the week as an input; weeks 3, 5, 8 and 12 are the reported ones | More examples per model, and more stable when the term or the course changes |
 | Split | Train 2013, test 2014, shared students removed from training | Imitates using last year's model this year |
-| Settings | Nine settings of gradient boosting, random forest and extra trees compared by cross-validation inside 2013 | The test year influences nothing |
+| Settings | Features, methods and settings compared inside 2013 only | The test year influences nothing |
+| Fixed directions | More missing work can never lower the risk, a better score can never raise it | Single predictions are easier to defend |
 | Calibration | Sigmoid, on folds that keep each student together | Few parameters, easy to explain |
 | Threshold | 0.5 | "More likely than not" for a calibrated probability |
 | Unknown leaving day | 93 withdrawn records without a day are left out | We cannot tell whether they were still registered |
 
-## Choosing the settings (2013 only)
-Mean PR-AUC in 5-fold cross-validation, students kept together, weeks 3, 5, 8 and 12:
+## Choosing the model (2013 only)
+Every candidate had to pass three different tests. All use weeks 3, 5, 8 and 12, and no student is in both parts:
+- **New students:** 5-fold cross-validation, repeated with 2 different divisions.
+- **New term:** train on February 2013, test on October 2013. This is closest to real use.
+- **New course:** leave out one course, train on the others.
 
-| Model | PR-AUC |
-|---|---|
-| **Boosting, 7 leaves (chosen)** | 0.771 |
-| The same with repeated attempts and course load | 0.773 |
-| Boosting, 15 leaves (used before) | 0.767 |
-| Random forest | 0.767 |
-| Extra trees | 0.765 |
-| Boosting, 31 leaves | 0.759 |
+Mean PR-AUC:
 
-All results lie close together, so the data, not the method, sets the limit. The two extra inputs were left out: +0.002 does
-not justify collecting more data about students. On 2014 the new settings find 0.5 to 3 points more at-risk students, rank them
-about equally well, and give slightly more false alarms in weeks 3, 8 and 12.
+| Version | New students | New term | New course |
+|---|---|---|---|
+| Before: one model per week, 13 features | 0.770 | 0.688 | 0.693 |
+| One model, 19 features | 0.768 | 0.710 | 0.705 |
+| **One model, 25 features (chosen)** | 0.772 | 0.712 | 0.707 |
+| One model, 37 features | 0.772 | 0.713 | 0.703 |
+
+(The week number is an extra input and is not counted.)
+
+What we learned:
+- More than 50 extra features were tried. A more detailed history of activity, missing work and scores helped. Clicks on quizzes, forums
+  and the home page added nothing on top of that.
+- The method matters little. Random forest, extra trees, logistic regression and blends of them were within about 0.01 in the
+  first test. A blend was slightly better, but harder to explain, so we left it out.
+- Left out on purpose: activity before the term (our setting has none), class-level values that only reveal which course it
+  is, the plain score (we compare with the class), and repeated attempts and course load (little gain for more personal data).
+- **On 2014 the new version is a tie with the old one** (see the test results). The gain inside 2013 did not carry over. The data,
+  not the method, sets the limit. Better results need new information, such as real attendance.
 
 Other public datasets we looked at (descriptions only): UCI 697, Portugal, has no weekly activity; Mendeley fj67jtpfp8
 has attendance, but one row per student instead of weeks, and its origin is unclear. Neither can replace OULAD here.
 
 ## Limitations
-- Gradient boosting is only slightly better than logistic regression.
-- Week 3 is weak: about half of the students who later fail or withdraw are missed.
+- Gradient boosting is only a little better than logistic regression.
+- Week 3 is weak: about 4 of 10 students who later fail or withdraw are missed.
 - The interface shows the courses AAA to GGG as "Ders 1" to "Ders 7", because the codes look like letter grades.
 - CCC exists only in 2014, so the model never saw it in training. Its week 3 false alarm rate is far above the others.
-- Predictions between 0.6 and 0.9 are often too high. The largest gap is in week 5: 0.75 predicted, 0.57 observed. We did
+- Predictions between 0.6 and 0.9 are often too high. The largest gap is in week 5: 0.85 predicted, 0.59 observed. We did
   not adjust for this, because that would mean tuning on the test year.
 - A score relative to the class says nothing when the whole class struggles. The lecturer still sees the class average.
 - The "no activity in the last 2 weeks" rule is precise but finds few students early. Its precision falls around week 12.
