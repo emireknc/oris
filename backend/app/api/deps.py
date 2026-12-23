@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.features import FIRST_WEEK
-from app.models import AuditLog, Course, CourseAccess, Enrollment, User
+from app.models import AuditLog, Course, CourseAccess, Enrollment, Setting, User
 from app.security import session_user
 from app.weeks import week_of
 
@@ -71,6 +71,14 @@ def last_week(course: Course) -> int:
 
 
 Week = Annotated[int, Query(ge=FIRST_WEEK, le=14)]
+
+
+DEFAULT_MIDTERM_WEEK = 8  # 9-15 November in the university calendar of 2026-2027
+
+
+def read_midterm_week(db: Session) -> int:
+    value = db.scalar(select(Setting.value).where(Setting.key == "midterm"))
+    return value["week"] if value else DEFAULT_MIDTERM_WEEK
 
 
 def check_week(course: Course, week: int) -> None:

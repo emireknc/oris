@@ -43,8 +43,7 @@ fifth of all boxes go to manual review and a few are wrongly read as signed. Any
 
 ## Simulated class
 Term dates and exam weeks follow Sakarya University's public 2026-2027 calendar: teaching 21 September to 27 December,
-midterms 9 to 15 November (week 8), finals from 28 December. Computer engineering starts midterms in week 7 (information
-from the student). These are labels only; the simulated behaviour does not change in exam weeks.
+midterms 9 to 15 November (week 8), finals from 28 December. An administrator can change the midterm week. These are labels only; the simulated behaviour does not change in exam weeks.
 Calendar: https://ogrisl.sakarya.edu.tr/sites/ogrisl.sakarya.edu.tr/file/2026-2027_Yili_Akademik_Takvimi.pdf
 
 60 fictional students, 14 weeks, five patterns, fixed seed. Week 14 has no attendance until the scanner fills it. It has no final results, so it cannot enter any metric.

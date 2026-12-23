@@ -1,4 +1,6 @@
-# Student Risk Early Warning System
+# ÖRİS: Student Risk Monitoring System
+
+ÖRİS stands for *Öğrenci Risk İzleme Sistemi*.
 
 Shows lecturers which students may need support early, why, and what they could do about it.
 The score supports a human decision. It must never affect grades or trigger penalties.

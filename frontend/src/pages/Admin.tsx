@@ -3,7 +3,7 @@ import { api, useApi } from '../api'
 import { Card, Empty, Loaded } from '../ui'
 
 type Rule = { row_medium: number; row_high: number; rate_medium: number; rate_high: number; rate_min_weeks: number }
-type Settings = { attendance_rule: Rule; retention_days: number }
+type Settings = { attendance_rule: Rule; retention_days: number; midterm_week: number }
 type Entry = { id: number; at: string; user: string | null; action: string; target: string }
 
 const ACTIONS: Record<string, string> = {
@@ -85,7 +85,7 @@ function Form({ initial, onSaved }: { initial: Settings; onSaved: () => void }) 
   }
 
   return (
-    <Card title="Yoklama kuralı ve saklama süresi" note="Varsayılan sınırlar bir öneridir ve gerçek veride doğrulanmamıştır.">
+    <Card title="Ayarlar" note="Varsayılan yoklama sınırları bir öneridir ve gerçek veride doğrulanmamıştır.">
       <form className="settings" onSubmit={submit}>
         {FIELDS.map(({ key, label, scale = 1 }) => (
           <label key={key}>
@@ -102,6 +102,17 @@ function Form({ initial, onSaved }: { initial: Settings; onSaved: () => void }) 
             />
           </label>
         ))}
+        <label>
+          Vize haftası
+          <input
+            type="number"
+            required
+            min={1}
+            max={13}
+            value={form.midterm_week || ''}
+            onChange={(e) => setForm({ ...form, midterm_week: Number(e.target.value) })}
+          />
+        </label>
         <label>
           Kayıtların saklanma süresi (gün)
           <input

@@ -1,4 +1,4 @@
-# Student Risk Early Warning System
+# ÖRİS: Student Risk Monitoring System
 
 BSM 401 project, Sakarya University. Report due 2026-12-28; demo must work by the night of 2026-12-24.
 

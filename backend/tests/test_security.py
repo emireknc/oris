@@ -53,6 +53,7 @@ def test_files_outside_the_interface_are_not_served(tmp_path, path):
     answer = TestClient(create_app(engine, frontend=dist)).get(f"/{path}")
     engine.dispose()
     assert answer.text == "page"
+    assert answer.headers["Cache-Control"] == "no-cache"
 
 
 def test_security_headers_and_hidden_schema(app, login):

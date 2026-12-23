@@ -1,5 +1,7 @@
 # Requirements
 
+**System name:** ÖRİS (*Öğrenci Risk İzleme Sistemi*, Student Risk Monitoring System).
+
 **Purpose:** combine weekly attendance, learning-system activity and submission behaviour to show lecturers which
 students may need support early, why, and what they could do about it.
 **Users:** lecturer, academic advisor, administrator. **Decision it supports:** whom to contact this week.
@@ -16,7 +18,7 @@ students may need support early, why, and what they could do about it.
 | F7 | Print a roster and read marks from a photo, with manual review of uncertain boxes | `scanner.py`, `api/attendance.py` | `test_scanner.py`, `test_demo_e2e.py` |
 | F8 | Record contacts with date, channel and note | `api/students.py` | `test_api.py` |
 | F9 | Overview, ranked list, student detail, scanner, model and data source pages in Turkish | `frontend/src/pages/` | manual browser check |
-| F10 | Replay the term with a week selector | `frontend/src/App.tsx` | manual browser check |
+| F10 | Replay the term with a week selector; the midterm week is an administrator setting | `frontend/src/App.tsx` | manual browser check |
 
 ## Non-functional requirements
 | ID | Requirement | State |

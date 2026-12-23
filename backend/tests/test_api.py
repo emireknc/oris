@@ -97,7 +97,16 @@ def test_demo_term_follows_the_university_calendar(login, course):
     client = login("ogretim")
     ends = [client.get(f"{course}/overview?week={week}").json()["week_end"] for week in (8, 14)]
     assert ends == ["2026-11-15", "2026-12-27"]
-    assert set(client.get("/api/courses").json()[0]["week_notes"]) == {"7", "8", "14"}
+    assert set(client.get("/api/courses").json()[0]["week_notes"]) == {"8", "14"}
+
+
+def test_administrator_moves_the_midterm_week(login):
+    admin, client = login("yonetici"), login("ogretim")
+    settings = admin.get("/api/settings").json()
+    assert settings["midterm_week"] == 8
+    assert admin.put("/api/settings", json=settings | {"midterm_week": 7}).status_code == 200
+    assert client.get("/api/courses").json()[0]["week_notes"]["7"] == "Vize haftası"
+    assert admin.put("/api/settings", json=settings | {"midterm_week": 14}).status_code == 422
 
 
 def test_list_is_ranked_and_explained(login, course):

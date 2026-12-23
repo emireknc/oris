@@ -10,7 +10,17 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, StringConstraints
 from sqlalchemy import case, func, select
 
-from app.api.deps import Db, Teaching, Week, audit, check_access, check_week, get_enrollment, last_week
+from app.api.deps import (
+    Db,
+    Teaching,
+    Week,
+    audit,
+    check_access,
+    check_week,
+    get_enrollment,
+    last_week,
+    read_midterm_week,
+)
 from app.features import FIRST_WEEK, read_tables, snapshot_at
 from app.models import (
     Assessment,
@@ -25,7 +35,7 @@ from app.models import (
     WeeklyActivity,
 )
 from app.rules import LEVELS
-from app.sources.simulated import WEEK_NOTES, SimulatedSource
+from app.sources.simulated import LAST_WEEK_NOTE, WEEKS, SimulatedSource
 from app.weeks import cutoff_day
 
 router = APIRouter()
@@ -33,6 +43,7 @@ router = APIRouter()
 
 @router.get("/courses")
 def courses(db: Db, user: Teaching):
+    midterm, finals = {read_midterm_week(db): "Vize haftası"}, {WEEKS: LAST_WEEK_NOTE}
     rows = db.scalars(select(Course).join(CourseAccess).where(CourseAccess.user_id == user.id))
     return [
         {
@@ -44,7 +55,7 @@ def courses(db: Db, user: Teaching):
             "start_date": c.start_date,
             "first_week": FIRST_WEEK,
             "last_week": last_week(c),
-            "week_notes": WEEK_NOTES if c.source == SimulatedSource.name else {},
+            "week_notes": midterm | (finals if c.source == SimulatedSource.name else {}),
         }
         for c in rows
     ]

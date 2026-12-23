@@ -1,4 +1,4 @@
-# Architecture
+# ÖRİS architecture
 
 All diagrams describe the system as built. Parts that do not exist yet are marked as planned.
 
@@ -77,7 +77,7 @@ flowchart LR
     U6(Scan the attendance sheet)
     U7(Confirm uncertain boxes and save)
     U8(View model performance and data sources)
-    U9(Change attendance rule and retention)
+    U9(Change attendance rule, midterm week and retention)
     U10(View audit log)
     L --- U1
     L --- U2

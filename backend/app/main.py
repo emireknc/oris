@@ -25,7 +25,7 @@ def create_app(
     report_dir: Path = ROOT / "reports",
     frontend: Path = ROOT / "frontend" / "dist",
 ) -> FastAPI:
-    app = FastAPI(title="Student Risk Early Warning System", docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="ÖRİS", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.engine = engine or make_engine()
     app.state.model_path = model_path
     app.state.report_dir = report_dir
@@ -38,6 +38,8 @@ def create_app(
         response.headers.update(HEADERS)
         if request.url.path.startswith("/api"):
             response.headers["Cache-Control"] = "no-store"
+        elif not request.url.path.startswith("/assets/"):
+            response.headers["Cache-Control"] = "no-cache"  # always ask for the newest page after an update
         return response
 
     for module in (students, attendance, system):

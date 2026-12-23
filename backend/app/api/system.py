@@ -7,7 +7,7 @@ from fastapi import APIRouter, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
-from app.api.deps import COOKIE, Admin, CurrentUser, Db, audit
+from app.api.deps import COOKIE, Admin, CurrentUser, Db, audit, read_midterm_week
 from app.models import AuditLog, Course, Enrollment, Setting, User
 from app.retention import read_retention_days
 from app.rules import AttendanceRule
@@ -91,6 +91,7 @@ def data_sources(db: Db, _: CurrentUser):
 class SettingsIn(BaseModel):
     attendance_rule: AttendanceRule
     retention_days: int = Field(ge=30, le=3650)
+    midterm_week: int = Field(ge=1, le=13)
 
 
 @router.get("/settings")
@@ -98,6 +99,7 @@ def read_settings(db: Db, _: Admin):
     return {
         "attendance_rule": read_rule(db.connection()),
         "retention_days": read_retention_days(db.connection()),
+        "midterm_week": read_midterm_week(db),
     }
 
 
@@ -105,6 +107,7 @@ def read_settings(db: Db, _: Admin):
 def write_settings(body: SettingsIn, request: Request, db: Db, user: Admin):
     db.merge(Setting(key="attendance_rule", value=body.attendance_rule.model_dump()))
     db.merge(Setting(key="retention", value={"days": body.retention_days}))
+    db.merge(Setting(key="midterm", value={"week": body.midterm_week}))
     db.flush()
     for source in db.scalars(select(Course.source).where(Course.source != "oulad").distinct()).all():
         score_source(db.connection(), source, request.app.state.model_path)

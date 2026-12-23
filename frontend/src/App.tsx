@@ -63,7 +63,8 @@ function Login({ onLogin }: { onLogin: (user: User) => void }) {
   return (
     <main className="login">
       <form className="card" onSubmit={submit}>
-        <h1>Öğrenci Destek Erken Uyarı Sistemi</h1>
+        <h1>ÖRİS</h1>
+        <p><b>Öğrenci Risk İzleme Sistemi</b></p>
         <p className="note">Kimin desteğe ihtiyacı olabileceğini erkenden görün.</p>
         <label>
           Kullanıcı adı
@@ -106,7 +107,7 @@ function Shell({ user }: { user: User }) {
   return (
     <div className="shell">
       <nav aria-label="Sayfalar">
-        <strong className="brand">Erken Uyarı</strong>
+        <strong className="brand">ÖRİS</strong>
         {pages.map((p) => (
           <a key={p.path} href={`#/${p.path}`} aria-current={p === page ? 'page' : undefined}>
             {p.title}
