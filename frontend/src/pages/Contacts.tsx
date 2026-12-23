@@ -1,21 +1,22 @@
 import { useState } from 'react'
-import { CHANNELS, useApi, type Contact, type Course, type Level } from '../api'
+import { CHANNELS, useApi, type Contact, type Course, type Level, type User } from '../api'
 import { Card, Empty, LevelBadge, Loaded, longDate } from '../ui'
 
 type Contacted = { id: number; pseudonym: string; level: Level | null; contacts: Contact[] }
 
-/** Everyone the lecturer has talked to, so nobody has to open the students one by one. */
-export function Contacts({ course, week, me }: { course: Course; week: number; me: string }) {
+/** Everyone the lecturers have talked to, so nobody has to open the students one by one. */
+export function Contacts({ course, week, role }: { course: Course; week: number; role: User['role'] }) {
   const state = useApi<Contacted[]>(`/courses/${course.id}/contacts?week=${week}`)
-  const [mine, setMine] = useState(true)
+  const [by, setBy] = useState('')
   const [channel, setChannel] = useState('')
   const [search, setSearch] = useState('')
   const words = search.toLocaleLowerCase('tr').split(/\s+/).filter(Boolean)
   return (
     <Loaded state={state}>
       {(students) => {
+        const lecturers = [...new Set(students.flatMap((s) => s.contacts.map((c) => c.by)))].sort()
         const shown = students
-          .map((s) => ({ ...s, contacts: s.contacts.filter((c) => (!mine || c.by === me) && (!channel || c.channel === channel)) }))
+          .map((s) => ({ ...s, contacts: s.contacts.filter((c) => (!by || c.by === by) && (!channel || c.channel === channel)) }))
           .filter((s) => {
             const text = [s.pseudonym, ...s.contacts.flatMap((c) => [CHANNELS[c.channel], c.note, c.by, longDate(c.date)])]
               .join(' ')
@@ -23,7 +24,7 @@ export function Contacts({ course, week, me }: { course: Course; week: number; m
             return s.contacts.length > 0 && words.every((word) => text.includes(word))
           })
         return (
-          <Card title="Kimlerle görüşüldü?" note="En son görüşülen öğrenci en üsttedir. Yeni kayıt, öğrencinin kendi sayfasından eklenir.">
+          <Card title={role === 'lecturer' ? 'Kimlerle görüşüldü?' : 'Hoca kimlerle görüştü?'} note={`En son görüşülen öğrenci en üsttedir. ${role === 'lecturer' ? 'Yeni kayıt, öğrencinin kendi sayfasından eklenir.' : 'Kayıtları dersin hocası yazar; öğrenciyi açıp yeni bir öneriyle yeniden yönlendirebilirsiniz.'}`}>
             <div className="filters">
               <label className="grow">
                 Ara
@@ -35,10 +36,12 @@ export function Contacts({ course, week, me }: { course: Course; week: number; m
                 />
               </label>
               <label>
-                Görüşen
-                <select value={mine ? 'mine' : 'all'} onChange={(e) => setMine(e.target.value === 'mine')}>
-                  <option value="mine">Yalnızca ben</option>
-                  <option value="all">Herkes</option>
+                Hoca
+                <select value={by} onChange={(e) => setBy(e.target.value)}>
+                  <option value="">Herkes</option>
+                  {lecturers.map((name) => (
+                    <option key={name}>{name}</option>
+                  ))}
                 </select>
               </label>
               <label>
@@ -55,7 +58,7 @@ export function Contacts({ course, week, me }: { course: Course; week: number; m
               <span className="muted">{shown.length} öğrenci</span>
             </div>
             {shown.length === 0 ? (
-              <Empty>{students.length === 0 ? 'Bu derste henüz görüşme kaydı yok.' : 'Bu ölçütlere uyan görüşme yok.'}</Empty>
+              <Empty>{students.length === 0 ? role === 'lecturer' ? 'Henüz görüşme kaydı yok.' : 'Hoca henüz görüşme kaydı eklemedi.' : 'Bu ölçütlere uyan görüşme yok.'}</Empty>
             ) : (
               <table className="stack">
                 <thead>
@@ -80,7 +83,7 @@ export function Contacts({ course, week, me }: { course: Course; week: number; m
                         <td data-label="Son görüşme">
                           <span>
                             {longDate(last.date)}
-                            {!mine && <small>{last.by}</small>}
+                            <small>{last.by}</small>
                           </span>
                         </td>
                         <td data-label="Destek türü">{CHANNELS[last.channel]}</td>

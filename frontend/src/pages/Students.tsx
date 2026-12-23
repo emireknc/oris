@@ -50,8 +50,8 @@ export function Students({ course, week }: { course: Course; week: number }) {
         )
         return (
           <Card
-            title={`${week}. haftada kiminle görüşmeli?`}
-            note="Sıralama bir öneridir, karar size aittir. Puan, not veya yaptırım için kullanılamaz."
+            title={`${week}. haftada kimi hocaya yönlendirmeli?`}
+            note="Öğrenciyi açıp işaretlere bakın, gerekirse notunuzla dersin hocasına yönlendirin. Sıralama bir öneridir, karar size aittir. Puan, not veya yaptırım için kullanılamaz."
           >
             <div className="filters">
               <label>
@@ -83,7 +83,7 @@ export function Students({ course, week }: { course: Course; week: number }) {
                     <th>Model puanı</th>
                     <th>Geçen haftaya göre</th>
                     <th>Öne çıkan işaretler</th>
-                    <th>Son görüşme</th>
+                    <th>Hocanın son görüşmesi</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -107,7 +107,7 @@ export function Students({ course, week }: { course: Course; week: number }) {
                       <td data-label="İşaretler">
                         <Reasons student={s} />
                       </td>
-                      <td data-label="Son görüşme">{s.last_contact ? longDate(s.last_contact) : '–'}</td>
+                      <td data-label="Hocanın son görüşmesi">{s.last_contact ? longDate(s.last_contact) : '–'}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -50,15 +50,21 @@ def test_lecturer_closes_and_the_advisor_can_refer_again(login, course):
     assert [r["closed_at"] is None for r in listed] == [True, False]
 
 
-def test_contacts_of_other_students_stay_with_the_advisor(login, course):
+def test_the_lecturer_writes_the_advisor_reads_and_suggests_again(login, course):
+    """The scenario: refer with advice, act and write it down, read it, refer again with new advice."""
     advisor, lecturer = login("danisman"), login("ogretim")
-    referred, other = risky(advisor, course)
-    advisor.post(f"/api/students/{referred}/referrals", json={"note": "not"})
-    for student in (referred, other):
-        body = {"contacted_on": "2026-11-10", "channel": "phone", "note": "aradım"}
-        assert advisor.post(f"/api/students/{student}/interventions", json=body).status_code == 201
-    assert {s["id"] for s in advisor.get(f"{course}/contacts?week=12").json()} == {referred, other}
-    assert [s["id"] for s in lecturer.get(f"{course}/contacts?week=12").json()] == [referred]
+    student = risky(advisor, course)[0]
+    refer, write = f"/api/students/{student}/referrals", f"/api/students/{student}/interventions"
+    contact = {"contacted_on": "2026-11-10", "channel": "extra_lesson", "note": "Ek ders verildi"}
+    assert advisor.post(refer, json={"note": "Hocam, ek ders iyi olabilir."}).status_code == 201
+    assert advisor.post(write, json=contact).status_code == 403
+    assert lecturer.post(write, json=contact).status_code == 201
+
+    detail = advisor.get(f"/api/students/{student}?week=12").json()
+    assert [(c["note"], c["by"]) for c in detail["interventions"]] == [("Ek ders verildi", "ogretim")]
+    assert detail["referrals"][0]["closed_at"]  # writing the note closes the referral
+    assert advisor.get(f"{course}/contacts?week=12").json()[0]["id"] == student
+    assert advisor.post(refer, json={"note": "Bu sefer birebir görüşme deneyebilirsiniz."}).status_code == 201
 
 
 def test_roles_and_limits(login, course):

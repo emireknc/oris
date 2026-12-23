@@ -143,8 +143,10 @@ def test_invalid_weeks_are_refused(login, course, week):
 
 
 def test_intervention_log(app, login, course):
-    client = login("danisman")
-    url = f"/api/students/{first_student(client, course)['id']}/interventions"
+    advisor, client = login("danisman"), login("ogretim")
+    student = f"/api/students/{first_student(advisor, course)['id']}"
+    assert advisor.post(f"{student}/referrals", json={"note": "x"}).status_code == 201
+    url = f"{student}/interventions"
     note = "Görüşüldü'); DROP TABLE interventions;-- <b>İ</b>"
     body = {"contacted_on": "2026-11-10", "channel": "email", "note": note}
     assert client.post(url, json=body).json()[0]["note"] == note
@@ -215,12 +217,12 @@ def test_contact_list_groups_by_student_with_the_latest_first(app, login):
     for client, student, day, note in (
         (lecturer, first, "2026-10-05", "ilk"),
         (lecturer, second, "2026-10-12", "ikinci"),
-        (advisor, first, "2026-10-20", "son"),
+        (lecturer, first, "2026-10-20", "son"),
     ):
         body = {"contacted_on": day, "channel": "phone", "note": note}
         assert client.post(f"/api/students/{student}/interventions", json=body).status_code == 201
     listed = lecturer.get(f"{course}/contacts?week=8").json()
     assert [s["id"] for s in listed] == [first, second]
-    assert [(c["note"], c["by"]) for c in listed[0]["contacts"]] == [("son", "danisman"), ("ilk", "ogretim")]
+    assert [(c["note"], c["by"]) for c in listed[0]["contacts"]] == [("son", "ogretim"), ("ilk", "ogretim")]
     assert listed[0]["level"] in ("low", "medium", "high")
     assert lecturer.get("/api/courses/999/contacts?week=8").status_code == 404

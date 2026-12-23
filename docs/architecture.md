@@ -74,7 +74,8 @@ flowchart LR
     U3(View student detail: lecturers only for referred students)
     U12(Refer a student to the lecturer)
     U13(View referred students and close a referral)
-    U4(Record a contact and search the contacted students)
+    U4(Record a contact)
+    U14(Read and search the contacts)
     U5(Print roster)
     U6(Scan the attendance sheet)
     U7(Confirm uncertain boxes and save)
@@ -88,11 +89,12 @@ flowchart LR
     L --- U5
     L --- U6
     L --- U13
+    L --- U14
     U6 -. include .-> U7
     A --- U1
     A --- U2
     A --- U3
-    A --- U4
+    A --- U14
     A --- U12
     A --- U13
     Y --- U8
@@ -105,6 +107,9 @@ Administrators cannot open student pages (data minimisation).
 Lecturers have little time, so the advisor follows the risk list and passes a student on with a short note. The server
 returns the ranked list to advisors only, and opens a student for a lecturer only after a referral (`get_enrollment` in
 `backend/app/api/deps.py`). A lecturer still sees class totals and the attendance sheet of the own course.
+
+Only the lecturer writes contact notes, because the lecturer talks to the student. The advisor reads them and can refer the
+student again with new advice.
 
 There is no self-registration. The administrator opens accounts, assigns the role and the courses, gives temporary
 passwords and closes accounts (`backend/app/api/users.py`). Accounts are closed and not deleted, because contact notes
@@ -211,7 +216,7 @@ sequenceDiagram
 ## Sequence: open a student and record a contact
 ```mermaid
 sequenceDiagram
-    actor L as Lecturer or advisor
+    actor L as Lecturer
     participant UI as React interface
     participant API as FastAPI
     participant DB as Database
@@ -223,7 +228,7 @@ sequenceDiagram
     API-->>UI: Timeline, class average, reasons, contacts
     L->>UI: Enter date, channel and note
     UI->>API: POST /api/students/{id}/interventions
-    API->>DB: Store the contact and an audit entry
+    API->>DB: Store the contact, close the referral, add an audit entry
     API-->>UI: Updated contact list
 ```
 

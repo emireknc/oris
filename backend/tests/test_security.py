@@ -24,8 +24,9 @@ def test_injection_in_addresses_is_refused(app, login):
 
 
 def test_injection_in_a_note_is_stored_as_plain_text(app, login):
-    client = login("danisman")
-    student = client.get(f"/api/courses/{app.state.course_id}/students?week=8").json()[0]["id"]
+    advisor, client = login("danisman"), login("ogretim")
+    student = advisor.get(f"/api/courses/{app.state.course_id}/students?week=8").json()[0]["id"]
+    assert advisor.post(f"/api/students/{student}/referrals", json={"note": "x"}).status_code == 201
     note = "'); DROP TABLE students; -- <script>alert(1)</script>"
     body = {"contacted_on": date.today().isoformat(), "channel": "email", "note": note}
     assert client.post(f"/api/students/{student}/interventions", json=body).status_code == 201

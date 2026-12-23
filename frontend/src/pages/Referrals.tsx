@@ -11,6 +11,8 @@ export function Referrals({ course, week, role }: { course: Course; week: number
   const [search, setSearch] = useState('')
   const [error, setError] = useState('')
   const lecturer = role === 'lecturer'
+  const noteTitle = lecturer ? 'Danışmanın notu' : 'Hocaya not'
+  const contactTitle = lecturer ? 'Son görüşme' : 'Hocanın son görüşmesi'
   const words = search.toLocaleLowerCase('tr').split(/\s+/).filter(Boolean)
 
   async function close(id: number) {
@@ -32,11 +34,11 @@ export function Referrals({ course, week, role }: { course: Course; week: number
         })
         return (
           <Card
-            title={lecturer ? 'Danışmanın size yönlendirdiği öğrenciler' : 'Hocaya yönlendirdiğiniz öğrenciler'}
+            title={lecturer ? 'Danışmanın size yönlendirdiği öğrenciler' : 'Hocaya yönlendirilen öğrenciler'}
             note={
               lecturer
-                ? 'Risk listesini danışman izler. Siz yalnızca yönlendirilen öğrencileri görürsünüz. İlgilendiğinizde “Tamamlandı” deyin.'
-                : 'Yeni yönlendirme, öğrencinin kendi sayfasından yapılır.'
+                ? 'Danışman, desteğinize ihtiyaç duyabilecek öğrencileri buraya gönderir. Öğrenciyi açın, notu okuyun ve ne yaptığınızı kaydedin; yönlendirme o zaman tamamlanır.'
+                : 'Hocanın ilgilenip ilgilenmediğini buradan izleyin. Yeni yönlendirmeyi öğrencinin kendi sayfasından yaparsınız.'
             }
           >
             <div className="filters">
@@ -59,16 +61,16 @@ export function Referrals({ course, week, role }: { course: Course; week: number
               </p>
             )}
             {shown.length === 0 ? (
-              <Empty>{rows.length === 0 ? 'Henüz yönlendirilen öğrenci yok.' : 'Bu ölçütlere uyan yönlendirme yok.'}</Empty>
+              <Empty>{rows.length === 0 ? lecturer ? 'Danışman henüz size öğrenci yönlendirmedi.' : 'Henüz hocaya öğrenci yönlendirilmedi.' : 'Bu ölçütlere uyan yönlendirme yok.'}</Empty>
             ) : (
               <table className="stack">
                 <thead>
                   <tr>
                     <th>Öğrenci</th>
                     <th>{week}. hafta düzeyi</th>
-                    <th>Danışmanın notu</th>
+                    <th>{noteTitle}</th>
                     <th>Yönlendirme</th>
-                    <th>Son görüşme</th>
+                    <th>{contactTitle}</th>
                     <th>Durum</th>
                   </tr>
                 </thead>
@@ -79,21 +81,21 @@ export function Referrals({ course, week, role }: { course: Course; week: number
                         <a href={`#/ogrenci/${r.enrollment_id}`}>{r.pseudonym}</a>
                       </td>
                       <td data-label={`${week}. hafta düzeyi`}>{r.level ? <LevelBadge level={r.level} /> : '–'}</td>
-                      <td data-label="Danışmanın notu" className="contact-note">{r.note}</td>
+                      <td data-label={noteTitle} className="contact-note">{r.note}</td>
                       <td data-label="Yönlendirme">
                         <span>
                           {dayOf(r.at)}
                           <small>{r.by}</small>
                         </span>
                       </td>
-                      <td data-label="Son görüşme">{r.last_contact ? longDate(r.last_contact) : '–'}</td>
+                      <td data-label={contactTitle}>{r.last_contact ? longDate(r.last_contact) : '–'}</td>
                       <td data-label="Durum">
                         {r.closed_at ? (
                           `✓ Tamamlandı, ${dayOf(r.closed_at)}`
                         ) : lecturer ? (
-                          <button onClick={() => close(r.id)}>Tamamlandı</button>
+                          <button onClick={() => close(r.id)}>Kayıtsız tamamla</button>
                         ) : (
-                          'Bekliyor'
+                          'Hocada bekliyor'
                         )}
                       </td>
                     </tr>

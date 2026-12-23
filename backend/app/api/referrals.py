@@ -92,7 +92,7 @@ def refer(enrollment_id: int, body: ReferralIn, db: Db, user: Advisor):
 
 @router.post("/referrals/{referral_id}/close", status_code=204)
 def close_referral(referral_id: int, db: Db, user: Lecturer):
-    """The lecturer has dealt with it. The student stays visible to the lecturer for the follow-up."""
+    """Done without a contact note. The student stays visible to the lecturer for the follow-up."""
     referral = db.get(Referral, referral_id)
     if referral is None:
         raise HTTPException(404, "Yönlendirme bulunamadı.")

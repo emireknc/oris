@@ -8,11 +8,12 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, StringConstraints
-from sqlalchemy import case, func, select
+from sqlalchemy import case, func, select, update
 
 from app.api.deps import (
     Advisor,
     Db,
+    Lecturer,
     Teaching,
     Week,
     audit,
@@ -36,6 +37,7 @@ from app.models import (
     Student,
     User,
     WeeklyActivity,
+    now,
 )
 from app.rules import LEVELS, suggested_support
 from app.sources.simulated import LAST_WEEK_NOTE, WEEKS, SimulatedSource
@@ -318,13 +320,16 @@ class InterventionIn(BaseModel):
 
 
 @router.post("/students/{enrollment_id}/interventions", status_code=201)
-def add_intervention(enrollment_id: int, body: InterventionIn, db: Db, user: Teaching):
+def add_intervention(enrollment_id: int, body: InterventionIn, db: Db, user: Lecturer):
+    """The lecturer writes what was done; the advisor reads it. This also closes the waiting referral."""
     _, course = get_enrollment(db, user, enrollment_id)
     if body.contacted_on > date.today():
         raise HTTPException(422, "Görüşme tarihi gelecekte olamaz.")
     if course.start_date and body.contacted_on < course.start_date:
         raise HTTPException(422, "Görüşme tarihi dönem başlangıcından önce olamaz.")
     db.add(Intervention(enrollment_id=enrollment_id, user_id=user.id, **body.model_dump()))
+    waiting = (Referral.enrollment_id == enrollment_id) & Referral.closed_at.is_(None)
+    db.execute(update(Referral).where(waiting).values(closed_at=now()))
     audit(db, user, "add_intervention", f"enrollment={enrollment_id}")
     db.commit()
     return _interventions(db, enrollment_id)

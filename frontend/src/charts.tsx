@@ -87,7 +87,8 @@ function Frame(props: {
             weeks.includes(week) ? (
               <g key={week}>
                 <line className="marked" x1={x(weeks.indexOf(week))} x2={x(weeks.indexOf(week))} y1={PAD.top} y2={y(0)} />
-                <text className="tick" x={x(weeks.indexOf(week)) + 4} y={PAD.top + 8}>
+                {/* At the bottom, away from high scores, and to the left of the line so that the last week fits. */}
+                <text className="tick" x={x(weeks.indexOf(week)) - 4} y={y(0) - 6} textAnchor="end">
                   {props.markedLabel}
                 </text>
               </g>

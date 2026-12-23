@@ -242,7 +242,7 @@ function CourseView(props: { courses: Course[]; course: Course; onCourse: (id: n
       )}
       {page === 'genel' && <Overview course={course} week={week} studentsPage={props.user.role === 'lecturer' ? 'yonlendirilen' : 'riskli'} />}
       {page === 'riskli' && <Students course={course} week={week} />}
-      {page === 'gorusmeler' && <Contacts course={course} week={week} me={props.user.username} />}
+      {page === 'gorusmeler' && <Contacts course={course} week={week} role={props.user.role} />}
       {page === 'yonlendirilen' && <Referrals course={course} week={week} role={props.user.role} />}
       {page === 'ogrenci' && <Student key={id} id={id!} week={week} role={props.user.role} />}
       {page === 'yoklama' && <Scan key={week} course={course} week={week} />}
